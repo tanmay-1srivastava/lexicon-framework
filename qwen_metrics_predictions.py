@@ -21,12 +21,12 @@ DATASETS_DIR = Path(
 
 PRED_DIR = Path(
     r"C:\Users\amart\Desktop\PhD projects\lexicon-framework"
-    r"\baselines\qwen_detection_predictions"
+    r"\baselines\qwen_3_0_6b_detection_predictions"
 )
 
 OUT_FILE = PRED_DIR / "eval_detection_report.json"
 
-QWEN_MODEL = "qwen3:4b"
+QWEN_MODEL = "qwen3:0.6b"
 EMBED_MODEL = "qwen3-embedding:0.6b"
 
 OLLAMA_CHAT_URL = "http://localhost:11434/api/chat"
