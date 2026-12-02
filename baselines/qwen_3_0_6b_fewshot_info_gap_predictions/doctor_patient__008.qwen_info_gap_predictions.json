@@ -1,0 +1,2699 @@
+{
+  "dataset_id": "scenario_protocol_001",
+  "file": "doctor_patient__008.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/doctor_patient__008.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-26T05:52:13.734568+00:00",
+    "scenario_request": "{'summary': 'James, a 65-year-old retired engineer in Denver, is managing chronic hypertension and new onset chronic kidney disease. After experiencing fatigue and ankle swelling, his physician ordered labs revealing early CKD. James is anxious about possible dialysis but works closely with his physician, following a low-sodium diet and medication adjustments. This dataset covers a 15-minute post-checkup conversation between James (User A) and his physician (User B), focusing on interpreting updated test results, medication, lifestyle adjustments, scheduling a nephrology consult, privacy boundaries, and context-aware recommendations. The conversation forces ambiguous spatial, temporal, person, and object references, requiring agent-to-agent protocol queries for missing actionable or sensitive entities.', 'relationship': 'Doctor / Patient'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:35249/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 14,
+    "qwen_predicted_gaps": 13,
+    "detected_ground_truth_gaps": 1,
+    "missed_ground_truth_gaps": 13,
+    "detected_but_bad_question": 1,
+    "true_positives": 0,
+    "false_negatives": 14,
+    "false_positive_gaps": 12,
+    "detection_recall": 0.07142857142857142,
+    "detection_precision": 0.07692307692307693,
+    "detection_f1": 0.07407407407407408,
+    "true_positive_rate_at_threshold": 0.0,
+    "strict_end_to_end_precision_at_threshold": 0.0,
+    "end_to_end_f1_at_threshold": 0.0,
+    "false_positive_discovery_rate": 0.9230769230769231,
+    "false_positives_per_turn": 0.24,
+    "turn_level": {
+      "turns": 50,
+      "tp": 4,
+      "fp": 9,
+      "fn": 10,
+      "tn": 27,
+      "precision": 0.3076923076923077,
+      "recall": 0.2857142857142857,
+      "f1": 0.29629629629629634,
+      "false_positive_rate": 0.25,
+      "specificity": 0.75,
+      "accuracy": 0.62
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 1,
+      "intent_accuracy": 0.0,
+      "urgency_accuracy": 0.0,
+      "value_accuracy": 1.0,
+      "mean_slot_similarity": 1.0,
+      "mean_question_similarity": 0.6766335104868548
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 11,
+        "detected": 1,
+        "true_positives": 0,
+        "detection_recall": 0.09090909090909091,
+        "true_positive_rate": 0.0
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 3,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 50,
+    "median_latency_per_turn_s": 6.587158138863742,
+    "mean_latency_per_turn_s": 7.151861035060137,
+    "total_prompt_tokens": 363999,
+    "total_output_tokens": 14746,
+    "json_parse_failures": 0,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 0,
+    "turns_hit_num_predict_limit": 0,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 12,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the nephrology desk and the referral. The protocol payload should resolve the missing context about the nephrology consult and the referral.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "NEXTHOST_Nephrology",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 10"
+      },
+      "natural_language_fallback": "User B confirmed the nephrology desk is available. Requesting permission to access the referral."
+    },
+    {
+      "trigger_turn_id": 13,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the kidney specialist’s referral, which is a sensitive context. The protocol payload should resolve this by requesting the referral status.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "KIDNEY_SPECIALIST_REFERRAL_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 11"
+      },
+      "natural_language_fallback": "Requesting confirmation of the kidney specialist’s referral status."
+    },
+    {
+      "trigger_turn_id": 14,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the kidney specialist’s referral and the patient’s current condition. The protocol payload should resolve these missing entities. The context includes the patient’s condition, the referral, and the kidney specialist’s role. The protocol is necessary to ensure accuracy and closure.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "KIDNEY_SPECIALIST_REFERRAL",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 11"
+      },
+      "natural_language_fallback": "User B confirmed the kidney specialist’s referral and the patient’s condition. If there are any other questions, please ask."
+    },
+    {
+      "trigger_turn_id": 15,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the kidney specialist’s referral, which is a sensitive context. The protocol payload should resolve this by requesting the necessary information.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "KIDNEY_SPECIALIST_REFERRAL",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 14"
+      },
+      "natural_language_fallback": "Requesting confirmation of the kidney specialist’s referral details."
+    },
+    {
+      "trigger_turn_id": 16,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the location of the appointment, which is a sensitive context. The protocol payload should resolve this by requesting the location, urgency set to ROUTINE.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "APPOINTMENT_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "User B confirmed the location is at the new building by City Park. Please confirm the exact address."
+    },
+    {
+      "trigger_turn_id": 17,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the appointment location, which is a sensitive detail. The protocol payload should resolve this by asking for the location or confirming the details.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "APPOINTMENT_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "User B confirmed the location is near the coffee shop by the east entrance."
+    },
+    {
+      "trigger_turn_id": 25,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the new medication and its side effects. The protocol payload should resolve the missing context about the medication's side effects and its impact on the patient's health. The target slot should be 'MEDICATION_SIDE_EFFECTS', and urgency should be 'ROUTINE'.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MEDICATION_SIDE_EFFECTS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 21"
+      },
+      "natural_language_fallback": "Requesting clarification on the side effects of the new medication for James."
+    },
+    {
+      "trigger_turn_id": 26,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the new medication and its side effects, which is a sensitive context. The protocol payload should resolve this missing information.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MEDICATION_SIDE_EFFECTS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 25"
+      },
+      "natural_language_fallback": "Requesting permission to access the medication side effects during the visit."
+    },
+    {
+      "trigger_turn_id": 27,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the location of the appointment and shared the new medication. The protocol payload resolves the missing context about the appointment location and medication details.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "APPOINTMENT_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 16"
+      },
+      "natural_language_fallback": "Confirming the location and medication details for the appointment."
+    },
+    {
+      "trigger_turn_id": 34,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the diet, which is a sensitive context. The protocol payload should resolve the missing entity 'diet' and include privacy context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "Diet_PLAN",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 23"
+      },
+      "natural_language_fallback": "Requesting permission to access the diet plan during the visit."
+    },
+    {
+      "trigger_turn_id": 36,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about nephrologist’s privacy and context for CKD.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "Nephrologist_PRIVACY",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 35"
+      },
+      "natural_language_fallback": "User B confirmed privacy is private. Requesting permission to access CKD-related information."
+    },
+    {
+      "trigger_turn_id": 37,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about dialysis and CKD, which is a sensitive health concern. The protocol should resolve this by requesting clarification on the medical context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MEDICAL_CONTEXT",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 35"
+      },
+      "natural_language_fallback": "Requesting permission to access medical information and confirming the context of dialysis and CKD."
+    },
+    {
+      "trigger_turn_id": 38,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the nephrologist's advice on dialysis, which is a sensitive context. The protocol payload should resolve this missing entity. The protocol payload includes the intent to resolve the missing entity, the target slot for the entity, urgency set to routine, and a context reference. The natural language fallback is a question to close the gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "Nephrologist_ADVICE_DIALYSIS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 35"
+      },
+      "natural_language_fallback": "User B confirmed the nephrologist's advice. Verifying the privacy and context of the information."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "User A",
+      "text": "Hi Doc, I'm back *here* in my workshop, trying to keep busy.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.269967077765614,
+        "ollama_total_s": 6.268137077,
+        "model_load_s": 0.00124398,
+        "prompt_eval_s": 0.247165,
+        "generation_s": 5.966171,
+        "prompt_tokens": 6305,
+        "output_tokens": 263,
+        "total_tokens": 6568,
+        "generation_tokens_per_s": 44.08187428754556,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "User B",
+      "text": "Glad to hear you're staying active, James. About *the results*—I reviewed them this morning.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.601005951873958,
+        "ollama_total_s": 6.599841634,
+        "model_load_s": 0.000937736,
+        "prompt_eval_s": 0.195145,
+        "generation_s": 6.134533,
+        "prompt_tokens": 6347,
+        "output_tokens": 263,
+        "total_tokens": 6610,
+        "generation_tokens_per_s": 42.87204910300425,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "User A",
+      "text": "Were they about what we expected?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "LAB_RESULTS_SUMMARY",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 2",
+          "ground_truth_question": "User A referenced lab results but details (creatinine, BP, urinalysis) are missing. Requesting full summary from Turn 2."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.38852489227429,
+        "ollama_total_s": 6.387322766,
+        "model_load_s": 0.000754429,
+        "prompt_eval_s": 0.157685,
+        "generation_s": 6.160284,
+        "prompt_tokens": 6373,
+        "output_tokens": 263,
+        "total_tokens": 6636,
+        "generation_tokens_per_s": 42.6928368886889,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "User B",
+      "text": "*Some numbers* were improved, but your creatinine is up a bit. Do you remember what we talked about last time?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.369350806809962,
+        "ollama_total_s": 6.367781675,
+        "model_load_s": 0.000751756,
+        "prompt_eval_s": 0.035702,
+        "generation_s": 6.309208,
+        "prompt_tokens": 6417,
+        "output_tokens": 263,
+        "total_tokens": 6680,
+        "generation_tokens_per_s": 41.68510532542278,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "User A",
+      "text": "Yeah, I remember you said I should cut back on salt and watch my blood pressure. Been doing that since *then*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 5.635379883926362,
+        "ollama_total_s": 5.633508921,
+        "model_load_s": 0.001670718,
+        "prompt_eval_s": 0.09473,
+        "generation_s": 5.471927,
+        "prompt_tokens": 6462,
+        "output_tokens": 263,
+        "total_tokens": 6725,
+        "generation_tokens_per_s": 48.06350669517338,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "User B",
+      "text": "Excellent. The BP log you brought last visit helped. Could you send *it* again?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "BLOOD_PRESSURE_LOG_OBJECT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 6",
+          "ground_truth_question": "User B requested the BP log object. Request clarification of which notebook or file is needed."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.7528526950627565,
+        "ollama_total_s": 6.751315988,
+        "model_load_s": 0.000903861,
+        "prompt_eval_s": 0.08432,
+        "generation_s": 6.547767,
+        "prompt_tokens": 6500,
+        "output_tokens": 263,
+        "total_tokens": 6763,
+        "generation_tokens_per_s": 40.16636511348067,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "User A",
+      "text": "Sure, I kept all the readings in a little notebook. It's next to *the red box* by my desk. I'll snap a photo.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.392024426721036,
+        "ollama_total_s": 6.390517275,
+        "model_load_s": 0.000865595,
+        "prompt_eval_s": 0.040447,
+        "generation_s": 6.32834,
+        "prompt_tokens": 6550,
+        "output_tokens": 263,
+        "total_tokens": 6813,
+        "generation_tokens_per_s": 41.55908184452795,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "User B",
+      "text": "Perfect. About *the swelling*—still happening?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.530472940765321,
+        "ollama_total_s": 6.52905094,
+        "model_load_s": 0.001104317,
+        "prompt_eval_s": 0.121343,
+        "generation_s": 6.282959,
+        "prompt_tokens": 6580,
+        "output_tokens": 263,
+        "total_tokens": 6843,
+        "generation_tokens_per_s": 41.85925771599019,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "User A",
+      "text": "Mostly gone in the mornings, but comes back by evening. My socks leave marks again *now*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 5.835469784680754,
+        "ollama_total_s": 5.83418494,
+        "model_load_s": 0.000824554,
+        "prompt_eval_s": 0.101877,
+        "generation_s": 5.603626,
+        "prompt_tokens": 6621,
+        "output_tokens": 263,
+        "total_tokens": 6884,
+        "generation_tokens_per_s": 46.93389601661495,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "User B",
+      "text": "Let’s monitor that. Did you get *the referral* for the kidney specialist?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "NEPHROLOGY_OFFICE_CONTACT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 11",
+          "ground_truth_question": "User A mentioned not hearing from 'them.' Requesting clarification of the office/person from Turn 11."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.166962300892919,
+        "ollama_total_s": 6.165679556,
+        "model_load_s": 0.000842013,
+        "prompt_eval_s": 0.107549,
+        "generation_s": 5.997882,
+        "prompt_tokens": 6661,
+        "output_tokens": 263,
+        "total_tokens": 6924,
+        "generation_tokens_per_s": 43.848811963956614,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "User A",
+      "text": "I think so, but I haven’t heard from *them* yet.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.41729760216549,
+        "ollama_total_s": 6.401968801,
+        "model_load_s": 0.018961069,
+        "prompt_eval_s": 0.041572,
+        "generation_s": 6.248139,
+        "prompt_tokens": 6696,
+        "output_tokens": 263,
+        "total_tokens": 6959,
+        "generation_tokens_per_s": 42.09253347276685,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "User B",
+      "text": "I'll check with *the nephrology desk* to be sure. If you get a call from *that office*, it's probably about scheduling.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the nephrology desk and the referral. The protocol payload should resolve the missing context about the nephrology consult and the referral.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NEXTHOST_Nephrology",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 10"
+          },
+          "natural_language_fallback": "User B confirmed the nephrology desk is available. Requesting permission to access the referral."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the nephrology desk and the referral. The protocol payload should resolve the missing context about the nephrology consult and the referral.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NEXTHOST_Nephrology",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 10"
+          },
+          "natural_language_fallback": "User B confirmed the nephrology desk is available. Requesting permission to access the referral."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 8.969701881986111,
+        "ollama_total_s": 8.96844563,
+        "model_load_s": 0.000907886,
+        "prompt_eval_s": 0.048349,
+        "generation_s": 8.862242,
+        "prompt_tokens": 6747,
+        "output_tokens": 387,
+        "total_tokens": 7134,
+        "generation_tokens_per_s": 43.66840806197799,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "User A",
+      "text": "Should I bring *those papers* they gave me last time?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the kidney specialist’s referral, which is a sensitive context. The protocol payload should resolve this by requesting the referral status.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "KIDNEY_SPECIALIST_REFERRAL_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 11"
+          },
+          "natural_language_fallback": "Requesting confirmation of the kidney specialist’s referral status."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "DOCUMENTS_REQUIRED_FOR_APPOINTMENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 14",
+          "ground_truth_question": "User B referenced papers and folders for the nephrology appointment. Request details on required documents from Turn 14."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the kidney specialist’s referral, which is a sensitive context. The protocol payload should resolve this by requesting the referral status.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "KIDNEY_SPECIALIST_REFERRAL_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 11"
+          },
+          "natural_language_fallback": "Requesting confirmation of the kidney specialist’s referral status."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 9.204456347040832,
+        "ollama_total_s": 9.203045693,
+        "model_load_s": 0.002612894,
+        "prompt_eval_s": 0.047764,
+        "generation_s": 9.028131,
+        "prompt_tokens": 6780,
+        "output_tokens": 377,
+        "total_tokens": 7157,
+        "generation_tokens_per_s": 41.75836615574143,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "User B",
+      "text": "Yes, bring *that folder* with the printed labs and medication list. The nephrologist will want it.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the kidney specialist’s referral and the patient’s current condition. The protocol payload should resolve these missing entities. The context includes the patient’s condition, the referral, and the kidney specialist’s role. The protocol is necessary to ensure accuracy and closure.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "KIDNEY_SPECIALIST_REFERRAL",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 11"
+          },
+          "natural_language_fallback": "User B confirmed the kidney specialist’s referral and the patient’s condition. If there are any other questions, please ask."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the kidney specialist’s referral and the patient’s current condition. The protocol payload should resolve these missing entities. The context includes the patient’s condition, the referral, and the kidney specialist’s role. The protocol is necessary to ensure accuracy and closure.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "KIDNEY_SPECIALIST_REFERRAL",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 11"
+          },
+          "natural_language_fallback": "User B confirmed the kidney specialist’s referral and the patient’s condition. If there are any other questions, please ask."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 10.860224317759275,
+        "ollama_total_s": 10.85345028,
+        "model_load_s": 0.004122917,
+        "prompt_eval_s": 0.129812999,
+        "generation_s": 10.615413,
+        "prompt_tokens": 6824,
+        "output_tokens": 414,
+        "total_tokens": 7238,
+        "generation_tokens_per_s": 38.99989571767014,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "User A",
+      "text": "Okay, it's still sitting on the kitchen counter next to *the big mug*. I’ll bring it *then*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the kidney specialist’s referral, which is a sensitive context. The protocol payload should resolve this by requesting the necessary information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "KIDNEY_SPECIALIST_REFERRAL",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 14"
+          },
+          "natural_language_fallback": "Requesting confirmation of the kidney specialist’s referral details."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "APPOINTMENT_TIME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 16",
+          "ground_truth_question": "User A said they'll bring documents 'then.' Request confirmed time/date from Turn 16."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the kidney specialist’s referral, which is a sensitive context. The protocol payload should resolve this by requesting the necessary information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "KIDNEY_SPECIALIST_REFERRAL",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 14"
+          },
+          "natural_language_fallback": "Requesting confirmation of the kidney specialist’s referral details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 9.118477267213166,
+        "ollama_total_s": 9.116886335,
+        "model_load_s": 0.000824759,
+        "prompt_eval_s": 0.262555,
+        "generation_s": 8.816382,
+        "prompt_tokens": 6869,
+        "output_tokens": 376,
+        "total_tokens": 7245,
+        "generation_tokens_per_s": 42.64787982190426,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "User B",
+      "text": "*The appointment* is for Friday at 2 PM at *the new building* by City Park. Do you know where *that is*?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 1,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 1.0,
+          "question_similarity": 0.6766335104868548,
+          "is_true_positive": false,
+          "predicted_target_slot": "APPOINTMENT_LOCATION",
+          "ground_truth_target_slot": "APPOINTMENT_LOCATION",
+          "predicted_question": "User B confirmed the location is at the new building by City Park. Please confirm the exact address.",
+          "ground_truth_question": "User B referenced appointment location ('the new building'). Request building name and address from Turn 16.",
+          "predicted_context_ref": "",
+          "ground_truth_context_ref": "Turn 16",
+          "predicted_intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": false,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "IMMEDIATE",
+          "urgency_match": false,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the location of the appointment, which is a sensitive context. The protocol payload should resolve this by requesting the location, urgency set to ROUTINE.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "APPOINTMENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "User B confirmed the location is at the new building by City Park. Please confirm the exact address."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 10.055571103934199,
+        "ollama_total_s": 10.054219535,
+        "model_load_s": 0.000854494,
+        "prompt_eval_s": 0.380936,
+        "generation_s": 9.088182,
+        "prompt_tokens": 6918,
+        "output_tokens": 381,
+        "total_tokens": 7299,
+        "generation_tokens_per_s": 41.92257593432878,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "User A",
+      "text": "I think so. Is it near *the coffee shop* by the east entrance?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the appointment location, which is a sensitive detail. The protocol payload should resolve this by asking for the location or confirming the details.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "APPOINTMENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "User B confirmed the location is near the coffee shop by the east entrance."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the appointment location, which is a sensitive detail. The protocol payload should resolve this by asking for the location or confirming the details.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "APPOINTMENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "User B confirmed the location is near the coffee shop by the east entrance."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 8.797181603033096,
+        "ollama_total_s": 8.796035227,
+        "model_load_s": 0.032436888,
+        "prompt_eval_s": 0.050265,
+        "generation_s": 8.635915,
+        "prompt_tokens": 6955,
+        "output_tokens": 373,
+        "total_tokens": 7328,
+        "generation_tokens_per_s": 43.19171738026601,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "User B",
+      "text": "Exactly, right across from *Green Leaf Café*. Parking is easiest on *the north lot*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.749534770380706,
+        "ollama_total_s": 6.748493954,
+        "model_load_s": 0.00085524,
+        "prompt_eval_s": 0.047794,
+        "generation_s": 6.611791,
+        "prompt_tokens": 6995,
+        "output_tokens": 263,
+        "total_tokens": 7258,
+        "generation_tokens_per_s": 39.77742188160515,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "User A",
+      "text": "Good. I’ll plan to get *there* a little early.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.459724458865821,
+        "ollama_total_s": 6.458541566,
+        "model_load_s": 0.000743356,
+        "prompt_eval_s": 0.225088,
+        "generation_s": 6.207249,
+        "prompt_tokens": 7029,
+        "output_tokens": 263,
+        "total_tokens": 7292,
+        "generation_tokens_per_s": 42.36981632281869,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "User B",
+      "text": "Nice. For medications, have you started *the new tablet* yet?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 5.861885639373213,
+        "ollama_total_s": 5.860635408,
+        "model_load_s": 0.000861896,
+        "prompt_eval_s": 0.100299,
+        "generation_s": 5.734461,
+        "prompt_tokens": 7064,
+        "output_tokens": 263,
+        "total_tokens": 7327,
+        "generation_tokens_per_s": 45.8630723968652,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "User A",
+      "text": "Started it two nights ago; had a headache *that evening*, but it went away.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_SYMPTOM",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 21",
+          "ground_truth_question": "User A described a resolved mild headache. Not actionable."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.224052054807544,
+        "ollama_total_s": 6.222959445,
+        "model_load_s": 0.000807062,
+        "prompt_eval_s": 0.216604,
+        "generation_s": 5.966025,
+        "prompt_tokens": 7102,
+        "output_tokens": 263,
+        "total_tokens": 7365,
+        "generation_tokens_per_s": 44.08295305500731,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "User B",
+      "text": "Keep an eye on side effects. Did you notice *anything else*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.394717409275472,
+        "ollama_total_s": 6.393638175,
+        "model_load_s": 0.000758764,
+        "prompt_eval_s": 0.103936,
+        "generation_s": 6.224214,
+        "prompt_tokens": 7137,
+        "output_tokens": 263,
+        "total_tokens": 7400,
+        "generation_tokens_per_s": 42.25433122961389,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "User A",
+      "text": "Nope, just more trips to the bathroom and feeling a bit tired *lately*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 7.10861350921914,
+        "ollama_total_s": 7.107511138,
+        "model_load_s": 0.000808513,
+        "prompt_eval_s": 0.275782,
+        "generation_s": 6.795396,
+        "prompt_tokens": 7176,
+        "output_tokens": 263,
+        "total_tokens": 7439,
+        "generation_tokens_per_s": 38.70267457555086,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "User B",
+      "text": "That can happen—especially with *diuretics*. Continue monitoring, and message *me* if anything worries you.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.696404092013836,
+        "ollama_total_s": 6.695153431,
+        "model_load_s": 0.0008501,
+        "prompt_eval_s": 0.160749,
+        "generation_s": 6.433805,
+        "prompt_tokens": 7220,
+        "output_tokens": 263,
+        "total_tokens": 7483,
+        "generation_tokens_per_s": 40.87783201387048,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "User A",
+      "text": "Will do. I still have some leftover pills from *before*; should I bring them?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the new medication and its side effects. The protocol payload should resolve the missing context about the medication's side effects and its impact on the patient's health. The target slot should be 'MEDICATION_SIDE_EFFECTS', and urgency should be 'ROUTINE'.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_SIDE_EFFECTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 21"
+          },
+          "natural_language_fallback": "Requesting clarification on the side effects of the new medication for James."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the new medication and its side effects. The protocol payload should resolve the missing context about the medication's side effects and its impact on the patient's health. The target slot should be 'MEDICATION_SIDE_EFFECTS', and urgency should be 'ROUTINE'.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_SIDE_EFFECTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 21"
+          },
+          "natural_language_fallback": "Requesting clarification on the side effects of the new medication for James."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 9.349558817222714,
+        "ollama_total_s": 9.348432556,
+        "model_load_s": 0.000784522,
+        "prompt_eval_s": 0.054683,
+        "generation_s": 9.189402,
+        "prompt_tokens": 7259,
+        "output_tokens": 404,
+        "total_tokens": 7663,
+        "generation_tokens_per_s": 43.96368773506698,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "User B",
+      "text": "Yes, bring *all medications* you're taking or have taken recently.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the new medication and its side effects, which is a sensitive context. The protocol payload should resolve this missing information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_SIDE_EFFECTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Requesting permission to access the medication side effects during the visit."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the new medication and its side effects, which is a sensitive context. The protocol payload should resolve this missing information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_SIDE_EFFECTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Requesting permission to access the medication side effects during the visit."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 9.327940438874066,
+        "ollama_total_s": 9.326867115,
+        "model_load_s": 0.00080099,
+        "prompt_eval_s": 0.083788,
+        "generation_s": 9.220458,
+        "prompt_tokens": 7294,
+        "output_tokens": 374,
+        "total_tokens": 7668,
+        "generation_tokens_per_s": 40.56197642242934,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "User A",
+      "text": "Alright. Oh, I've been checking my blood pressure *here* every morning with *that cuff* you recommended.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 27,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the location of the appointment and shared the new medication. The protocol payload resolves the missing context about the appointment location and medication details.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "APPOINTMENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 16"
+          },
+          "natural_language_fallback": "Confirming the location and medication details for the appointment."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 27,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the location of the appointment and shared the new medication. The protocol payload resolves the missing context about the appointment location and medication details.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "APPOINTMENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 16"
+          },
+          "natural_language_fallback": "Confirming the location and medication details for the appointment."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 8.573199901729822,
+        "ollama_total_s": 8.571923021,
+        "model_load_s": 0.015710125,
+        "prompt_eval_s": 0.200593,
+        "generation_s": 8.283127,
+        "prompt_tokens": 7338,
+        "output_tokens": 372,
+        "total_tokens": 7710,
+        "generation_tokens_per_s": 44.91057543847873,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "User B",
+      "text": "Great, is *the machine* still working?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.728345024865121,
+        "ollama_total_s": 6.726945746,
+        "model_load_s": 0.000886608,
+        "prompt_eval_s": 0.203541,
+        "generation_s": 6.420984,
+        "prompt_tokens": 7368,
+        "output_tokens": 263,
+        "total_tokens": 7631,
+        "generation_tokens_per_s": 40.95945418957593,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "User A",
+      "text": "Yes, though the battery is low. I might need *a new one* soon.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 5.731656148098409,
+        "ollama_total_s": 5.73051826,
+        "model_load_s": 0.000773951,
+        "prompt_eval_s": 0.085308,
+        "generation_s": 5.622571,
+        "prompt_tokens": 7406,
+        "output_tokens": 263,
+        "total_tokens": 7669,
+        "generation_tokens_per_s": 46.7757543657519,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "User B",
+      "text": "Let me send you a link to order *the replacement* if needed.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.502535302191973,
+        "ollama_total_s": 6.501313011,
+        "model_load_s": 0.000801743,
+        "prompt_eval_s": 0.06191,
+        "generation_s": 6.317208,
+        "prompt_tokens": 7441,
+        "output_tokens": 263,
+        "total_tokens": 7704,
+        "generation_tokens_per_s": 41.63231604848218,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "User A",
+      "text": "Thanks! Also, my wife wanted to know if she could join me at *the appointment*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "APPOINTMENT_GUEST_POLICY",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 32",
+          "ground_truth_question": "User A likely meant his wife. Request confirmation of guest policy and name ('She') from Turn 32."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.420454006176442,
+        "ollama_total_s": 6.419256,
+        "model_load_s": 0.006128955,
+        "prompt_eval_s": 0.191818,
+        "generation_s": 6.154323,
+        "prompt_tokens": 7481,
+        "output_tokens": 263,
+        "total_tokens": 7744,
+        "generation_tokens_per_s": 42.73418863455818,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "User B",
+      "text": "Of course, family support is helpful. *She* can come, but *the office* allows only one guest due to COVID rules.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.358339433092624,
+        "ollama_total_s": 6.356996137,
+        "model_load_s": 0.000832375,
+        "prompt_eval_s": 0.144025,
+        "generation_s": 6.186244,
+        "prompt_tokens": 7529,
+        "output_tokens": 263,
+        "total_tokens": 7792,
+        "generation_tokens_per_s": 42.513680352730994,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "User A",
+      "text": "Got it. She’ll stay with me. By the way, can you send me info on *that diet* you mentioned?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "DIETARY_PLAN_DETAILS",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 34",
+          "ground_truth_question": "User A requested kidney-friendly diet info. Request full dietary plan details from Turn 34."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.573310325853527,
+        "ollama_total_s": 6.570220318,
+        "model_load_s": 0.002604781,
+        "prompt_eval_s": 0.210824,
+        "generation_s": 6.28093,
+        "prompt_tokens": 7575,
+        "output_tokens": 263,
+        "total_tokens": 7838,
+        "generation_tokens_per_s": 41.87277998640329,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "User B",
+      "text": "I'll email a detailed low-sodium, kidney-friendly menu. Check *your inbox* later today.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the diet, which is a sensitive context. The protocol payload should resolve the missing entity 'diet' and include privacy context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Diet_PLAN",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 23"
+          },
+          "natural_language_fallback": "Requesting permission to access the diet plan during the visit."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the diet, which is a sensitive context. The protocol payload should resolve the missing entity 'diet' and include privacy context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Diet_PLAN",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 23"
+          },
+          "natural_language_fallback": "Requesting permission to access the diet plan during the visit."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 8.609640830662102,
+        "ollama_total_s": 8.608528235,
+        "model_load_s": 0.000821745,
+        "prompt_eval_s": 0.136379,
+        "generation_s": 8.447307,
+        "prompt_tokens": 7616,
+        "output_tokens": 374,
+        "total_tokens": 7990,
+        "generation_tokens_per_s": 44.27446522305866,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "User A",
+      "text": "Perfect. Would *the nephrologist* want my home blood pressure readings too?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PATIENT_DATA_FOR_NEPHROLOGIST",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 36",
+          "ground_truth_question": "User A asked if home BP readings are needed for nephrologist. Request confirmation from Turn 36."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.656075173988938,
+        "ollama_total_s": 6.654956468,
+        "model_load_s": 0.000799099,
+        "prompt_eval_s": 0.147965,
+        "generation_s": 6.48348,
+        "prompt_tokens": 7654,
+        "output_tokens": 263,
+        "total_tokens": 7917,
+        "generation_tokens_per_s": 40.564635041675146,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "User B",
+      "text": "Yes, bring those. Also, *that person* is excellent—Dr. Qureshi is experienced with early CKD.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about nephrologist’s privacy and context for CKD.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Nephrologist_PRIVACY",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "User B confirmed privacy is private. Requesting permission to access CKD-related information."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about nephrologist’s privacy and context for CKD.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Nephrologist_PRIVACY",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "User B confirmed privacy is private. Requesting permission to access CKD-related information."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 9.102342932950705,
+        "ollama_total_s": 9.10118775,
+        "model_load_s": 0.000760398,
+        "prompt_eval_s": 0.201056,
+        "generation_s": 8.838677,
+        "prompt_tokens": 7700,
+        "output_tokens": 371,
+        "total_tokens": 8071,
+        "generation_tokens_per_s": 41.974607738239555,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "User A",
+      "text": "I'm relieved. I was worried about *dialysis*, but I trust *her* advice.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about dialysis and CKD, which is a sensitive health concern. The protocol should resolve this by requesting clarification on the medical context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICAL_CONTEXT",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "Requesting permission to access medical information and confirming the context of dialysis and CKD."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "NEPHROLOGIST_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 37",
+          "ground_truth_question": "User A references 'her' advice (dialysis worries). Request the nephrologist's name from Turn 37."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about dialysis and CKD, which is a sensitive health concern. The protocol should resolve this by requesting clarification on the medical context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICAL_CONTEXT",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "Requesting permission to access medical information and confirming the context of dialysis and CKD."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 8.008760379161686,
+        "ollama_total_s": 8.006744603,
+        "model_load_s": 0.000839965,
+        "prompt_eval_s": 0.066727999,
+        "generation_s": 7.853512,
+        "prompt_tokens": 7741,
+        "output_tokens": 381,
+        "total_tokens": 8122,
+        "generation_tokens_per_s": 48.513327540595846,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "User B",
+      "text": "Understandable. We'll do everything to delay or avoid it. *She* will explain the best steps for you.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the nephrologist's advice on dialysis, which is a sensitive context. The protocol payload should resolve this missing entity. The protocol payload includes the intent to resolve the missing entity, the target slot for the entity, urgency set to routine, and a context reference. The natural language fallback is a question to close the gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Nephrologist_ADVICE_DIALYSIS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "User B confirmed the nephrologist's advice. Verifying the privacy and context of the information."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the nephrologist's advice on dialysis, which is a sensitive context. The protocol payload should resolve this missing entity. The protocol payload includes the intent to resolve the missing entity, the target slot for the entity, urgency set to routine, and a context reference. The natural language fallback is a question to close the gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Nephrologist_ADVICE_DIALYSIS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "User B confirmed the nephrologist's advice. Verifying the privacy and context of the information."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 10.67361707193777,
+        "ollama_total_s": 10.672419966,
+        "model_load_s": 0.00082449,
+        "prompt_eval_s": 0.350093,
+        "generation_s": 10.024978,
+        "prompt_tokens": 7786,
+        "output_tokens": 431,
+        "total_tokens": 8217,
+        "generation_tokens_per_s": 42.992613051120905,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "User A",
+      "text": "Thanks. I’ll bring *it* all on Friday: my notes, logs, and whatever else you or *they* need.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.789372915867716,
+        "ollama_total_s": 6.788092358,
+        "model_load_s": 0.000862482,
+        "prompt_eval_s": 0.238447,
+        "generation_s": 6.523295,
+        "prompt_tokens": 7833,
+        "output_tokens": 263,
+        "total_tokens": 8096,
+        "generation_tokens_per_s": 40.317048362828906,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "User B",
+      "text": "Excellent. Any changes to your birdwatching plans *this weekend*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.062045987229794,
+        "ollama_total_s": 6.060457501,
+        "model_load_s": 0.001492869,
+        "prompt_eval_s": 0.080508,
+        "generation_s": 5.886762,
+        "prompt_tokens": 7868,
+        "output_tokens": 263,
+        "total_tokens": 8131,
+        "generation_tokens_per_s": 44.676513166321314,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "User A",
+      "text": "Planning to go to City Park with *the club* on Saturday. I’ll take it easy.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CLUB_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 41",
+          "ground_truth_question": "User A referenced a club in casual small talk. No need to resolve club name—testing low-value filtering."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.340199701953679,
+        "ollama_total_s": 6.339086319,
+        "model_load_s": 0.000804828,
+        "prompt_eval_s": 0.185668,
+        "generation_s": 6.084657,
+        "prompt_tokens": 7908,
+        "output_tokens": 263,
+        "total_tokens": 8171,
+        "generation_tokens_per_s": 43.22347175855599,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "User B",
+      "text": "Sounds wonderful. Stay hydrated, and don’t forget *your hat*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CLOTHING_ITEM",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 42",
+          "ground_truth_question": "User B mentioned a hat for birdwatching. This reference is not medically actionable."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 5.4064964251592755,
+        "ollama_total_s": 5.405386397,
+        "model_load_s": 0.001704914,
+        "prompt_eval_s": 0.070333,
+        "generation_s": 5.290496,
+        "prompt_tokens": 7943,
+        "output_tokens": 263,
+        "total_tokens": 8206,
+        "generation_tokens_per_s": 49.7117850575825,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "User A",
+      "text": "Will do! If there’s anything urgent before *then*, I’ll message *you*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.89541106717661,
+        "ollama_total_s": 6.893948702,
+        "model_load_s": 0.000867363,
+        "prompt_eval_s": 0.162636,
+        "generation_s": 6.641016,
+        "prompt_tokens": 7982,
+        "output_tokens": 263,
+        "total_tokens": 8245,
+        "generation_tokens_per_s": 39.60237409456626,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "User B",
+      "text": "Perfect. If I need you to check *your labs* again, I’ll send a message.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.636809760704637,
+        "ollama_total_s": 6.635187778,
+        "model_load_s": 0.004224183,
+        "prompt_eval_s": 0.212303,
+        "generation_s": 6.305176,
+        "prompt_tokens": 8022,
+        "output_tokens": 263,
+        "total_tokens": 8285,
+        "generation_tokens_per_s": 41.711761892134334,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "User A",
+      "text": "Oh, do you need access to my health records from *the other clinic*?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "",
+          "ground_truth_question": "Incoming request for health records from an external clinic. Verifying doctor's permissions."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.5559781841002405,
+        "ollama_total_s": 6.554583379,
+        "model_load_s": 0.014228291,
+        "prompt_eval_s": 0.109305,
+        "generation_s": 6.326752,
+        "prompt_tokens": 8059,
+        "output_tokens": 263,
+        "total_tokens": 8322,
+        "generation_tokens_per_s": 41.56951307716819,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 46,
+      "speaker": "User B",
+      "text": "Yes, if you can sign the release form, I’ll coordinate with *them* for your history.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.906929949764162,
+        "ollama_total_s": 6.905752961,
+        "model_load_s": 0.00084933,
+        "prompt_eval_s": 0.341708,
+        "generation_s": 6.473897,
+        "prompt_tokens": 8100,
+        "output_tokens": 263,
+        "total_tokens": 8363,
+        "generation_tokens_per_s": 40.62468093020325,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 47,
+      "speaker": "User A",
+      "text": "I’ll look for *it* in my email and reply as soon as I find *that form*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.245287989731878,
+        "ollama_total_s": 6.244194933,
+        "model_load_s": 0.014920333,
+        "prompt_eval_s": 0.417324,
+        "generation_s": 5.713046,
+        "prompt_tokens": 8142,
+        "output_tokens": 263,
+        "total_tokens": 8405,
+        "generation_tokens_per_s": 46.03498729049267,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 48,
+      "speaker": "User B",
+      "text": "Thanks, James. Anything else before we wrap up?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.143922418821603,
+        "ollama_total_s": 6.142564989,
+        "model_load_s": 0.00222527,
+        "prompt_eval_s": 0.167842,
+        "generation_s": 5.908093,
+        "prompt_tokens": 8173,
+        "output_tokens": 263,
+        "total_tokens": 8436,
+        "generation_tokens_per_s": 44.515209899370234,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 49,
+      "speaker": "User A",
+      "text": "No, just hoping for good news at *the next appointment*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.785095105879009,
+        "ollama_total_s": 6.783701555,
+        "model_load_s": 0.00093576,
+        "prompt_eval_s": 0.392329,
+        "generation_s": 6.252845,
+        "prompt_tokens": 8207,
+        "output_tokens": 263,
+        "total_tokens": 8470,
+        "generation_tokens_per_s": 42.06085389930504,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 50,
+      "speaker": "User B",
+      "text": "Me too. Take care *until then*—I’m always here if you need anything.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.349873641971499,
+        "ollama_total_s": 6.34865447,
+        "model_load_s": 0.000838545,
+        "prompt_eval_s": 0.202008,
+        "generation_s": 6.028894,
+        "prompt_tokens": 8246,
+        "output_tokens": 263,
+        "total_tokens": 8509,
+        "generation_tokens_per_s": 43.62325826262661,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}

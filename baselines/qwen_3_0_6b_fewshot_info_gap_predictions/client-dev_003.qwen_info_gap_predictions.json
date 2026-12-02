@@ -1,0 +1,2400 @@
+{
+  "dataset_id": "scenario_protocol_001",
+  "file": "client-dev_003.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/client-dev_003.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-26T05:04:16.062404+00:00",
+    "scenario_request": "{'summary': 'Sofia Martinez, a 34-year-old e-commerce entrepreneur in Miami, is hosting a mid-morning remote meeting with Raj, her lead developer in Bangalore, to clarify requirements for integrating third-party payment gateways into her storefront. Sofia wants to enable a seamless checkout experience for customers by offering multiple payment options and minimizing abandoned carts. Raj outlines the technical specifications for two major payment providers, raising concerns about API security, onboarding flow, and data privacy. Together, they review documentation, discuss API endpoints, security protocols, customer onboarding blockers, and coordination with marketing deadlines. The conversation involves referencing documents, people (security auditor, marketing coordinator), and physical/local context while working from separate locations.', 'relationship': 'Client (Business Owner) / Lead Developer (Remote Contractor)'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:35249/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 11,
+    "qwen_predicted_gaps": 10,
+    "detected_ground_truth_gaps": 0,
+    "missed_ground_truth_gaps": 11,
+    "detected_but_bad_question": 0,
+    "true_positives": 0,
+    "false_negatives": 11,
+    "false_positive_gaps": 10,
+    "detection_recall": 0.0,
+    "detection_precision": 0.0,
+    "detection_f1": 0.0,
+    "true_positive_rate_at_threshold": 0.0,
+    "strict_end_to_end_precision_at_threshold": 0.0,
+    "end_to_end_f1_at_threshold": 0.0,
+    "false_positive_discovery_rate": 1.0,
+    "false_positives_per_turn": 0.21739130434782608,
+    "turn_level": {
+      "turns": 46,
+      "tp": 3,
+      "fp": 7,
+      "fn": 8,
+      "tn": 28,
+      "precision": 0.3,
+      "recall": 0.2727272727272727,
+      "f1": 0.28571428571428564,
+      "false_positive_rate": 0.2,
+      "specificity": 0.8,
+      "accuracy": 0.6739130434782609
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 0,
+      "intent_accuracy": 0.0,
+      "urgency_accuracy": 0.0,
+      "value_accuracy": 0.0,
+      "mean_slot_similarity": null,
+      "mean_question_similarity": null
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 8,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 3,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 46,
+    "median_latency_per_turn_s": 6.70828173472546,
+    "mean_latency_per_turn_s": 7.210014512691566,
+    "total_prompt_tokens": 336433,
+    "total_output_tokens": 13490,
+    "json_parse_failures": 0,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 0,
+    "turns_hit_num_predict_limit": 0,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 9,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about new payment methods and security protocols. The protocol payload includes requesting permission to access the security auditor's recommendation.",
+      "protocol_payload": {
+        "intent": "REQUEST_PERMISSION",
+        "target_slot": "SECURITY_ADOPTION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting permission to access the security auditor's recommendation for payment security protocols."
+    },
+    {
+      "trigger_turn_id": 10,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about the legal team handling privacy policy updates. This is a missing context about the update process.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "UPDATE_HOW_TO_HANDLE_PRIVACY_POLICY",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation on how the privacy policy update will be handled."
+    },
+    {
+      "trigger_turn_id": 11,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the marketing coordinator handling privacy policy updates. The protocol payload should resolve this gap.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "MARKETING_COORDINATOR_NAME",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "User B confirmed the marketing coordinator is handling the policy updates. Please confirm the name and next steps."
+    },
+    {
+      "trigger_turn_id": 12,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about the privacy policy update, which is a missing context for the onboarding screens. The protocol payload should resolve this by specifying the privacy section and the draft reference.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ONBOARDING_PRIVACY_SECTION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 11"
+      },
+      "natural_language_fallback": "Confirming the privacy section draft and ensuring it aligns with the onboarding screens."
+    },
+    {
+      "trigger_turn_id": 13,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A requested a privacy policy update, which is a missing context for the payment integration. The protocol payload should resolve the missing context and provide necessary information.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "PAYMENT_POLICY_UPDATE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation that the privacy policy update is being handled by the marketing coordinator."
+    },
+    {
+      "trigger_turn_id": 14,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about guest checkout support for API integration. This is a critical missing context for the protocol query.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "API_GUEST_CHECKOUT_SUPPORT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting permission to access User A's visit to Dr. Lee's office."
+    },
+    {
+      "trigger_turn_id": 15,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the privacy policy update, which is a missing context. The protocol payload should resolve the missing information about the privacy policy update.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PRIVACY_POLICY_UPDATE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation that the privacy policy update is being handled."
+    },
+    {
+      "trigger_turn_id": 30,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about Stripe integration sandbox testing. This is a critical information gap.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "API_TESTING_ENVIRONMENT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 27"
+      },
+      "natural_language_fallback": "Confirming the testing environment with the Stripe integration setup."
+    },
+    {
+      "trigger_turn_id": 33,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the security and onboarding flow for PayPal integration. The protocol payload should resolve this gap.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "PAYMENT_PROVIDER_SECURITY",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 24"
+      },
+      "natural_language_fallback": "Requesting confirmation of the security and onboarding flow for PayPal integration."
+    },
+    {
+      "trigger_turn_id": 34,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about the feature request tracker in the repo. This is a critical information gap.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "FEATURE_REQUEST_TRACKER_IN_REPO",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting permission to access the feature request tracker in the repository."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "User A",
+      "text": "Raj, thanks for joining on such short notice. I'm finally settled *here* and ready to dive in.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 7.507198009639978,
+        "ollama_total_s": 7.505215854,
+        "model_load_s": 0.000845735,
+        "prompt_eval_s": 0.481146,
+        "generation_s": 6.232527,
+        "prompt_tokens": 6318,
+        "output_tokens": 270,
+        "total_tokens": 6588,
+        "generation_tokens_per_s": 43.32111196630195,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "User B",
+      "text": "Happy to, Sofia. I'm at *my usual spot*. Hope the connection is stable today.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 5.892483796924353,
+        "ollama_total_s": 5.890583459,
+        "model_load_s": 0.001233625,
+        "prompt_eval_s": 0.030649,
+        "generation_s": 5.773546,
+        "prompt_tokens": 6357,
+        "output_tokens": 270,
+        "total_tokens": 6627,
+        "generation_tokens_per_s": 46.76502101135074,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "User A",
+      "text": "Yeah, signal's good *this side*. So, about the payment integrations—I really want users leaving fewer carts behind. Seamless experience is key.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.068645802792162,
+        "ollama_total_s": 6.061637802,
+        "model_load_s": 0.010985616,
+        "prompt_eval_s": 0.098478,
+        "generation_s": 5.566152,
+        "prompt_tokens": 6406,
+        "output_tokens": 270,
+        "total_tokens": 6676,
+        "generation_tokens_per_s": 48.507478775283175,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "User B",
+      "text": "Absolutely. We'll need to integrate with both *Stripe* and *PayPal*. Their docs are pretty comprehensive, but we should check the privacy guidelines for *the second one*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PAYMENT_PROVIDER_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 4",
+          "ground_truth_question": "User B mentioned two payment providers and referenced 'the second one'. Resolving which payment provider is meant."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.49580335104838,
+        "ollama_total_s": 6.494309022,
+        "model_load_s": 0.001280803,
+        "prompt_eval_s": 0.030587,
+        "generation_s": 6.384245,
+        "prompt_tokens": 6462,
+        "output_tokens": 270,
+        "total_tokens": 6732,
+        "generation_tokens_per_s": 42.29161004942636,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "User A",
+      "text": "I agree. Did you get a chance to look over *that document* I emailed yesterday?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "DOCUMENT_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 5",
+          "ground_truth_question": "User A referenced a document sent yesterday. Need to identify its name and contents."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 5.660087724216282,
+        "ollama_total_s": 5.659000002,
+        "model_load_s": 0.000734116,
+        "prompt_eval_s": 0.119026,
+        "generation_s": 5.518274,
+        "prompt_tokens": 6500,
+        "output_tokens": 270,
+        "total_tokens": 6770,
+        "generation_tokens_per_s": 48.92834244910637,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "User B",
+      "text": "Yes, I reviewed it. There were some details about account onboarding that seemed unclear. Especially around *the signup flow*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 5.937605429906398,
+        "ollama_total_s": 5.935895629,
+        "model_load_s": 0.000750349,
+        "prompt_eval_s": 0.085071,
+        "generation_s": 5.771474,
+        "prompt_tokens": 6545,
+        "output_tokens": 270,
+        "total_tokens": 6815,
+        "generation_tokens_per_s": 46.78180998476299,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "User A",
+      "text": "Oh, you mean *what happens after someone clicks Checkout*? I can clarify that.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.017693149857223,
+        "ollama_total_s": 6.016426606,
+        "model_load_s": 0.003019974,
+        "prompt_eval_s": 0.041558,
+        "generation_s": 5.848864,
+        "prompt_tokens": 6582,
+        "output_tokens": 270,
+        "total_tokens": 6852,
+        "generation_tokens_per_s": 46.162810419254065,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "User B",
+      "text": "Perfect. Also, for security, do you want *two-factor* for users every time, or just when they add a new payment method?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.21308483928442,
+        "ollama_total_s": 6.211785661,
+        "model_load_s": 0.000725829,
+        "prompt_eval_s": 0.196509,
+        "generation_s": 5.658823,
+        "prompt_tokens": 6630,
+        "output_tokens": 270,
+        "total_tokens": 6900,
+        "generation_tokens_per_s": 47.71310217690145,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "User A",
+      "text": "Just for new payment methods. I talked to *the security auditor* this morning, and *she* recommends that approach.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about new payment methods and security protocols. The protocol payload includes requesting permission to access the security auditor's recommendation.",
+          "protocol_payload": {
+            "intent": "REQUEST_PERMISSION",
+            "target_slot": "SECURITY_ADOPTION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access the security auditor's recommendation for payment security protocols."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 9",
+          "ground_truth_question": "User A consulted 'the security auditor'; resolve her identity for context."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about new payment methods and security protocols. The protocol payload includes requesting permission to access the security auditor's recommendation.",
+          "protocol_payload": {
+            "intent": "REQUEST_PERMISSION",
+            "target_slot": "SECURITY_ADOPTION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access the security auditor's recommendation for payment security protocols."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 9.685138797853142,
+        "ollama_total_s": 9.683797571,
+        "model_load_s": 0.000838478,
+        "prompt_eval_s": 0.076315,
+        "generation_s": 9.037996,
+        "prompt_tokens": 6674,
+        "output_tokens": 374,
+        "total_tokens": 7048,
+        "generation_tokens_per_s": 41.38085478240973,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "User B",
+      "text": "Makes sense. Who's handling the privacy policy updates? Is it *the legal team*, or *that coordinator* you mentioned before?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the legal team handling privacy policy updates. This is a missing context about the update process.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "UPDATE_HOW_TO_HANDLE_PRIVACY_POLICY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation on how the privacy policy update will be handled."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the legal team handling privacy policy updates. This is a missing context about the update process.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "UPDATE_HOW_TO_HANDLE_PRIVACY_POLICY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation on how the privacy policy update will be handled."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 9.229378656018525,
+        "ollama_total_s": 9.228160118,
+        "model_load_s": 0.004781372,
+        "prompt_eval_s": 0.394031,
+        "generation_s": 8.631239,
+        "prompt_tokens": 6724,
+        "output_tokens": 374,
+        "total_tokens": 7098,
+        "generation_tokens_per_s": 43.33097484613738,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "User A",
+      "text": "It's *her*—the marketing coordinator. She's drafting the customer-facing parts. I'm meeting with *her* later today.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 11,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the marketing coordinator handling privacy policy updates. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MARKETING_COORDINATOR_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "User B confirmed the marketing coordinator is handling the policy updates. Please confirm the name and next steps."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 11,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the marketing coordinator handling privacy policy updates. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MARKETING_COORDINATOR_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "User B confirmed the marketing coordinator is handling the policy updates. Please confirm the name and next steps."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 8.928754935972393,
+        "ollama_total_s": 8.927476251,
+        "model_load_s": 0.002263812,
+        "prompt_eval_s": 0.100486,
+        "generation_s": 8.792496,
+        "prompt_tokens": 6772,
+        "output_tokens": 377,
+        "total_tokens": 7149,
+        "generation_tokens_per_s": 42.87747188056725,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "User B",
+      "text": "Okay, so I’ll add a placeholder for the privacy section in *the onboarding screens*. Should I use the *latest draft*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the privacy policy update, which is a missing context for the onboarding screens. The protocol payload should resolve this by specifying the privacy section and the draft reference.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ONBOARDING_PRIVACY_SECTION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 11"
+          },
+          "natural_language_fallback": "Confirming the privacy section draft and ensuring it aligns with the onboarding screens."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the privacy policy update, which is a missing context for the onboarding screens. The protocol payload should resolve this by specifying the privacy section and the draft reference.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ONBOARDING_PRIVACY_SECTION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 11"
+          },
+          "natural_language_fallback": "Confirming the privacy section draft and ensuring it aligns with the onboarding screens."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 9.43996213702485,
+        "ollama_total_s": 9.438444054,
+        "model_load_s": 0.005462871,
+        "prompt_eval_s": 0.044343,
+        "generation_s": 9.301306,
+        "prompt_tokens": 6820,
+        "output_tokens": 395,
+        "total_tokens": 7215,
+        "generation_tokens_per_s": 42.4671546124813,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "User A",
+      "text": "Yes, use *that*. I'll forward you *her* draft after my meeting.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested a privacy policy update, which is a missing context for the payment integration. The protocol payload should resolve the missing context and provide necessary information.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "PAYMENT_POLICY_UPDATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation that the privacy policy update is being handled by the marketing coordinator."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "DOCUMENT_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 13",
+          "ground_truth_question": "User A mentioned forwarding 'her draft' (Privacy Policy). Need document details."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested a privacy policy update, which is a missing context for the payment integration. The protocol payload should resolve the missing context and provide necessary information.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "PAYMENT_POLICY_UPDATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation that the privacy policy update is being handled by the marketing coordinator."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 9.203575220890343,
+        "ollama_total_s": 9.202250089,
+        "model_load_s": 0.00095156,
+        "prompt_eval_s": 0.167704,
+        "generation_s": 9.004954,
+        "prompt_tokens": 6858,
+        "output_tokens": 382,
+        "total_tokens": 7240,
+        "generation_tokens_per_s": 42.421093988930984,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "User B",
+      "text": "Perfect. Now, about *this step* in the API docs—do we need to support *guest checkout* at launch, or is it okay to implement it later?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about guest checkout support for API integration. This is a critical missing context for the protocol query.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "API_GUEST_CHECKOUT_SUPPORT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access User A's visit to Dr. Lee's office."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about guest checkout support for API integration. This is a critical missing context for the protocol query.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "API_GUEST_CHECKOUT_SUPPORT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access User A's visit to Dr. Lee's office."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 10.111260848119855,
+        "ollama_total_s": 10.110104059,
+        "model_load_s": 0.000818251,
+        "prompt_eval_s": 0.338793,
+        "generation_s": 9.649628,
+        "prompt_tokens": 6913,
+        "output_tokens": 375,
+        "total_tokens": 7288,
+        "generation_tokens_per_s": 38.86160171148567,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "User A",
+      "text": "We need it from the beginning. A lot of our customers are first-timers, not registered.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the privacy policy update, which is a missing context. The protocol payload should resolve the missing information about the privacy policy update.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PRIVACY_POLICY_UPDATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation that the privacy policy update is being handled."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the privacy policy update, which is a missing context. The protocol payload should resolve the missing information about the privacy policy update.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PRIVACY_POLICY_UPDATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation that the privacy policy update is being handled."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 8.318368674721569,
+        "ollama_total_s": 8.317145583,
+        "model_load_s": 0.000789239,
+        "prompt_eval_s": 0.060953,
+        "generation_s": 8.144566,
+        "prompt_tokens": 6953,
+        "output_tokens": 378,
+        "total_tokens": 7331,
+        "generation_tokens_per_s": 46.41131276976576,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "User B",
+      "text": "Got it. I'll prioritize *that feature*. Also, I noticed in *the second API guide* there's a section on handling failed payments. Do you want to display *custom error messages* or stick with *the defaults*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.470910267904401,
+        "ollama_total_s": 6.469650145,
+        "model_load_s": 0.000876176,
+        "prompt_eval_s": 0.269183,
+        "generation_s": 6.090346,
+        "prompt_tokens": 7021,
+        "output_tokens": 270,
+        "total_tokens": 7291,
+        "generation_tokens_per_s": 44.33245664532031,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "User A",
+      "text": "Custom, please. I don't want users confused; *those default ones* are too vague.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.187030121684074,
+        "ollama_total_s": 6.185610049,
+        "model_load_s": 0.000822524,
+        "prompt_eval_s": 0.13856,
+        "generation_s": 6.024541,
+        "prompt_tokens": 7061,
+        "output_tokens": 270,
+        "total_tokens": 7331,
+        "generation_tokens_per_s": 44.816692259211116,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "User B",
+      "text": "Understood. I'll draft some options and send you *the list*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.261214043945074,
+        "ollama_total_s": 6.259826512,
+        "model_load_s": 0.001069478,
+        "prompt_eval_s": 0.071165,
+        "generation_s": 6.150037,
+        "prompt_tokens": 7097,
+        "output_tokens": 270,
+        "total_tokens": 7367,
+        "generation_tokens_per_s": 43.90217489748436,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "User A",
+      "text": "Great. Now, about *the onboarding flow* you mentioned, can you walk me through *that section* of the docs?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 7.496167705859989,
+        "ollama_total_s": 7.494902103,
+        "model_load_s": 0.00086042,
+        "prompt_eval_s": 0.050676,
+        "generation_s": 7.40816,
+        "prompt_tokens": 7144,
+        "output_tokens": 270,
+        "total_tokens": 7414,
+        "generation_tokens_per_s": 36.44629705621909,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "User B",
+      "text": "Sure. In *that part*, you start with email verification, then collect payment details, and finally show *the welcome screen*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 7.038498031906784,
+        "ollama_total_s": 7.037305319,
+        "model_load_s": 0.010814753,
+        "prompt_eval_s": 0.055117,
+        "generation_s": 6.886087,
+        "prompt_tokens": 7191,
+        "output_tokens": 270,
+        "total_tokens": 7461,
+        "generation_tokens_per_s": 39.20949590093765,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "User A",
+      "text": "I want to add a short survey on *the welcome screen*, just two questions. Can you fit that in?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.856138943228871,
+        "ollama_total_s": 6.855040397,
+        "model_load_s": 0.000837149,
+        "prompt_eval_s": 0.202284,
+        "generation_s": 6.562456,
+        "prompt_tokens": 7234,
+        "output_tokens": 270,
+        "total_tokens": 7504,
+        "generation_tokens_per_s": 41.14313299776791,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "User B",
+      "text": "No problem. I'll adjust *the onboarding code* accordingly.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.432203095871955,
+        "ollama_total_s": 6.431147997,
+        "model_load_s": 0.0229493,
+        "prompt_eval_s": 0.241362,
+        "generation_s": 6.017699,
+        "prompt_tokens": 7268,
+        "output_tokens": 270,
+        "total_tokens": 7538,
+        "generation_tokens_per_s": 44.86764791658739,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "User A",
+      "text": "Thanks. Also, do you have any blockers, Raj? I want to be sure we’re aligned before *that call* with the marketing team.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.461328761186451,
+        "ollama_total_s": 6.460116971,
+        "model_load_s": 0.000853879,
+        "prompt_eval_s": 0.224148,
+        "generation_s": 6.209201,
+        "prompt_tokens": 7318,
+        "output_tokens": 270,
+        "total_tokens": 7588,
+        "generation_tokens_per_s": 43.483855652281186,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "User B",
+      "text": "The only blocker is getting *the API keys* from both payment providers. I emailed *them* yesterday, waiting for a response.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "API_KEY_ORIGIN",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 24",
+          "ground_truth_question": "User B waiting for 'the API keys'—need to resolve which provider and type."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.657522923313081,
+        "ollama_total_s": 6.656365506,
+        "model_load_s": 0.000793296,
+        "prompt_eval_s": 0.067278,
+        "generation_s": 6.497108,
+        "prompt_tokens": 7365,
+        "output_tokens": 270,
+        "total_tokens": 7635,
+        "generation_tokens_per_s": 41.55695118505033,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "User A",
+      "text": "Let me know when *they* reply. If needed, I can reach out directly to *our rep* at PayPal.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_CONTACT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 25",
+          "ground_truth_question": "User A mentioned 'our rep at PayPal'. Need to resolve their contact details."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 7.474362850189209,
+        "ollama_total_s": 7.473246938,
+        "model_load_s": 0.000798052,
+        "prompt_eval_s": 0.108066,
+        "generation_s": 6.754758,
+        "prompt_tokens": 7410,
+        "output_tokens": 270,
+        "total_tokens": 7680,
+        "generation_tokens_per_s": 39.971824305178664,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "User B",
+      "text": "That would help. Do you have *his* contact info handy?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 5.999833177309483,
+        "ollama_total_s": 5.998743865,
+        "model_load_s": 0.000841185,
+        "prompt_eval_s": 0.171085,
+        "generation_s": 5.712115,
+        "prompt_tokens": 7444,
+        "output_tokens": 270,
+        "total_tokens": 7714,
+        "generation_tokens_per_s": 47.26795591475312,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "User A",
+      "text": "Yes, I'll send *his details* right after this meeting.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 7.001246596686542,
+        "ollama_total_s": 7.00009197,
+        "model_load_s": 0.014814702,
+        "prompt_eval_s": 0.194636,
+        "generation_s": 6.691374,
+        "prompt_tokens": 7478,
+        "output_tokens": 270,
+        "total_tokens": 7748,
+        "generation_tokens_per_s": 40.350457170679746,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "User B",
+      "text": "Thanks. Now, for the Stripe integration, should I use *the sandbox environment* or connect to production for testing?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 7.180126814171672,
+        "ollama_total_s": 7.178956251,
+        "model_load_s": 0.000926787,
+        "prompt_eval_s": 0.057006,
+        "generation_s": 7.057137,
+        "prompt_tokens": 7522,
+        "output_tokens": 270,
+        "total_tokens": 7792,
+        "generation_tokens_per_s": 38.259141065279024,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "User A",
+      "text": "Start with *the sandbox*. Marketing wants to review *the flow* before we push live.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 5.568064974155277,
+        "ollama_total_s": 5.56678478,
+        "model_load_s": 0.000984518,
+        "prompt_eval_s": 0.145278,
+        "generation_s": 5.365424,
+        "prompt_tokens": 7561,
+        "output_tokens": 270,
+        "total_tokens": 7831,
+        "generation_tokens_per_s": 50.32221125487939,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "User B",
+      "text": "Got it. I'll set up *the test accounts*. Also, for PayPal, did *the coordinator* confirm *the onboarding timeline*?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about Stripe integration sandbox testing. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "API_TESTING_ENVIRONMENT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 27"
+          },
+          "natural_language_fallback": "Confirming the testing environment with the Stripe integration setup."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "ONBOARDING_LAUNCH_DATE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 30",
+          "ground_truth_question": "User B mentioned 'the onboarding timeline' confirmed by 'the coordinator.' Need to resolve timeline."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about Stripe integration sandbox testing. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "API_TESTING_ENVIRONMENT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 27"
+          },
+          "natural_language_fallback": "Confirming the testing environment with the Stripe integration setup."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 9.510805276688188,
+        "ollama_total_s": 9.509563785,
+        "model_load_s": 0.002313306,
+        "prompt_eval_s": 0.109784,
+        "generation_s": 8.631429,
+        "prompt_tokens": 7611,
+        "output_tokens": 367,
+        "total_tokens": 7978,
+        "generation_tokens_per_s": 42.519031321464844,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "User A",
+      "text": "She'll confirm *that* later today. I’ll update you.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.24398981127888,
+        "ollama_total_s": 6.24273337,
+        "model_load_s": 0.000869228,
+        "prompt_eval_s": 0.061068,
+        "generation_s": 6.097034,
+        "prompt_tokens": 7645,
+        "output_tokens": 270,
+        "total_tokens": 7915,
+        "generation_tokens_per_s": 44.28382718548068,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "User B",
+      "text": "Okay, thanks. Shall I send *status updates* every two days, or do you prefer daily check-ins?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.343942088074982,
+        "ollama_total_s": 6.342501111,
+        "model_load_s": 0.000977886,
+        "prompt_eval_s": 0.060541,
+        "generation_s": 6.173621,
+        "prompt_tokens": 7688,
+        "output_tokens": 270,
+        "total_tokens": 7958,
+        "generation_tokens_per_s": 43.73446312949888,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "User A",
+      "text": "Every two days is fine. But if *something urgent* pops up, let me know immediately.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the security and onboarding flow for PayPal integration. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "PAYMENT_PROVIDER_SECURITY",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 24"
+          },
+          "natural_language_fallback": "Requesting confirmation of the security and onboarding flow for PayPal integration."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the security and onboarding flow for PayPal integration. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "PAYMENT_PROVIDER_SECURITY",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 24"
+          },
+          "natural_language_fallback": "Requesting confirmation of the security and onboarding flow for PayPal integration."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 9.999721641652286,
+        "ollama_total_s": 9.998180566,
+        "model_load_s": 0.00277136,
+        "prompt_eval_s": 0.200084,
+        "generation_s": 9.696188,
+        "prompt_tokens": 7728,
+        "output_tokens": 379,
+        "total_tokens": 8107,
+        "generation_tokens_per_s": 39.0875259431851,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "User B",
+      "text": "Understood. By the way, should I include *the feature request tracker* in our repo, or keep it offline?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the feature request tracker in the repo. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "FEATURE_REQUEST_TRACKER_IN_REPO",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access the feature request tracker in the repository."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the feature request tracker in the repo. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "FEATURE_REQUEST_TRACKER_IN_REPO",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access the feature request tracker in the repository."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 10.218259104993194,
+        "ollama_total_s": 10.216142918,
+        "model_load_s": 0.001545375,
+        "prompt_eval_s": 0.089435,
+        "generation_s": 9.965351,
+        "prompt_tokens": 7773,
+        "output_tokens": 369,
+        "total_tokens": 8142,
+        "generation_tokens_per_s": 37.02829935443317,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "User A",
+      "text": "Put it in *the repo*. That way, everyone has visibility.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.65585292968899,
+        "ollama_total_s": 6.654154127,
+        "model_load_s": 0.001221665,
+        "prompt_eval_s": 0.209887,
+        "generation_s": 6.339149,
+        "prompt_tokens": 7807,
+        "output_tokens": 270,
+        "total_tokens": 8077,
+        "generation_tokens_per_s": 42.59246785333489,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "User B",
+      "text": "Will do. Last question: for *the checkout page* layout, do you want me to follow *the Figma mockup* from last week, or has *the designer* sent a new version?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "DESIGN_FILE_LATEST",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 36-37",
+          "ground_truth_question": "User A mentioned a new Figma design from 'the designer.' Need to resolve who and which version."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 7.858467080630362,
+        "ollama_total_s": 7.856947125,
+        "model_load_s": 0.000965046,
+        "prompt_eval_s": 0.164182,
+        "generation_s": 7.625173,
+        "prompt_tokens": 7869,
+        "output_tokens": 270,
+        "total_tokens": 8139,
+        "generation_tokens_per_s": 35.40903268686494,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "User A",
+      "text": "*She* sent a new one yesterday. I'll forward *it* to you after this call.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.43709576735273,
+        "ollama_total_s": 6.435679894,
+        "model_load_s": 0.001279765,
+        "prompt_eval_s": 0.24538,
+        "generation_s": 6.137415,
+        "prompt_tokens": 7909,
+        "output_tokens": 270,
+        "total_tokens": 8179,
+        "generation_tokens_per_s": 43.992462624736966,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "User B",
+      "text": "Perfect, I'll incorporate *those changes* into the layout. Anything else before I start the implementation?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "MEETING_WRAPUP",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 38",
+          "ground_truth_question": "User B asked for final topics; User A confirmed none. No actionable info."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.7590405461378396,
+        "ollama_total_s": 6.75753145,
+        "model_load_s": 0.001681266,
+        "prompt_eval_s": 0.092822,
+        "generation_s": 6.582292,
+        "prompt_tokens": 7950,
+        "output_tokens": 270,
+        "total_tokens": 8220,
+        "generation_tokens_per_s": 41.01914652221445,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "User A",
+      "text": "No, that's all for now. We'll touch base after *my meeting* with marketing.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 7.3328662272542715,
+        "ollama_total_s": 7.33090534,
+        "model_load_s": 0.00124255,
+        "prompt_eval_s": 0.57294,
+        "generation_s": 6.563192,
+        "prompt_tokens": 7990,
+        "output_tokens": 270,
+        "total_tokens": 8260,
+        "generation_tokens_per_s": 41.13851918395805,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "User B",
+      "text": "Sounds good. Good luck with *that meeting*!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.462110347114503,
+        "ollama_total_s": 6.460266026,
+        "model_load_s": 0.001200038,
+        "prompt_eval_s": 0.248278,
+        "generation_s": 6.184077,
+        "prompt_tokens": 8021,
+        "output_tokens": 270,
+        "total_tokens": 8291,
+        "generation_tokens_per_s": 43.66051716367697,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "User A",
+      "text": "Thanks, Raj. Have a productive evening *there*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.2079050950706005,
+        "ollama_total_s": 6.206083109,
+        "model_load_s": 0.00108041,
+        "prompt_eval_s": 0.18226,
+        "generation_s": 5.876765,
+        "prompt_tokens": 8053,
+        "output_tokens": 270,
+        "total_tokens": 8323,
+        "generation_tokens_per_s": 45.94364416477433,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "User B",
+      "text": "You too *over there*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 7.22712372476235,
+        "ollama_total_s": 7.224191048,
+        "model_load_s": 0.001503321,
+        "prompt_eval_s": 0.319202,
+        "generation_s": 6.672143,
+        "prompt_tokens": 8080,
+        "output_tokens": 270,
+        "total_tokens": 8350,
+        "generation_tokens_per_s": 40.4667585811635,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "User A",
+      "text": "By the way, it's sunny *here* today. Hope Bangalore weather is treating you well.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "WEATHER_COMMENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 43",
+          "ground_truth_question": "User A remarked about the weather. No query necessary (testing filter)."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 7.076436172239482,
+        "ollama_total_s": 7.074459332,
+        "model_load_s": 0.006958385,
+        "prompt_eval_s": 0.208143,
+        "generation_s": 6.7374,
+        "prompt_tokens": 8120,
+        "output_tokens": 270,
+        "total_tokens": 8390,
+        "generation_tokens_per_s": 40.07480630510286,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "User B",
+      "text": "It's monsoon *here* actually. Makes it hard to step outside.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_OBSERVATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 44",
+          "ground_truth_question": "User B made a casual weather remark. Filter as LOW_VALUE."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 7.609045409131795,
+        "ollama_total_s": 7.607580339,
+        "model_load_s": 0.001073596,
+        "prompt_eval_s": 0.240876,
+        "generation_s": 7.257778,
+        "prompt_tokens": 8156,
+        "output_tokens": 270,
+        "total_tokens": 8426,
+        "generation_tokens_per_s": 37.20146854863844,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "User A",
+      "text": "Stay dry! I'll send *those files* shortly.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 5.820273871067911,
+        "ollama_total_s": 5.81896592,
+        "model_load_s": 0.000807932,
+        "prompt_eval_s": 0.450287,
+        "generation_s": 5.201011,
+        "prompt_tokens": 8188,
+        "output_tokens": 270,
+        "total_tokens": 8458,
+        "generation_tokens_per_s": 51.91298384102629,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 46,
+      "speaker": "User B",
+      "text": "Thanks. Have a great day, Sofia.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 6.1040428089909256,
+        "ollama_total_s": 6.102873996,
+        "model_load_s": 0.001266339,
+        "prompt_eval_s": 0.215045,
+        "generation_s": 5.804151,
+        "prompt_tokens": 8217,
+        "output_tokens": 270,
+        "total_tokens": 8487,
+        "generation_tokens_per_s": 46.518431377819084,
+        "json_parse_ok": true,
+        "thinking_returned": false,
+        "thinking_chars": 0,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}
