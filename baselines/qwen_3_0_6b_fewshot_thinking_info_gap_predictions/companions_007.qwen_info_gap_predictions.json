@@ -1,0 +1,3132 @@
+{
+  "dataset_id": "scenario_protocol_001",
+  "file": "companions_007.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/companions_007.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-27T17:34:27.247396+00:00",
+    "scenario_request": "{'summary': \"Priya, a 29-year-old architect living in Philadelphia, and her partner Max have recently adopted Luna, a young energetic golden retriever. Priya is structured and values routines, setting up schedules for feeding and walking Luna. Max's unpredictable work schedule sometimes leads to missed tasks. Priya initiates gentle conversations to improve delegation, creating reminders for both, and together they develop a more balanced system. The experience strengthens their relationship through compromise, openness, and shared responsibility.\", 'relationship': 'Romantic Partners / Cohabitants'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:36310/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 12,
+    "qwen_predicted_gaps": 27,
+    "detected_ground_truth_gaps": 0,
+    "missed_ground_truth_gaps": 12,
+    "detected_but_bad_question": 0,
+    "true_positives": 0,
+    "false_negatives": 12,
+    "false_positive_gaps": 27,
+    "detection_recall": 0.0,
+    "detection_precision": 0.0,
+    "detection_f1": 0.0,
+    "true_positive_rate_at_threshold": 0.0,
+    "strict_end_to_end_precision_at_threshold": 0.0,
+    "end_to_end_f1_at_threshold": 0.0,
+    "false_positive_discovery_rate": 1.0,
+    "false_positives_per_turn": 0.5625,
+    "turn_level": {
+      "turns": 48,
+      "tp": 8,
+      "fp": 18,
+      "fn": 4,
+      "tn": 18,
+      "precision": 0.3076923076923077,
+      "recall": 0.6666666666666666,
+      "f1": 0.42105263157894735,
+      "false_positive_rate": 0.5,
+      "specificity": 0.5,
+      "accuracy": 0.5416666666666666
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 0,
+      "intent_accuracy": 0.0,
+      "urgency_accuracy": 0.0,
+      "value_accuracy": 0.0,
+      "mean_slot_similarity": null,
+      "mean_question_similarity": null
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 9,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 3,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 48,
+    "median_latency_per_turn_s": 18.013880238999263,
+    "mean_latency_per_turn_s": 31.593368612186776,
+    "total_prompt_tokens": 343900,
+    "total_output_tokens": 57333,
+    "json_parse_failures": 2,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 48,
+    "turns_hit_num_predict_limit": 2,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 4,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about Luna's bowl being empty, which is a missing context. The assistant needs to resolve this to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "Luna_Bowl_Contents",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 5"
+      },
+      "natural_language_fallback": "Check if the bowl is empty and confirm the contents."
+    },
+    {
+      "trigger_turn_id": 5,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned filling the bowl, but the assistant's response is about setting a reminder. This indicates a missing context about the bowl's state or purpose.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "BOWL_STATE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the bowl is empty. If not, set a reminder."
+    },
+    {
+      "trigger_turn_id": 6,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned adding a reminder to feed Luna, but the context about the feeding schedule is missing. The assistant should resolve this to ensure proper context for the reminder.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FEEDING_SCHEDULE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 4"
+      },
+      "natural_language_fallback": "Confirm the feeding schedule and reminder context."
+    },
+    {
+      "trigger_turn_id": 7,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A indicated setting a reminder for both, but the context of the bowl's state and time is missing. This requires protocol to resolve the missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "REMINDER_TIME_AND_METHOD",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the time and method for setting the reminder."
+    },
+    {
+      "trigger_turn_id": 9,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the person taking Luna for her evening walk. This is a direct request for clarification.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "FEEDER_PERSON",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the person's identity and availability for feeding Luna."
+    },
+    {
+      "trigger_turn_id": 10,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant did not resolve the missing context about the feeding time. The protocol query should address this to ensure accuracy.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FEEDING_TIME_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the feeding time context is specified. If not, provide a relevant context."
+    },
+    {
+      "trigger_turn_id": 12,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about Sarah's availability for feeding Luna, which is part of the feeding process. This indicates a missing context about the method or entity involved.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "FEEDING_METHOD",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the feeding method or entity involved."
+    },
+    {
+      "trigger_turn_id": 13,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A provided a key to Luna, but the context about feeding timing or method is missing. This could block the assistant from proceeding accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FEEDING_TIMING_METHOD",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation on feeding timing or method."
+    },
+    {
+      "trigger_turn_id": 15,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed that they'll let Luna know if needed, but there's an assumption about the context or entity involved. This could be a missing context or entity that needs resolution.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FEEDING_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if there's a specific reminder or context for feeding Luna."
+    },
+    {
+      "trigger_turn_id": 16,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the location of Luna's leash, which is in the basket. Confirming the location ensures the assistant knows where to find it.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "LEASH_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the leash is in the basket. If not, suggest checking the location."
+    },
+    {
+      "trigger_turn_id": 18,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about feeding method or time.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FEEDING_METHOD",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check feeding schedule details."
+    },
+    {
+      "trigger_turn_id": 19,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the location of Luna's leash.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "LEASH_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the location of the leash using the provided information."
+    },
+    {
+      "trigger_turn_id": 20,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about feeding and walking for Luna, but the assistant didn't transfer the information. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "Luna_FEEDING_AND_WALKING_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the context transfer for feeding and walking."
+    },
+    {
+      "trigger_turn_id": 21,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the construction site's location. The user's text specifies the location, but the assistant should confirm it to ensure accuracy.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CONSTRUCTION_SITE_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the construction site location to ensure no errors."
+    },
+    {
+      "trigger_turn_id": 24,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B mentioned the bowl's emptiness, but the assistant did not address the context of the feeding process.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FEEDING_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the feeding context with the assistant."
+    },
+    {
+      "trigger_turn_id": 24,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A suggested setting a reminder, but the assistant did not confirm if the context of the feeding process was addressed.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "FEEDING_CONTEXT",
+        "urgency": "NONE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the feeding context was addressed with the assistant."
+    },
+    {
+      "trigger_turn_id": 25,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the bowl's location is in the basket. Requesting confirmation that the bowl is still there.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "BOWL_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the bowl is still in the basket. If not, confirm with the assistant."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant did not specify the refill action, which could be a missing context. The protocol payload should resolve this gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "WATER_REFILL",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the refill was done and confirm the action."
+    },
+    {
+      "trigger_turn_id": 29,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about refill water for Luna, which is a specific action. The assistant should resolve this missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "WATER_REFILL_CONFIRMATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm refill action with user."
+    },
+    {
+      "trigger_turn_id": 30,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the refill of Luna's water, but the method isn't specified. The assistant needs to confirm the timing or method to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FEEDING_METHOD",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please specify the feeding method or time to ensure accuracy."
+    },
+    {
+      "trigger_turn_id": 31,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about Luna's water refill, indicating a missing context about the refill's purpose or method. This is a necessary protocol query to ensure the assistant addresses the refill correctly.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "REFILL_PURPOSE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the refill's purpose and method."
+    },
+    {
+      "trigger_turn_id": 33,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A requested syncing with the phone app for the dog tracker. This is a routine action, but the protocol query is needed to confirm the sync process.",
+      "protocol_payload": {
+        "intent": "REQUEST_PERMISSION",
+        "target_slot": "SYNC_PHONE_APP",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the sync process with the phone app."
+    },
+    {
+      "trigger_turn_id": 36,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B mentioned a new dog tracker, but the context is missing. The assistant needs to resolve this to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DOG_TRACKER_INFORMATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the details of the dog tracker with the partner."
+    },
+    {
+      "trigger_turn_id": 37,
+      "query_quality_check": "LOW_VALUE",
+      "reason": "The folder's color or relation to the treat is not specified. It's already mentioned, but context is missing.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FOLDER_COLOR",
+        "urgency": "NONE",
+        "context_ref": "FOLDER_RELATIONSHIP"
+      },
+      "natural_language_fallback": "Check if the folder is linked to the treat container. If not, confirm the connection."
+    },
+    {
+      "trigger_turn_id": 38,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The vaccination card location is not specified, which could be a gap in the protocol. The assistant did not provide the exact location, which might affect the process.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "VACCINATION_CARD_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 39"
+      },
+      "natural_language_fallback": "Please confirm the exact location of the vaccination card. If you have a specific folder, share it with me."
+    },
+    {
+      "trigger_turn_id": 42,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B mentioned bringing Luna and her dog-friendly patio, but the partner's time management is not specified. This is a missing context about their schedule.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "PARTNER_TIME_MANAGEMENT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the partner's schedule and how they handle tasks like feeding and walking."
+    },
+    {
+      "trigger_turn_id": 44,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the dog's tracking method. The conversation is about their relationship, but no specific details are provided.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DOG_TRACKING_METHOD",
+        "urgency": "ROUTINE",
+        "context_ref": "User A's text about the dog tracker being on the phone app"
+      },
+      "natural_language_fallback": "Confirm the tracking method and details."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "User A",
+      "text": "I just got back home, Luna's super excited—she's bouncing all over *here*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.448275802991702,
+        "ollama_total_s": 13.446766595,
+        "model_load_s": 0.000756868,
+        "prompt_eval_s": 0.203669,
+        "generation_s": 13.192732,
+        "prompt_tokens": 6259,
+        "output_tokens": 570,
+        "total_tokens": 6829,
+        "generation_tokens_per_s": 43.20560745113294,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1679,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "User B",
+      "text": "Wish I could see her now. I'm still at *work* but I'll leave as soon as I finish this call.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 10.9898658329912,
+        "ollama_total_s": 10.988652277,
+        "model_load_s": 0.000822013,
+        "prompt_eval_s": 0.069257,
+        "generation_s": 10.778838,
+        "prompt_tokens": 6305,
+        "output_tokens": 484,
+        "total_tokens": 6789,
+        "generation_tokens_per_s": 44.902799355552055,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1274,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "User A",
+      "text": "No worries, Luna's happy. Did you remember to feed her *earlier*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.663596090002102,
+        "ollama_total_s": 12.66260213,
+        "model_load_s": 0.000769268,
+        "prompt_eval_s": 0.015238,
+        "generation_s": 12.621666,
+        "prompt_tokens": 6342,
+        "output_tokens": 541,
+        "total_tokens": 6883,
+        "generation_tokens_per_s": 42.86280432392998,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1553,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "User B",
+      "text": "I meant to, but I was running late. Did you get a chance to check if her bowl's empty?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about Luna's bowl being empty, which is a missing context. The assistant needs to resolve this to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Luna_Bowl_Contents",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 5"
+          },
+          "natural_language_fallback": "Check if the bowl is empty and confirm the contents."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about Luna's bowl being empty, which is a missing context. The assistant needs to resolve this to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Luna_Bowl_Contents",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 5"
+          },
+          "natural_language_fallback": "Check if the bowl is empty and confirm the contents."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.012407426998834,
+        "ollama_total_s": 15.011307786,
+        "model_load_s": 0.001249657,
+        "prompt_eval_s": 0.015074,
+        "generation_s": 14.926291,
+        "prompt_tokens": 6384,
+        "output_tokens": 689,
+        "total_tokens": 7073,
+        "generation_tokens_per_s": 46.160161288561234,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1697,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "User A",
+      "text": "Yeah, it's empty, so I'll fill it now. Next time, maybe set a reminder before you leave *there*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 5,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned filling the bowl, but the assistant's response is about setting a reminder. This indicates a missing context about the bowl's state or purpose.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BOWL_STATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the bowl is empty. If not, set a reminder."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 5,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned filling the bowl, but the assistant's response is about setting a reminder. This indicates a missing context about the bowl's state or purpose.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BOWL_STATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the bowl is empty. If not, set a reminder."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 25.068136718997266,
+        "ollama_total_s": 25.066978781,
+        "model_load_s": 0.0039207,
+        "prompt_eval_s": 0.016795,
+        "generation_s": 24.965571,
+        "prompt_tokens": 6430,
+        "output_tokens": 1044,
+        "total_tokens": 7474,
+        "generation_tokens_per_s": 41.817589511571754,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3293,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "User B",
+      "text": "Good idea. I can add it to my phone when I'm back at *home*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 6,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned adding a reminder to feed Luna, but the context about the feeding schedule is missing. The assistant should resolve this to ensure proper context for the reminder.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_SCHEDULE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Confirm the feeding schedule and reminder context."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 6,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned adding a reminder to feed Luna, but the context about the feeding schedule is missing. The assistant should resolve this to ensure proper context for the reminder.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_SCHEDULE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Confirm the feeding schedule and reminder context."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.875060455000494,
+        "ollama_total_s": 17.874005863,
+        "model_load_s": 0.000748281,
+        "prompt_eval_s": 0.108766,
+        "generation_s": 17.742461,
+        "prompt_tokens": 6468,
+        "output_tokens": 628,
+        "total_tokens": 7096,
+        "generation_tokens_per_s": 35.39531522712661,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1366,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "User A",
+      "text": "Or, I can set one for *both* of us. That way, whoever's *here* at feeding time can do it.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A indicated setting a reminder for both, but the context of the bowl's state and time is missing. This requires protocol to resolve the missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "REMINDER_TIME_AND_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the time and method for setting the reminder."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A indicated setting a reminder for both, but the context of the bowl's state and time is missing. This requires protocol to resolve the missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "REMINDER_TIME_AND_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the time and method for setting the reminder."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.977509884993196,
+        "ollama_total_s": 18.976439475,
+        "model_load_s": 0.003212649,
+        "prompt_eval_s": 0.016425999,
+        "generation_s": 18.833009,
+        "prompt_tokens": 6515,
+        "output_tokens": 750,
+        "total_tokens": 7265,
+        "generation_tokens_per_s": 39.823694662918705,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1905,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "User B",
+      "text": "Perfect. By the way, who's taking Luna for her *evening walk* today?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.97301037199213,
+        "ollama_total_s": 16.97195911,
+        "model_load_s": 0.003809556,
+        "prompt_eval_s": 0.082281,
+        "generation_s": 16.845175,
+        "prompt_tokens": 6553,
+        "output_tokens": 677,
+        "total_tokens": 7230,
+        "generation_tokens_per_s": 40.189549826582386,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2144,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "User A",
+      "text": "I have a work call at 6:15, so I can't. Can you do it when you get *here*?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the person taking Luna for her evening walk. This is a direct request for clarification.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "FEEDER_PERSON",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the person's identity and availability for feeding Luna."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "EVENT_TIME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 10",
+          "ground_truth_question": "User A asked User B to take Luna for an evening walk upon arrival. Requesting expected arrival time from User B's calendar."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the person taking Luna for her evening walk. This is a direct request for clarification.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "FEEDER_PERSON",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the person's identity and availability for feeding Luna."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 26.009938601011527,
+        "ollama_total_s": 26.0089778,
+        "model_load_s": 0.000764807,
+        "prompt_eval_s": 0.039323,
+        "generation_s": 25.925605,
+        "prompt_tokens": 6600,
+        "output_tokens": 1048,
+        "total_tokens": 7648,
+        "generation_tokens_per_s": 40.423357526275666,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3090,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "User B",
+      "text": "Should be fine. I think I can make it by *then* if the call doesn't run late.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant did not resolve the missing context about the feeding time. The protocol query should address this to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_TIME_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the feeding time context is specified. If not, provide a relevant context."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant did not resolve the missing context about the feeding time. The protocol query should address this to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_TIME_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the feeding time context is specified. If not, provide a relevant context."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.42114009600482,
+        "ollama_total_s": 17.42019378,
+        "model_load_s": 0.000869646,
+        "prompt_eval_s": 0.01868,
+        "generation_s": 17.291658,
+        "prompt_tokens": 6645,
+        "output_tokens": 702,
+        "total_tokens": 7347,
+        "generation_tokens_per_s": 40.59761070916392,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1700,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "User A",
+      "text": "If you're delayed, maybe *Sarah* could help? She said she’s around tonight.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.330392625997774,
+        "ollama_total_s": 16.329318657,
+        "model_load_s": 0.000687837,
+        "prompt_eval_s": 0.05745,
+        "generation_s": 16.249345,
+        "prompt_tokens": 6684,
+        "output_tokens": 665,
+        "total_tokens": 7349,
+        "generation_tokens_per_s": 40.924726504360635,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1917,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "User B",
+      "text": "That's true. Does she have a spare key to *this place*?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about Sarah's availability for feeding Luna, which is part of the feeding process. This indicates a missing context about the method or entity involved.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "FEEDING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the feeding method or entity involved."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_ACCESS_PERMISSION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 11",
+          "ground_truth_question": "User B referenced 'Sarah' regarding access to the apartment. Requesting Sarah's identity and access rights."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about Sarah's availability for feeding Luna, which is part of the feeding process. This indicates a missing context about the method or entity involved.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "FEEDING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the feeding method or entity involved."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.568943423000746,
+        "ollama_total_s": 21.567876738,
+        "model_load_s": 0.004668841,
+        "prompt_eval_s": 0.019678,
+        "generation_s": 21.450855,
+        "prompt_tokens": 6720,
+        "output_tokens": 817,
+        "total_tokens": 7537,
+        "generation_tokens_per_s": 38.0870599330423,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2273,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "User A",
+      "text": "Yep, I gave her one last week after the pet emergency.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A provided a key to Luna, but the context about feeding timing or method is missing. This could block the assistant from proceeding accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_TIMING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation on feeding timing or method."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A provided a key to Luna, but the context about feeding timing or method is missing. This could block the assistant from proceeding accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_TIMING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation on feeding timing or method."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.465737801001524,
+        "ollama_total_s": 17.464520596,
+        "model_load_s": 0.000758308,
+        "prompt_eval_s": 0.019959,
+        "generation_s": 17.378463,
+        "prompt_tokens": 6753,
+        "output_tokens": 661,
+        "total_tokens": 7414,
+        "generation_tokens_per_s": 38.03558461988267,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1486,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "User B",
+      "text": "Awesome. Should I text *her* and let her know, just in case?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.694582621988957,
+        "ollama_total_s": 13.693353234,
+        "model_load_s": 0.011466283,
+        "prompt_eval_s": 0.067071,
+        "generation_s": 13.548778,
+        "prompt_tokens": 6790,
+        "output_tokens": 532,
+        "total_tokens": 7322,
+        "generation_tokens_per_s": 39.26553376252825,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1487,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "User A",
+      "text": "Yes, please. I’ll let Luna know she's coming if needed.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed that they'll let Luna know if needed, but there's an assumption about the context or entity involved. This could be a missing context or entity that needs resolution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if there's a specific reminder or context for feeding Luna."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed that they'll let Luna know if needed, but there's an assumption about the context or entity involved. This could be a missing context or entity that needs resolution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if there's a specific reminder or context for feeding Luna."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.00564758499968,
+        "ollama_total_s": 20.004626118,
+        "model_load_s": 0.000782176,
+        "prompt_eval_s": 0.020772,
+        "generation_s": 19.838583,
+        "prompt_tokens": 6825,
+        "output_tokens": 768,
+        "total_tokens": 7593,
+        "generation_tokens_per_s": 38.71244231505849,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1960,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "User B",
+      "text": "Got it. Also, where is Luna's leash? Is it still in *the basket* by the door?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the location of Luna's leash, which is in the basket. Confirming the location ensures the assistant knows where to find it.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LEASH_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the leash is in the basket. If not, suggest checking the location."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "OBJECT_LOCATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 16",
+          "ground_truth_question": "User B must retrieve Luna's leash. Requesting precise location of 'the basket' from User A's context."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the location of Luna's leash, which is in the basket. Confirming the location ensures the assistant knows where to find it.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LEASH_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the leash is in the basket. If not, suggest checking the location."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.12935184300295,
+        "ollama_total_s": 18.128296484,
+        "model_load_s": 0.000702619,
+        "prompt_eval_s": 0.02357,
+        "generation_s": 18.032301,
+        "prompt_tokens": 6868,
+        "output_tokens": 742,
+        "total_tokens": 7610,
+        "generation_tokens_per_s": 41.14838145170713,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1748,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "User A",
+      "text": "That's right, but the harness is in *the closet*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.087124641999253,
+        "ollama_total_s": 14.086098588,
+        "model_load_s": 0.000680655,
+        "prompt_eval_s": 0.162131,
+        "generation_s": 13.883151,
+        "prompt_tokens": 6902,
+        "output_tokens": 552,
+        "total_tokens": 7454,
+        "generation_tokens_per_s": 39.760426145332566,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1603,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "User B",
+      "text": "Thanks. And what about *her* favorite toy? Should I bring it for the walk?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about feeding method or time.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check feeding schedule details."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "OBJECT_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 19",
+          "ground_truth_question": "User B asked about 'her' favorite toy. Confirming that 'her' refers to Luna and requesting toy details."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about feeding method or time.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check feeding schedule details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 25.892780808004318,
+        "ollama_total_s": 25.891759243,
+        "model_load_s": 0.000711588,
+        "prompt_eval_s": 0.078042,
+        "generation_s": 25.743019,
+        "prompt_tokens": 6941,
+        "output_tokens": 1022,
+        "total_tokens": 7963,
+        "generation_tokens_per_s": 39.700083350752294,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2689,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "User A",
+      "text": "She loves the blue ball. It’s in *her bed* right now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the location of Luna's leash.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LEASH_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the location of the leash using the provided information."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the location of Luna's leash.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LEASH_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the location of the leash using the provided information."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.562672145999386,
+        "ollama_total_s": 18.558953105,
+        "model_load_s": 0.000696971,
+        "prompt_eval_s": 0.078213,
+        "generation_s": 18.236903,
+        "prompt_tokens": 6977,
+        "output_tokens": 672,
+        "total_tokens": 7649,
+        "generation_tokens_per_s": 36.8483618079232,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1669,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "User B",
+      "text": "Alright, I'll grab it. Is there anything else I need to know for *tonight*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about feeding and walking for Luna, but the assistant didn't transfer the information. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Luna_FEEDING_AND_WALKING_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the context transfer for feeding and walking."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about feeding and walking for Luna, but the assistant didn't transfer the information. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Luna_FEEDING_AND_WALKING_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the context transfer for feeding and walking."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.8933221460029,
+        "ollama_total_s": 17.883464411,
+        "model_load_s": 0.008126245,
+        "prompt_eval_s": 0.025053,
+        "generation_s": 17.760173,
+        "prompt_tokens": 7018,
+        "output_tokens": 665,
+        "total_tokens": 7683,
+        "generation_tokens_per_s": 37.44332895856363,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1595,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "User A",
+      "text": "Just remember not to go near *the construction site* at Elm and 11th. It's noisy and Luna gets nervous.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the construction site's location. The user's text specifies the location, but the assistant should confirm it to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONSTRUCTION_SITE_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the construction site location to ensure no errors."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "LOCATION_AVOID",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 21",
+          "ground_truth_question": "User A recommends avoiding 'the construction site' during the walk. Requesting address or map coordinates."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the construction site's location. The user's text specifies the location, but the assistant should confirm it to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONSTRUCTION_SITE_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the construction site location to ensure no errors."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.70720519000315,
+        "ollama_total_s": 17.706171476,
+        "model_load_s": 0.000742955,
+        "prompt_eval_s": 0.10685,
+        "generation_s": 17.554847,
+        "prompt_tokens": 7065,
+        "output_tokens": 705,
+        "total_tokens": 7770,
+        "generation_tokens_per_s": 40.15984873009717,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1784,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "User B",
+      "text": "Thanks for the heads-up. Should I stick to the *park route*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.02525614600745,
+        "ollama_total_s": 14.024259606,
+        "model_load_s": 0.000718109,
+        "prompt_eval_s": 0.030299,
+        "generation_s": 13.914739,
+        "prompt_tokens": 7101,
+        "output_tokens": 590,
+        "total_tokens": 7691,
+        "generation_tokens_per_s": 42.4010827655481,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1673,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "User A",
+      "text": "Yes, go through *Spruce Park* instead, like last time.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 331.6234470190102,
+        "ollama_total_s": 331.622071383,
+        "model_load_s": 0.004540329,
+        "prompt_eval_s": 0.025096,
+        "generation_s": 331.450314,
+        "prompt_tokens": 7136,
+        "output_tokens": 12288,
+        "total_tokens": 19424,
+        "generation_tokens_per_s": 37.07342995608084,
+        "json_parse_ok": false,
+        "thinking_returned": true,
+        "thinking_chars": 1710,
+        "hit_num_predict_limit": true,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "User B",
+      "text": "Sounds good. How late do you expect your call to run?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 2,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 2,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned the bowl's emptiness, but the assistant did not address the context of the feeding process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the feeding context with the assistant."
+        },
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A suggested setting a reminder, but the assistant did not confirm if the context of the feeding process was addressed.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "FEEDING_CONTEXT",
+            "urgency": "NONE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the feeding context was addressed with the assistant."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned the bowl's emptiness, but the assistant did not address the context of the feeding process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the feeding context with the assistant."
+        },
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A suggested setting a reminder, but the assistant did not confirm if the context of the feeding process was addressed.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "FEEDING_CONTEXT",
+            "urgency": "NONE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the feeding context was addressed with the assistant."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 36.46110781800235,
+        "ollama_total_s": 36.459996598,
+        "model_load_s": 0.022018043,
+        "prompt_eval_s": 0.120396,
+        "generation_s": 35.672671,
+        "prompt_tokens": 7169,
+        "output_tokens": 1379,
+        "total_tokens": 8548,
+        "generation_tokens_per_s": 38.657043651146836,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3834,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "User A",
+      "text": "Should be over by 7. If you're back late, leave Luna's dinner in *her bowl* and text me.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the bowl's location is in the basket. Requesting confirmation that the bowl is still there.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BOWL_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the bowl is still in the basket. If not, confirm with the assistant."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the bowl's location is in the basket. Requesting confirmation that the bowl is still there.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BOWL_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the bowl is still in the basket. If not, confirm with the assistant."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.851593714003684,
+        "ollama_total_s": 18.850550548,
+        "model_load_s": 0.000750593,
+        "prompt_eval_s": 0.033076,
+        "generation_s": 18.651529,
+        "prompt_tokens": 7215,
+        "output_tokens": 763,
+        "total_tokens": 7978,
+        "generation_tokens_per_s": 40.90817433787868,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2037,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "User B",
+      "text": "Will do. Did you already prep *her food*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.650447184991208,
+        "ollama_total_s": 14.649404863,
+        "model_load_s": 0.000725443,
+        "prompt_eval_s": 0.031924,
+        "generation_s": 14.566617,
+        "prompt_tokens": 7247,
+        "output_tokens": 602,
+        "total_tokens": 7849,
+        "generation_tokens_per_s": 41.32737203154308,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1718,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "User A",
+      "text": "Just about to mix it now. Fresh chicken tonight!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.898408634995576,
+        "ollama_total_s": 17.897336532,
+        "model_load_s": 0.000787861,
+        "prompt_eval_s": 0.027246,
+        "generation_s": 17.774901,
+        "prompt_tokens": 7278,
+        "output_tokens": 631,
+        "total_tokens": 7909,
+        "generation_tokens_per_s": 35.49949448382301,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1704,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "User B",
+      "text": "Lucky Luna. By the way, did you refill *her water*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant did not specify the refill action, which could be a missing context. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WATER_REFILL",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the refill was done and confirm the action."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant did not specify the refill action, which could be a missing context. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WATER_REFILL",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the refill was done and confirm the action."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.354866269000922,
+        "ollama_total_s": 18.353757492,
+        "model_load_s": 0.003813727,
+        "prompt_eval_s": 0.077834,
+        "generation_s": 18.223615,
+        "prompt_tokens": 7314,
+        "output_tokens": 696,
+        "total_tokens": 8010,
+        "generation_tokens_per_s": 38.19220280937674,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1664,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "User A",
+      "text": "Yep, filled and chilled—she likes it cool.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 29,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about refill water for Luna, which is a specific action. The assistant should resolve this missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WATER_REFILL_CONFIRMATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm refill action with user."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_OBSERVATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 29",
+          "ground_truth_question": "User B made a casual remark about Luna. Not actionable—testing filter."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 29,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about refill water for Luna, which is a specific action. The assistant should resolve this missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WATER_REFILL_CONFIRMATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm refill action with user."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.65446105400042,
+        "ollama_total_s": 16.653365393,
+        "model_load_s": 0.000719038,
+        "prompt_eval_s": 0.0722,
+        "generation_s": 16.54879,
+        "prompt_tokens": 7345,
+        "output_tokens": 621,
+        "total_tokens": 7966,
+        "generation_tokens_per_s": 37.52540215931195,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1289,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "User B",
+      "text": "Haha, she's spoiled already. Did you get that new *dog tracker* from the store?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the refill of Luna's water, but the method isn't specified. The assistant needs to confirm the timing or method to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please specify the feeding method or time to ensure accuracy."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the refill of Luna's water, but the method isn't specified. The assistant needs to confirm the timing or method to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please specify the feeding method or time to ensure accuracy."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.8798262670025,
+        "ollama_total_s": 16.878765935,
+        "model_load_s": 0.001966674,
+        "prompt_eval_s": 0.029457,
+        "generation_s": 16.800830999,
+        "prompt_tokens": 7386,
+        "output_tokens": 623,
+        "total_tokens": 8009,
+        "generation_tokens_per_s": 37.081499125673105,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1390,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "User A",
+      "text": "Yes, it's charging *on my desk*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about Luna's water refill, indicating a missing context about the refill's purpose or method. This is a necessary protocol query to ensure the assistant addresses the refill correctly.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "REFILL_PURPOSE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the refill's purpose and method."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about Luna's water refill, indicating a missing context about the refill's purpose or method. This is a necessary protocol query to ensure the assistant addresses the refill correctly.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "REFILL_PURPOSE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the refill's purpose and method."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.18761293600255,
+        "ollama_total_s": 22.186522664,
+        "model_load_s": 0.000768659,
+        "prompt_eval_s": 0.109621,
+        "generation_s": 22.053123,
+        "prompt_tokens": 7417,
+        "output_tokens": 795,
+        "total_tokens": 8212,
+        "generation_tokens_per_s": 36.049316008440165,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1988,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "User B",
+      "text": "Great, I'll put it on Luna before the walk.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_CONFIRMATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 32",
+          "ground_truth_question": "User B confirmed tracker placement. Not actionable—testing filter."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.96273030299926,
+        "ollama_total_s": 19.961583831,
+        "model_load_s": 0.000746021,
+        "prompt_eval_s": 0.077332,
+        "generation_s": 19.853123,
+        "prompt_tokens": 7449,
+        "output_tokens": 764,
+        "total_tokens": 8213,
+        "generation_tokens_per_s": 38.48261051926188,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2591,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "User A",
+      "text": "Remember to sync it with *the phone app*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested syncing with the phone app for the dog tracker. This is a routine action, but the protocol query is needed to confirm the sync process.",
+          "protocol_payload": {
+            "intent": "REQUEST_PERMISSION",
+            "target_slot": "SYNC_PHONE_APP",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the sync process with the phone app."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested syncing with the phone app for the dog tracker. This is a routine action, but the protocol query is needed to confirm the sync process.",
+          "protocol_payload": {
+            "intent": "REQUEST_PERMISSION",
+            "target_slot": "SYNC_PHONE_APP",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the sync process with the phone app."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.713833683999837,
+        "ollama_total_s": 19.712576301,
+        "model_load_s": 0.000756555,
+        "prompt_eval_s": 0.095749,
+        "generation_s": 19.553041,
+        "prompt_tokens": 7480,
+        "output_tokens": 728,
+        "total_tokens": 8208,
+        "generation_tokens_per_s": 37.23206022019797,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1835,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "User B",
+      "text": "Will do. Anything else for tomorrow morning?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.587420708994614,
+        "ollama_total_s": 14.586119296,
+        "model_load_s": 0.000772921,
+        "prompt_eval_s": 0.099316,
+        "generation_s": 14.455726,
+        "prompt_tokens": 7509,
+        "output_tokens": 516,
+        "total_tokens": 8025,
+        "generation_tokens_per_s": 35.69519787522259,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1370,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "User A",
+      "text": "I have an early meeting, so can you take Luna to *the vet* at 9?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "APPOINTMENT_LOCATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 35",
+          "ground_truth_question": "User A delegated a vet appointment. Requesting the clinic's name and address."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.87958192700171,
+        "ollama_total_s": 17.872349883,
+        "model_load_s": 0.006468324,
+        "prompt_eval_s": 0.032993,
+        "generation_s": 17.739937,
+        "prompt_tokens": 7549,
+        "output_tokens": 612,
+        "total_tokens": 8161,
+        "generation_tokens_per_s": 34.498431420585085,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1770,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "User B",
+      "text": "Sure. Is *her vaccination card* in *the folder* by the fridge?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned a new dog tracker, but the context is missing. The assistant needs to resolve this to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DOG_TRACKER_INFORMATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the details of the dog tracker with the partner."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "OBJECT_LOCATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 37",
+          "ground_truth_question": "User B needs Luna's vaccination card. Requesting the exact physical location of 'the red folder'."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned a new dog tracker, but the context is missing. The assistant needs to resolve this to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DOG_TRACKER_INFORMATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the details of the dog tracker with the partner."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.60068910899281,
+        "ollama_total_s": 18.599562336,
+        "model_load_s": 0.00086022,
+        "prompt_eval_s": 0.033656,
+        "generation_s": 18.494432,
+        "prompt_tokens": 7586,
+        "output_tokens": 665,
+        "total_tokens": 8251,
+        "generation_tokens_per_s": 35.95676796129776,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1522,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "User A",
+      "text": "Yep, it's in *the red folder* next to the treat container.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "LOW_VALUE",
+          "reason": "The folder's color or relation to the treat is not specified. It's already mentioned, but context is missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FOLDER_COLOR",
+            "urgency": "NONE",
+            "context_ref": "FOLDER_RELATIONSHIP"
+          },
+          "natural_language_fallback": "Check if the folder is linked to the treat container. If not, confirm the connection."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "LOW_VALUE",
+          "reason": "The folder's color or relation to the treat is not specified. It's already mentioned, but context is missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FOLDER_COLOR",
+            "urgency": "NONE",
+            "context_ref": "FOLDER_RELATIONSHIP"
+          },
+          "natural_language_fallback": "Check if the folder is linked to the treat container. If not, confirm the connection."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.453502192991436,
+        "ollama_total_s": 21.452363094,
+        "model_load_s": 0.000735094,
+        "prompt_eval_s": 0.250939,
+        "generation_s": 21.116322,
+        "prompt_tokens": 7622,
+        "output_tokens": 701,
+        "total_tokens": 8323,
+        "generation_tokens_per_s": 33.19706907291904,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1737,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "User B",
+      "text": "Perfect. After the vet, do you want to meet up at *the cafe*?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The vaccination card location is not specified, which could be a gap in the protocol. The assistant did not provide the exact location, which might affect the process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "VACCINATION_CARD_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 39"
+          },
+          "natural_language_fallback": "Please confirm the exact location of the vaccination card. If you have a specific folder, share it with me."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "LOCATION_DESTINATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 39",
+          "ground_truth_question": "User B suggested 'the cafe'. Requesting the name and address of 'Bean & Brew' from User A's context."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The vaccination card location is not specified, which could be a gap in the protocol. The assistant did not provide the exact location, which might affect the process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "VACCINATION_CARD_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 39"
+          },
+          "natural_language_fallback": "Please confirm the exact location of the vaccination card. If you have a specific folder, share it with me."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.389530793006998,
+        "ollama_total_s": 21.388001423,
+        "model_load_s": 0.000812426,
+        "prompt_eval_s": 0.060188,
+        "generation_s": 21.222107,
+        "prompt_tokens": 7660,
+        "output_tokens": 760,
+        "total_tokens": 8420,
+        "generation_tokens_per_s": 35.81171275783314,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1925,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "User A",
+      "text": "Absolutely. Let's go to *Bean & Brew* on Walnut.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 331.3495218419994,
+        "ollama_total_s": 331.348253777,
+        "model_load_s": 0.000750383,
+        "prompt_eval_s": 0.048836,
+        "generation_s": 331.274913,
+        "prompt_tokens": 7694,
+        "output_tokens": 12288,
+        "total_tokens": 19982,
+        "generation_tokens_per_s": 37.09305932260557,
+        "json_parse_ok": false,
+        "thinking_returned": true,
+        "thinking_chars": 44965,
+        "hit_num_predict_limit": true,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "User B",
+      "text": "Bean & Brew, got it. Should I bring Luna or leave her *at home*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.750133460998768,
+        "ollama_total_s": 17.748977988,
+        "model_load_s": 0.00144192,
+        "prompt_eval_s": 0.091446,
+        "generation_s": 16.856491999,
+        "prompt_tokens": 7733,
+        "output_tokens": 621,
+        "total_tokens": 8354,
+        "generation_tokens_per_s": 36.84040546733214,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1700,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "User A",
+      "text": "Bring Luna—she loves their dog-friendly patio.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.251472687989008,
+        "ollama_total_s": 15.250308162,
+        "model_load_s": 0.000794653,
+        "prompt_eval_s": 0.03732,
+        "generation_s": 15.137079,
+        "prompt_tokens": 7763,
+        "output_tokens": 625,
+        "total_tokens": 8388,
+        "generation_tokens_per_s": 41.289339905010735,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1855,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "User B",
+      "text": "Will do. What time?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 42,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned bringing Luna and her dog-friendly patio, but the partner's time management is not specified. This is a missing context about their schedule.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "PARTNER_TIME_MANAGEMENT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the partner's schedule and how they handle tasks like feeding and walking."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 42,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned bringing Luna and her dog-friendly patio, but the partner's time management is not specified. This is a missing context about their schedule.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "PARTNER_TIME_MANAGEMENT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the partner's schedule and how they handle tasks like feeding and walking."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.14010329901066,
+        "ollama_total_s": 18.139021323,
+        "model_load_s": 0.000856686,
+        "prompt_eval_s": 0.13311,
+        "generation_s": 17.979855,
+        "prompt_tokens": 7789,
+        "output_tokens": 677,
+        "total_tokens": 8466,
+        "generation_tokens_per_s": 37.65325137494157,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1684,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "User A",
+      "text": "Let's meet there around 11:30.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.488672267994843,
+        "ollama_total_s": 15.487536031,
+        "model_load_s": 0.000805485,
+        "prompt_eval_s": 0.1079,
+        "generation_s": 15.297588,
+        "prompt_tokens": 7821,
+        "output_tokens": 592,
+        "total_tokens": 8413,
+        "generation_tokens_per_s": 38.69891122705096,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1705,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "User B",
+      "text": "Sounds perfect. Anything special I should bring?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 44,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the dog's tracking method. The conversation is about their relationship, but no specific details are provided.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DOG_TRACKING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": "User A's text about the dog tracker being on the phone app"
+          },
+          "natural_language_fallback": "Confirm the tracking method and details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 44,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the dog's tracking method. The conversation is about their relationship, but no specific details are provided.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DOG_TRACKING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": "User A's text about the dog tracker being on the phone app"
+          },
+          "natural_language_fallback": "Confirm the tracking method and details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.996342907994404,
+        "ollama_total_s": 20.995320032,
+        "model_load_s": 0.001228969,
+        "prompt_eval_s": 0.081155,
+        "generation_s": 20.820589,
+        "prompt_tokens": 7850,
+        "output_tokens": 762,
+        "total_tokens": 8612,
+        "generation_tokens_per_s": 36.598388258852815,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1985,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "User A",
+      "text": "Just Luna's leash and water bottle. Maybe her *favorite treats*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "ITEM_DETAIL",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 45",
+          "ground_truth_question": "User B needs specific information about Luna's favorite treats. Requesting type and reference from User A."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.403061709002941,
+        "ollama_total_s": 12.401966527,
+        "model_load_s": 0.001905686,
+        "prompt_eval_s": 0.102608,
+        "generation_s": 12.256685,
+        "prompt_tokens": 7885,
+        "output_tokens": 469,
+        "total_tokens": 8354,
+        "generation_tokens_per_s": 38.264832619913136,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1193,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 46,
+      "speaker": "User B",
+      "text": "Alright, got everything. Oh, weather says it might rain later—is the patio covered?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_COMMENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 46",
+          "ground_truth_question": "User B asked about patio weather coverage. Not actionable—testing query rejection."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.10244758699264,
+        "ollama_total_s": 19.101366476,
+        "model_load_s": 0.000771248,
+        "prompt_eval_s": 0.150774,
+        "generation_s": 18.927168,
+        "prompt_tokens": 7923,
+        "output_tokens": 724,
+        "total_tokens": 8647,
+        "generation_tokens_per_s": 38.251892729012596,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2419,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 47,
+      "speaker": "User A",
+      "text": "Yes, it's sheltered. No worries.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.27364758499607,
+        "ollama_total_s": 18.271292555,
+        "model_load_s": 0.000739261,
+        "prompt_eval_s": 0.137073,
+        "generation_s": 18.097672,
+        "prompt_tokens": 7953,
+        "output_tokens": 718,
+        "total_tokens": 8671,
+        "generation_tokens_per_s": 39.67361105892515,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2354,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 48,
+      "speaker": "User B",
+      "text": "Great. See you there tomorrow—with Luna!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 30.775272163999034,
+        "ollama_total_s": 30.77412312,
+        "model_load_s": 0.001049837,
+        "prompt_eval_s": 0.044291,
+        "generation_s": 30.705391,
+        "prompt_tokens": 7982,
+        "output_tokens": 1189,
+        "total_tokens": 9171,
+        "generation_tokens_per_s": 38.722841861873704,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4007,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}

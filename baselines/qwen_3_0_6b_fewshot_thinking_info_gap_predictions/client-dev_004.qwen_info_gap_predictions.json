@@ -1,0 +1,3548 @@
+{
+  "dataset_id": "scenario_protocol_001",
+  "file": "client-dev_004.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/client-dev_004.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-26T17:05:49.579570+00:00",
+    "scenario_request": "{'summary': 'David Nguyen, an operations manager in Toronto, leads a coordination meeting with DevOps lead Hannah for a major software rollout. They discuss deployment checklists, staging test results, release notes, timeline expectations, rollback procedures, and internal communications, ensuring a meticulous approach to operations and technical implementation for business continuity.', 'relationship': 'Professional / Colleagues'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:28078/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 19,
+    "qwen_predicted_gaps": 28,
+    "detected_ground_truth_gaps": 0,
+    "missed_ground_truth_gaps": 19,
+    "detected_but_bad_question": 0,
+    "true_positives": 0,
+    "false_negatives": 19,
+    "false_positive_gaps": 28,
+    "detection_recall": 0.0,
+    "detection_precision": 0.0,
+    "detection_f1": 0.0,
+    "true_positive_rate_at_threshold": 0.0,
+    "strict_end_to_end_precision_at_threshold": 0.0,
+    "end_to_end_f1_at_threshold": 0.0,
+    "false_positive_discovery_rate": 1.0,
+    "false_positives_per_turn": 0.5,
+    "turn_level": {
+      "turns": 56,
+      "tp": 9,
+      "fp": 19,
+      "fn": 10,
+      "tn": 18,
+      "precision": 0.32142857142857145,
+      "recall": 0.47368421052631576,
+      "f1": 0.3829787234042553,
+      "false_positive_rate": 0.5135135135135135,
+      "specificity": 0.4864864864864865,
+      "accuracy": 0.48214285714285715
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 0,
+      "intent_accuracy": 0.0,
+      "urgency_accuracy": 0.0,
+      "value_accuracy": 0.0,
+      "mean_slot_similarity": null,
+      "mean_question_similarity": null
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 17,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 2,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 56,
+    "median_latency_per_turn_s": 15.765871084004175,
+    "mean_latency_per_turn_s": 15.680676493429928,
+    "total_prompt_tokens": 401512,
+    "total_output_tokens": 34372,
+    "json_parse_failures": 0,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 56,
+    "turns_hit_num_predict_limit": 0,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 3,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant needs to confirm if the deployment checklist was reviewed with the user. This is a critical missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CHECKLIST_REVIEWED",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the checklist was reviewed with the user."
+    },
+    {
+      "trigger_turn_id": 4,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the rollback script, but the assistant confirmed it's already checked except for it. The missing information is that the rollback is still required.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ROLLBACK_SCRIPT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the rollback script is still required."
+    },
+    {
+      "trigger_turn_id": 5,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the script's readiness, which was confirmed but the rollback script was missing. This is a critical information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ROLLBACK_SCRIPT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 4"
+      },
+      "natural_language_fallback": "Confirm the rollback script status to ensure production readiness."
+    },
+    {
+      "trigger_turn_id": 6,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B confirmed the script is in staging, which is the production phase. The assistant should confirm it's ready for production.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SCRIPT_READY_FOR_PRODUCTION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the script is ready for production."
+    },
+    {
+      "trigger_turn_id": 7,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about QA involvement in rollback procedures. This is a necessary protocol query to ensure all steps are covered.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "QA_INVESTIGATOR",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if QA is needed for rollback procedures."
+    },
+    {
+      "trigger_turn_id": 10,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the go-live timing but didn't specify the support team's involvement. This is a missing context to ensure all steps are covered.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "QA_TEAM_INVOICE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm that the QA team is already on standby and available for the go-live."
+    },
+    {
+      "trigger_turn_id": 11,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about release notes being finalized. The assistant needs to resolve this missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "RELEASE_NOTE_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if release notes are finalized. If not, request a clarification."
+    },
+    {
+      "trigger_turn_id": 12,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about release notes being finalized. The assistant's response mentions they're just finished, but there's a missing step to confirm their status.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "RELEASE_NOTE_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the release note status before sending them."
+    },
+    {
+      "trigger_turn_id": 15,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the timeline, but missing context about release notes being finalized.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "RELEASE_NOTES_FINALIZATION_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if release notes are in the 'Releases_2024' drive."
+    },
+    {
+      "trigger_turn_id": 16,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the target time and provided the timeline. No missing information about the rollback script's status.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ROLLBACK_SCRIPT_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the rollback script status with the build coordinator."
+    },
+    {
+      "trigger_turn_id": 17,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about contingency planning for a blocker. The assistant needs to resolve this missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CON contingency planning",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the process for handling a blocker."
+    },
+    {
+      "trigger_turn_id": 18,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about contingency planning for deployment. This is a critical information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CONTESTABILITY_PLAN",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 17"
+      },
+      "natural_language_fallback": "Confirm the steps for handling a potential issue during deployment."
+    },
+    {
+      "trigger_turn_id": 20,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the release notes are in the usual folder. No missing context about their status.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "RELEASE_NOTE_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the release note status with the team."
+    },
+    {
+      "trigger_turn_id": 21,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The stakeholder communication sender is not specified. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "STAKEHOLDER_COMMUNICATION_SENDER",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the sender of the initial announcement."
+    },
+    {
+      "trigger_turn_id": 25,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about endpoint verification, which is a missing context. The previous messages already covered deployment steps, but this is a direct question.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ENDPOINT_ENDPOINTS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the endpoint verification status. If not confirmed, please provide the details."
+    },
+    {
+      "trigger_turn_id": 26,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about production server endpoints verification. Assistant B confirmed they were verified, but no further action is needed.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ENDPOINTS_VERIFICATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm endpoints verification status again."
+    },
+    {
+      "trigger_turn_id": 27,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the DBA's backup status, which is a missing context for the deployment process.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DBA_BACKUP_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 25"
+      },
+      "natural_language_fallback": "Confirm the DBA's backup status with the team."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about rollback procedures, but the context was not transferred to User B.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ROLLBACK_PROCEDURES",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the rollback steps with the team."
+    },
+    {
+      "trigger_turn_id": 30,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about endpoint verification, which is a critical check. The protocol payload resolves the missing context about endpoints.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ENDPOINT_VERIFICATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm endpoint verification status."
+    },
+    {
+      "trigger_turn_id": 34,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about test suite run against endpoints. This is a missing context for the test suite run against all new endpoints.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "TEST_SUITE_ENDPOINTS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 33"
+      },
+      "natural_language_fallback": "Confirm the test suite run against all endpoints. Please check the test suite run against all new endpoints."
+    },
+    {
+      "trigger_turn_id": 35,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about responsibility for the payment gateway, which is a missing context.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "RESPONSIBILITY_FOR_PAYMENT_GATEWAY",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 32"
+      },
+      "natural_language_fallback": "Confirming the responsibility for the payment gateway with the DBA."
+    },
+    {
+      "trigger_turn_id": 36,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The test suite was run against all new endpoints, but the user hasn't confirmed it's done. This is a missing context for protocol purposes.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "TEST_SUITE_RUN_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 32"
+      },
+      "natural_language_fallback": "Confirm the test suite run status against all endpoints."
+    },
+    {
+      "trigger_turn_id": 37,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The user's text is a confirmation of the next steps, but the assistant needs to know the person's name or role to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PERSON_NAME",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 37"
+      },
+      "natural_language_fallback": "Please confirm the person's name or role to proceed."
+    },
+    {
+      "trigger_turn_id": 40,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the payment gateway check, but it's not resolved yet. Need to confirm if it's already handled.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PAYMENT_GATEWAY_CHECK",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 34"
+      },
+      "natural_language_fallback": "Confirm if the payment gateway check was resolved. If not, please let me know."
+    },
+    {
+      "trigger_turn_id": 43,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the vendor's package check. Missing context about the vendor's package details.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "VENDOR_PACKAGE_CHECK",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check the vendor's package details to confirm. Please provide the package name and vendor."
+    },
+    {
+      "trigger_turn_id": 46,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about availability, which is a missing context. Need to confirm if they are available or can work remotely.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "USER_AVAILABILITY",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check availability via the system. If not available, we'll need to adjust."
+    },
+    {
+      "trigger_turn_id": 48,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The vendor's package status is missing. Need to confirm the package status to proceed with the rollout.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "VENDOR_PACKAGE_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please confirm the vendor's package status to proceed with the deployment."
+    },
+    {
+      "trigger_turn_id": 54,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The monitoring dashboard has no alerts, indicating a missing context about ongoing issues. Confirming the vendor package check is necessary.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "VENDOR_PACKAGE_CHECK",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 47"
+      },
+      "natural_language_fallback": "Check if there are any alerts in the monitoring dashboard. If there are, please let me know."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "User A",
+      "text": "Hannah, thanks for joining. I'm here in Conference Room 2.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.574333586031571,
+        "ollama_total_s": 12.572797273,
+        "model_load_s": 0.000743639,
+        "prompt_eval_s": 0.630817,
+        "generation_s": 11.775924,
+        "prompt_tokens": 6216,
+        "output_tokens": 528,
+        "total_tokens": 6744,
+        "generation_tokens_per_s": 44.837245892551614,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1680,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "User B",
+      "text": "Of course, David. I'm at my desk in Pod 4—ready to go.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.69462643697625,
+        "ollama_total_s": 15.693024857,
+        "model_load_s": 0.010883686,
+        "prompt_eval_s": 0.108392,
+        "generation_s": 15.496502,
+        "prompt_tokens": 6254,
+        "output_tokens": 673,
+        "total_tokens": 6927,
+        "generation_tokens_per_s": 43.42915581851956,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2177,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "User A",
+      "text": "Alright. Let's begin with the deployment checklist. Did you already review it with him?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 3,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant needs to confirm if the deployment checklist was reviewed with the user. This is a critical missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CHECKLIST_REVIEWED",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the checklist was reviewed with the user."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 4",
+          "ground_truth_question": "User B mentioned 'him' (the build coordinator). Requesting person entity clarification."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 3,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant needs to confirm if the deployment checklist was reviewed with the user. This is a critical missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CHECKLIST_REVIEWED",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the checklist was reviewed with the user."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.483879850013182,
+        "ollama_total_s": 15.482425311,
+        "model_load_s": 0.000935069,
+        "prompt_eval_s": 0.017082,
+        "generation_s": 15.311331,
+        "prompt_tokens": 6291,
+        "output_tokens": 704,
+        "total_tokens": 6995,
+        "generation_tokens_per_s": 45.97902037386561,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1978,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "User B",
+      "text": "Yes, I checked with the build coordinator earlier this morning. He confirmed everything except the rollback scripts.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the rollback script, but the assistant confirmed it's already checked except for it. The missing information is that the rollback is still required.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ROLLBACK_SCRIPT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the rollback script is still required."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the rollback script, but the assistant confirmed it's already checked except for it. The missing information is that the rollback is still required.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ROLLBACK_SCRIPT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the rollback script is still required."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.850449896999635,
+        "ollama_total_s": 16.848933207,
+        "model_load_s": 0.000836921,
+        "prompt_eval_s": 0.065706999,
+        "generation_s": 15.840883,
+        "prompt_tokens": 6330,
+        "output_tokens": 698,
+        "total_tokens": 7028,
+        "generation_tokens_per_s": 44.06320026478322,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2002,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "User A",
+      "text": "Good. Is the script ready for production now?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 5,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the script's readiness, which was confirmed but the rollback script was missing. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ROLLBACK_SCRIPT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Confirm the rollback script status to ensure production readiness."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 5,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the script's readiness, which was confirmed but the rollback script was missing. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ROLLBACK_SCRIPT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Confirm the rollback script status to ensure production readiness."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 13.737103860010393,
+        "ollama_total_s": 13.735685197,
+        "model_load_s": 0.000924955,
+        "prompt_eval_s": 0.094096,
+        "generation_s": 13.615983,
+        "prompt_tokens": 6359,
+        "output_tokens": 597,
+        "total_tokens": 6956,
+        "generation_tokens_per_s": 43.84553065320367,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1457,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "User B",
+      "text": "It's been updated and tested in staging. The latest version is in the repository.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 6,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B confirmed the script is in staging, which is the production phase. The assistant should confirm it's ready for production.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SCRIPT_READY_FOR_PRODUCTION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the script is ready for production."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 6,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B confirmed the script is in staging, which is the production phase. The assistant should confirm it's ready for production.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SCRIPT_READY_FOR_PRODUCTION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the script is ready for production."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.46000104304403,
+        "ollama_total_s": 16.458599196,
+        "model_load_s": 0.000910592,
+        "prompt_eval_s": 0.029725,
+        "generation_s": 16.359636,
+        "prompt_tokens": 6395,
+        "output_tokens": 672,
+        "total_tokens": 7067,
+        "generation_tokens_per_s": 41.07670855268418,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1860,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "User A",
+      "text": "Perfect. For rollback procedures, do we need anyone from QA?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about QA involvement in rollback procedures. This is a necessary protocol query to ensure all steps are covered.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "QA_INVESTIGATOR",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if QA is needed for rollback procedures."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about QA involvement in rollback procedures. This is a necessary protocol query to ensure all steps are covered.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "QA_INVESTIGATOR",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if QA is needed for rollback procedures."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 14.732846907980274,
+        "ollama_total_s": 14.731397061,
+        "model_load_s": 0.001056471,
+        "prompt_eval_s": 0.020369,
+        "generation_s": 14.649114,
+        "prompt_tokens": 6427,
+        "output_tokens": 625,
+        "total_tokens": 7052,
+        "generation_tokens_per_s": 42.664696308595865,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1662,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "User B",
+      "text": "I already asked her yesterday—she said she'll be on standby during go-live.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 8",
+          "ground_truth_question": "User B stated 'her' (QA Lead). Requesting specific person entity."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.858268233947456,
+        "ollama_total_s": 18.856841429,
+        "model_load_s": 0.001665717,
+        "prompt_eval_s": 0.135386,
+        "generation_s": 18.595119,
+        "prompt_tokens": 6463,
+        "output_tokens": 798,
+        "total_tokens": 7261,
+        "generation_tokens_per_s": 42.914487398547976,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2796,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "User A",
+      "text": "Great. Can you confirm the go-live timing with them?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 10",
+          "ground_truth_question": "User A referenced 'them' (support team). Requesting person/entity resolution."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.441713033011183,
+        "ollama_total_s": 15.440216144,
+        "model_load_s": 0.000957837,
+        "prompt_eval_s": 0.02005,
+        "generation_s": 15.337471,
+        "prompt_tokens": 6494,
+        "output_tokens": 666,
+        "total_tokens": 7160,
+        "generation_tokens_per_s": 43.423064989006335,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2350,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "User B",
+      "text": "Absolutely. I'll remind the support team now and send them the timeline.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the go-live timing but didn't specify the support team's involvement. This is a missing context to ensure all steps are covered.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "QA_TEAM_INVOICE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm that the QA team is already on standby and available for the go-live."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the go-live timing but didn't specify the support team's involvement. This is a missing context to ensure all steps are covered.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "QA_TEAM_INVOICE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm that the QA team is already on standby and available for the go-live."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.565760728961322,
+        "ollama_total_s": 20.564306547,
+        "model_load_s": 0.000917451,
+        "prompt_eval_s": 0.020722,
+        "generation_s": 20.482711,
+        "prompt_tokens": 6532,
+        "output_tokens": 794,
+        "total_tokens": 7326,
+        "generation_tokens_per_s": 38.764399888276515,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2253,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "User A",
+      "text": "Thanks. About the release notes, are they finalized?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 11,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about release notes being finalized. The assistant needs to resolve this missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_NOTE_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if release notes are finalized. If not, request a clarification."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 11,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about release notes being finalized. The assistant needs to resolve this missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_NOTE_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if release notes are finalized. If not, request a clarification."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.321163388027344,
+        "ollama_total_s": 15.319673604,
+        "model_load_s": 0.000957684,
+        "prompt_eval_s": 0.098695,
+        "generation_s": 15.183906,
+        "prompt_tokens": 6563,
+        "output_tokens": 602,
+        "total_tokens": 7165,
+        "generation_tokens_per_s": 39.64724228403416,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1464,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "User B",
+      "text": "Yeah, just finished them. I'll send the document to you and the stakeholders after this.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about release notes being finalized. The assistant's response mentions they're just finished, but there's a missing step to confirm their status.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_NOTE_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the release note status before sending them."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "OBJECT_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 12",
+          "ground_truth_question": "User B mentioned 'the document'. Requesting object/document entity."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about release notes being finalized. The assistant's response mentions they're just finished, but there's a missing step to confirm their status.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_NOTE_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the release note status before sending them."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.45398710097652,
+        "ollama_total_s": 16.452524331,
+        "model_load_s": 0.000883918,
+        "prompt_eval_s": 0.023294,
+        "generation_s": 16.399144,
+        "prompt_tokens": 6602,
+        "output_tokens": 636,
+        "total_tokens": 7238,
+        "generation_tokens_per_s": 38.78251206282474,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1664,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "User A",
+      "text": "Sounds good. Is it in the usual folder?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "OBJECT_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 14",
+          "ground_truth_question": "User A referenced 'the usual folder'. Requesting folder name/entity."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.945618771016598,
+        "ollama_total_s": 13.944287177,
+        "model_load_s": 0.000773531,
+        "prompt_eval_s": 0.135065,
+        "generation_s": 13.781995,
+        "prompt_tokens": 6632,
+        "output_tokens": 560,
+        "total_tokens": 7192,
+        "generation_tokens_per_s": 40.63272407224063,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1780,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "User B",
+      "text": "Yes, it's in the 'Releases_2024' drive. Same as last time.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.831093759974465,
+        "ollama_total_s": 12.829518382,
+        "model_load_s": 0.000908004,
+        "prompt_eval_s": 0.023071,
+        "generation_s": 12.628836,
+        "prompt_tokens": 6674,
+        "output_tokens": 498,
+        "total_tokens": 7172,
+        "generation_tokens_per_s": 39.43356299820506,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1426,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "User A",
+      "text": "Perfect. Let's walk through the timeline again. We're aiming for tomorrow at 2:00 PM, right?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the timeline, but missing context about release notes being finalized.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_NOTES_FINALIZATION_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if release notes are in the 'Releases_2024' drive."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "TIME_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 16",
+          "ground_truth_question": "User A referenced 'tomorrow at 2:00 PM'. Requesting precise time entity."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the timeline, but missing context about release notes being finalized.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_NOTES_FINALIZATION_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if release notes are in the 'Releases_2024' drive."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.297573026036844,
+        "ollama_total_s": 17.296116936,
+        "model_load_s": 0.001015929,
+        "prompt_eval_s": 0.024372,
+        "generation_s": 17.158929,
+        "prompt_tokens": 6719,
+        "output_tokens": 664,
+        "total_tokens": 7383,
+        "generation_tokens_per_s": 38.69705387789646,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1789,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "User B",
+      "text": "Yes, that's the target. If there's any change, I'll alert you immediately.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the target time and provided the timeline. No missing information about the rollback script's status.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ROLLBACK_SCRIPT_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the rollback script status with the build coordinator."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the target time and provided the timeline. No missing information about the rollback script's status.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ROLLBACK_SCRIPT_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the rollback script status with the build coordinator."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.216614603006747,
+        "ollama_total_s": 17.215371917,
+        "model_load_s": 0.009395457,
+        "prompt_eval_s": 0.175741,
+        "generation_s": 16.919071,
+        "prompt_tokens": 6758,
+        "output_tokens": 705,
+        "total_tokens": 7463,
+        "generation_tokens_per_s": 41.66895451883854,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1933,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "User A",
+      "text": "Okay. What's the contingency if we hit a blocker then?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about contingency planning for a blocker. The assistant needs to resolve this missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CON contingency planning",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the process for handling a blocker."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "TIME_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 18",
+          "ground_truth_question": "User A referenced 'then', requesting exact date/time for contingency."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about contingency planning for a blocker. The assistant needs to resolve this missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CON contingency planning",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the process for handling a blocker."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.65392075199634,
+        "ollama_total_s": 16.652457577,
+        "model_load_s": 0.000931653,
+        "prompt_eval_s": 0.148058,
+        "generation_s": 16.412037,
+        "prompt_tokens": 6791,
+        "output_tokens": 628,
+        "total_tokens": 7419,
+        "generation_tokens_per_s": 38.264598111739566,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1751,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "User B",
+      "text": "We'll pause deployment, initiate rollback, and notify all affected users. I'll follow the steps we outlined in 'Incident Response'.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about contingency planning for deployment. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONTESTABILITY_PLAN",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 17"
+          },
+          "natural_language_fallback": "Confirm the steps for handling a potential issue during deployment."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about contingency planning for deployment. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONTESTABILITY_PLAN",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 17"
+          },
+          "natural_language_fallback": "Confirm the steps for handling a potential issue during deployment."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.825347538979258,
+        "ollama_total_s": 15.819529896,
+        "model_load_s": 0.000814846,
+        "prompt_eval_s": 0.078352,
+        "generation_s": 15.304708,
+        "prompt_tokens": 6839,
+        "output_tokens": 589,
+        "total_tokens": 7428,
+        "generation_tokens_per_s": 38.48488974765151,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1544,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "User A",
+      "text": "Good. Did you update the incident response doc?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.160718806029763,
+        "ollama_total_s": 16.159370541,
+        "model_load_s": 0.009729051,
+        "prompt_eval_s": 0.108724,
+        "generation_s": 15.970913,
+        "prompt_tokens": 6869,
+        "output_tokens": 649,
+        "total_tokens": 7518,
+        "generation_tokens_per_s": 40.63637438886556,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2130,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "User B",
+      "text": "Yes, it's up-to-date. I got input from the security officer this morning.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the release notes are in the usual folder. No missing context about their status.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_NOTE_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the release note status with the team."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the release notes are in the usual folder. No missing context about their status.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_NOTE_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the release note status with the team."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.711846799007617,
+        "ollama_total_s": 15.710390734,
+        "model_load_s": 0.000873972,
+        "prompt_eval_s": 0.061807,
+        "generation_s": 15.623715,
+        "prompt_tokens": 6907,
+        "output_tokens": 579,
+        "total_tokens": 7486,
+        "generation_tokens_per_s": 37.059047736085816,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1479,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "User A",
+      "text": "Excellent. For stakeholder communication, who's sending the initial announcement?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The stakeholder communication sender is not specified. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "STAKEHOLDER_COMMUNICATION_SENDER",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the sender of the initial announcement."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The stakeholder communication sender is not specified. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "STAKEHOLDER_COMMUNICATION_SENDER",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the sender of the initial announcement."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.76592748699477,
+        "ollama_total_s": 15.764542936,
+        "model_load_s": 0.000881165,
+        "prompt_eval_s": 0.027834,
+        "generation_s": 15.649609,
+        "prompt_tokens": 6941,
+        "output_tokens": 643,
+        "total_tokens": 7584,
+        "generation_tokens_per_s": 41.08728850669688,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1791,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "User B",
+      "text": "That'll be the comms manager. She drafted the email last night.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 22",
+          "ground_truth_question": "User B referenced 'comms manager' and 'she'. Requesting person/entity name."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 10.55778862896841,
+        "ollama_total_s": 10.555542617,
+        "model_load_s": 0.000899115,
+        "prompt_eval_s": 0.029352,
+        "generation_s": 10.501566,
+        "prompt_tokens": 6976,
+        "output_tokens": 435,
+        "total_tokens": 7411,
+        "generation_tokens_per_s": 41.42239357444404,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1183,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "User A",
+      "text": "Great. Can you loop her in later?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.235819405992515,
+        "ollama_total_s": 14.233869165,
+        "model_load_s": 0.004371301,
+        "prompt_eval_s": 0.028988,
+        "generation_s": 14.140788,
+        "prompt_tokens": 7005,
+        "output_tokens": 560,
+        "total_tokens": 7565,
+        "generation_tokens_per_s": 39.60175345249501,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1865,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "User B",
+      "text": "Will do. I'll add her to the thread after this.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.35333657002775,
+        "ollama_total_s": 17.352023796,
+        "model_load_s": 0.000946543,
+        "prompt_eval_s": 0.046269,
+        "generation_s": 17.20476,
+        "prompt_tokens": 7038,
+        "output_tokens": 645,
+        "total_tokens": 7683,
+        "generation_tokens_per_s": 37.48962496425408,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2012,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "User A",
+      "text": "Thanks. About the production server, did you verify the endpoints?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about endpoint verification, which is a missing context. The previous messages already covered deployment steps, but this is a direct question.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ENDPOINT_ENDPOINTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the endpoint verification status. If not confirmed, please provide the details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about endpoint verification, which is a missing context. The previous messages already covered deployment steps, but this is a direct question.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ENDPOINT_ENDPOINTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the endpoint verification status. If not confirmed, please provide the details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.02062729600584,
+        "ollama_total_s": 19.01935788,
+        "model_load_s": 0.000789377,
+        "prompt_eval_s": 0.08822,
+        "generation_s": 18.907423,
+        "prompt_tokens": 7071,
+        "output_tokens": 735,
+        "total_tokens": 7806,
+        "generation_tokens_per_s": 38.873621222733526,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2163,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "User B",
+      "text": "Yes, checked all endpoints this morning. No issues so far.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about production server endpoints verification. Assistant B confirmed they were verified, but no further action is needed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ENDPOINTS_VERIFICATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm endpoints verification status again."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about production server endpoints verification. Assistant B confirmed they were verified, but no further action is needed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ENDPOINTS_VERIFICATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm endpoints verification status again."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.394113898975775,
+        "ollama_total_s": 15.392925921,
+        "model_load_s": 0.00084045,
+        "prompt_eval_s": 0.065138999,
+        "generation_s": 15.303948,
+        "prompt_tokens": 7104,
+        "output_tokens": 624,
+        "total_tokens": 7728,
+        "generation_tokens_per_s": 40.773792488056024,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1671,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "User A",
+      "text": "Good. Any word from the DBA about the backup?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 27,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the DBA's backup status, which is a missing context for the deployment process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DBA_BACKUP_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Confirm the DBA's backup status with the team."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 28",
+          "ground_truth_question": "User B referenced 'the DBA' and 'he'. Requesting person entity."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 27,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the DBA's backup status, which is a missing context for the deployment process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DBA_BACKUP_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Confirm the DBA's backup status with the team."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.76581468101358,
+        "ollama_total_s": 15.764581769,
+        "model_load_s": 0.000766466,
+        "prompt_eval_s": 0.134118,
+        "generation_s": 15.529972,
+        "prompt_tokens": 7136,
+        "output_tokens": 626,
+        "total_tokens": 7762,
+        "generation_tokens_per_s": 40.30915187741484,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1590,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "User B",
+      "text": "He ran the backup at 9 AM. Logs are available if you want to see them.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about rollback procedures, but the context was not transferred to User B.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ROLLBACK_PROCEDURES",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the rollback steps with the team."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about rollback procedures, but the context was not transferred to User B.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ROLLBACK_PROCEDURES",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the rollback steps with the team."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.02228566701524,
+        "ollama_total_s": 17.017357148,
+        "model_load_s": 0.000743444,
+        "prompt_eval_s": 0.185653,
+        "generation_s": 16.644454,
+        "prompt_tokens": 7175,
+        "output_tokens": 672,
+        "total_tokens": 7847,
+        "generation_tokens_per_s": 40.37380859714593,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1840,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "User A",
+      "text": "That'd be helpful. Send me that log, please.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "OBJECT_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 30",
+          "ground_truth_question": "User A referenced 'that log'. Requesting log file entity."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.331163096008822,
+        "ollama_total_s": 20.329801019,
+        "model_load_s": 0.000816124,
+        "prompt_eval_s": 0.144353,
+        "generation_s": 20.100058,
+        "prompt_tokens": 7207,
+        "output_tokens": 772,
+        "total_tokens": 7979,
+        "generation_tokens_per_s": 38.4078493703849,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2671,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "User B",
+      "text": "Sure, I'll forward it right after this call.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about endpoint verification, which is a critical check. The protocol payload resolves the missing context about endpoints.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ENDPOINT_VERIFICATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm endpoint verification status."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about endpoint verification, which is a critical check. The protocol payload resolves the missing context about endpoints.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ENDPOINT_VERIFICATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm endpoint verification status."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.490352342021652,
+        "ollama_total_s": 15.487626224,
+        "model_load_s": 0.000846628,
+        "prompt_eval_s": 0.044245,
+        "generation_s": 15.354566,
+        "prompt_tokens": 7238,
+        "output_tokens": 550,
+        "total_tokens": 7788,
+        "generation_tokens_per_s": 35.819963911711994,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1297,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "User A",
+      "text": "Thanks. Did you update the config file in the repo?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "OBJECT_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 32",
+          "ground_truth_question": "User A referenced 'the config file'. Requesting file entity."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.22455866402015,
+        "ollama_total_s": 17.223225498,
+        "model_load_s": 0.000846214,
+        "prompt_eval_s": 0.098052,
+        "generation_s": 17.098301,
+        "prompt_tokens": 7270,
+        "output_tokens": 710,
+        "total_tokens": 7980,
+        "generation_tokens_per_s": 41.52459358388884,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2530,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "User B",
+      "text": "Yes, pushed the changes this afternoon.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 11.110987205000129,
+        "ollama_total_s": 11.109603149,
+        "model_load_s": 0.000818093,
+        "prompt_eval_s": 0.088615,
+        "generation_s": 10.996337,
+        "prompt_tokens": 7298,
+        "output_tokens": 452,
+        "total_tokens": 7750,
+        "generation_tokens_per_s": 41.10459692168401,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1241,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "User A",
+      "text": "Okay. Was the test suite run against all new endpoints?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.208399505005218,
+        "ollama_total_s": 12.207007461,
+        "model_load_s": 0.000835119,
+        "prompt_eval_s": 0.099998,
+        "generation_s": 12.083691,
+        "prompt_tokens": 7330,
+        "output_tokens": 495,
+        "total_tokens": 7825,
+        "generation_tokens_per_s": 40.96430469796025,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1490,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "User B",
+      "text": "All except the payment gateway. That needs a final check later today.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about test suite run against endpoints. This is a missing context for the test suite run against all new endpoints.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TEST_SUITE_ENDPOINTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 33"
+          },
+          "natural_language_fallback": "Confirm the test suite run against all endpoints. Please check the test suite run against all new endpoints."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "TIME_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 34",
+          "ground_truth_question": "User B referenced 'later today'. Requesting precise time entity."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about test suite run against endpoints. This is a missing context for the test suite run against all new endpoints.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TEST_SUITE_ENDPOINTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 33"
+          },
+          "natural_language_fallback": "Confirm the test suite run against all endpoints. Please check the test suite run against all new endpoints."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.065441870014183,
+        "ollama_total_s": 15.064094552,
+        "model_load_s": 0.004506474,
+        "prompt_eval_s": 0.051037,
+        "generation_s": 14.939023,
+        "prompt_tokens": 7364,
+        "output_tokens": 593,
+        "total_tokens": 7957,
+        "generation_tokens_per_s": 39.69469757158818,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1378,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "User A",
+      "text": "Understood. Who's responsible for that—him or her?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about responsibility for the payment gateway, which is a missing context.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "RESPONSIBILITY_FOR_PAYMENT_GATEWAY",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 32"
+          },
+          "natural_language_fallback": "Confirming the responsibility for the payment gateway with the DBA."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 36",
+          "ground_truth_question": "User A referenced 'him or her'. Requesting person/entity."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about responsibility for the payment gateway, which is a missing context.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "RESPONSIBILITY_FOR_PAYMENT_GATEWAY",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 32"
+          },
+          "natural_language_fallback": "Confirming the responsibility for the payment gateway with the DBA."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.9642754420056,
+        "ollama_total_s": 18.963004882,
+        "model_load_s": 0.000795234,
+        "prompt_eval_s": 0.298358,
+        "generation_s": 18.504815,
+        "prompt_tokens": 7397,
+        "output_tokens": 690,
+        "total_tokens": 8087,
+        "generation_tokens_per_s": 37.28759244553377,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1794,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "User B",
+      "text": "It's her task. She said she'll finish by EOD.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The test suite was run against all new endpoints, but the user hasn't confirmed it's done. This is a missing context for protocol purposes.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TEST_SUITE_RUN_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 32"
+          },
+          "natural_language_fallback": "Confirm the test suite run status against all endpoints."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The test suite was run against all new endpoints, but the user hasn't confirmed it's done. This is a missing context for protocol purposes.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TEST_SUITE_RUN_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 32"
+          },
+          "natural_language_fallback": "Confirm the test suite run status against all endpoints."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.026885283004958,
+        "ollama_total_s": 17.025522897,
+        "model_load_s": 0.000992088,
+        "prompt_eval_s": 0.315552,
+        "generation_s": 16.649615,
+        "prompt_tokens": 7431,
+        "output_tokens": 639,
+        "total_tokens": 8070,
+        "generation_tokens_per_s": 38.37926582686747,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1613,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "User A",
+      "text": "Perfect. When she's done, let me know.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user's text is a confirmation of the next steps, but the assistant needs to know the person's name or role to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PERSON_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 37"
+          },
+          "natural_language_fallback": "Please confirm the person's name or role to proceed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user's text is a confirmation of the next steps, but the assistant needs to know the person's name or role to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PERSON_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 37"
+          },
+          "natural_language_fallback": "Please confirm the person's name or role to proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.936422904022038,
+        "ollama_total_s": 18.935104446,
+        "model_load_s": 0.000886905,
+        "prompt_eval_s": 0.061619,
+        "generation_s": 18.847728,
+        "prompt_tokens": 7462,
+        "output_tokens": 732,
+        "total_tokens": 8194,
+        "generation_tokens_per_s": 38.837572358854075,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1936,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "User B",
+      "text": "Will do. I'll ping you as soon as it's verified.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.796393877943046,
+        "ollama_total_s": 15.794979812,
+        "model_load_s": 0.001595804,
+        "prompt_eval_s": 0.110246,
+        "generation_s": 15.609425,
+        "prompt_tokens": 7496,
+        "output_tokens": 621,
+        "total_tokens": 8117,
+        "generation_tokens_per_s": 39.783656348648336,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2034,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "User A",
+      "text": "Thanks. For tomorrow, do you need me here or can I work remotely?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.124337121960707,
+        "ollama_total_s": 16.122242761,
+        "model_load_s": 0.00086228,
+        "prompt_eval_s": 0.124325,
+        "generation_s": 15.906076,
+        "prompt_tokens": 7532,
+        "output_tokens": 628,
+        "total_tokens": 8160,
+        "generation_tokens_per_s": 39.48176784770801,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2115,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "User B",
+      "text": "You can be remote. I'll be stationed in this place with the support team.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 40,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the payment gateway check, but it's not resolved yet. Need to confirm if it's already handled.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PAYMENT_GATEWAY_CHECK",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 34"
+          },
+          "natural_language_fallback": "Confirm if the payment gateway check was resolved. If not, please let me know."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "LOCATION_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 40",
+          "ground_truth_question": "User B referenced 'this place'. Requesting location entity."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 40,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the payment gateway check, but it's not resolved yet. Need to confirm if it's already handled.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PAYMENT_GATEWAY_CHECK",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 34"
+          },
+          "natural_language_fallback": "Confirm if the payment gateway check was resolved. If not, please let me know."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 13.859227574022952,
+        "ollama_total_s": 13.857866354,
+        "model_load_s": 0.001504313,
+        "prompt_eval_s": 0.039599,
+        "generation_s": 13.790532,
+        "prompt_tokens": 7569,
+        "output_tokens": 567,
+        "total_tokens": 8136,
+        "generation_tokens_per_s": 41.11516510022963,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1271,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "User A",
+      "text": "Alright, just send me updates if anything happens.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 11.566058858006727,
+        "ollama_total_s": 11.564834552,
+        "model_load_s": 0.001359371,
+        "prompt_eval_s": 0.127094,
+        "generation_s": 11.380895,
+        "prompt_tokens": 7599,
+        "output_tokens": 438,
+        "total_tokens": 8037,
+        "generation_tokens_per_s": 38.48554968655804,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1199,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "User B",
+      "text": "Will do. I'll keep you posted.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 11.159044509986416,
+        "ollama_total_s": 11.15771692,
+        "model_load_s": 0.000775943,
+        "prompt_eval_s": 0.113392,
+        "generation_s": 10.962676,
+        "prompt_tokens": 7628,
+        "output_tokens": 410,
+        "total_tokens": 8038,
+        "generation_tokens_per_s": 37.39962760917134,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1116,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "User A",
+      "text": "What about the package from the vendor? Did you check it?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 43,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the vendor's package check. Missing context about the vendor's package details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "VENDOR_PACKAGE_CHECK",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the vendor's package details to confirm. Please provide the package name and vendor."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "OBJECT_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 44",
+          "ground_truth_question": "User A referenced 'the package from the vendor'. Requesting object/entity."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 43,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the vendor's package check. Missing context about the vendor's package details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "VENDOR_PACKAGE_CHECK",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the vendor's package details to confirm. Please provide the package name and vendor."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.359600460971706,
+        "ollama_total_s": 16.358190497,
+        "model_load_s": 0.000950499,
+        "prompt_eval_s": 0.129904,
+        "generation_s": 16.091942,
+        "prompt_tokens": 7661,
+        "output_tokens": 581,
+        "total_tokens": 8242,
+        "generation_tokens_per_s": 36.105026975613015,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1411,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "User B",
+      "text": "I inspected it—everything's intact, and the license document is in the box.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.730623008974362,
+        "ollama_total_s": 17.729320038,
+        "model_load_s": 0.001034791,
+        "prompt_eval_s": 0.282071,
+        "generation_s": 17.227018,
+        "prompt_tokens": 7698,
+        "output_tokens": 675,
+        "total_tokens": 8373,
+        "generation_tokens_per_s": 39.18263741292892,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2232,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "User A",
+      "text": "Good. Is that document uploaded yet?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "OBJECT_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 46",
+          "ground_truth_question": "User A referenced 'that document'. Requesting document/entity."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.207723276049364,
+        "ollama_total_s": 14.206348395,
+        "model_load_s": 0.000878422,
+        "prompt_eval_s": 0.069827,
+        "generation_s": 14.095168,
+        "prompt_tokens": 7726,
+        "output_tokens": 577,
+        "total_tokens": 8303,
+        "generation_tokens_per_s": 40.93601438450397,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1791,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 46,
+      "speaker": "User B",
+      "text": "Yes, uploaded it to shared drive earlier today.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 46,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about availability, which is a missing context. Need to confirm if they are available or can work remotely.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "USER_AVAILABILITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check availability via the system. If not available, we'll need to adjust."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 46,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about availability, which is a missing context. Need to confirm if they are available or can work remotely.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "USER_AVAILABILITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check availability via the system. If not available, we'll need to adjust."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.152273532992695,
+        "ollama_total_s": 16.150824977,
+        "model_load_s": 0.005017612,
+        "prompt_eval_s": 0.111078,
+        "generation_s": 15.993384,
+        "prompt_tokens": 7756,
+        "output_tokens": 648,
+        "total_tokens": 8404,
+        "generation_tokens_per_s": 40.5167536776457,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1714,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 47,
+      "speaker": "User A",
+      "text": "Excellent. Finally, any issues flagged by the monitoring dashboard?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.02460119902389,
+        "ollama_total_s": 17.023197049,
+        "model_load_s": 0.000877968,
+        "prompt_eval_s": 0.120339,
+        "generation_s": 16.877412,
+        "prompt_tokens": 7788,
+        "output_tokens": 642,
+        "total_tokens": 8430,
+        "generation_tokens_per_s": 38.03900740231974,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2151,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 48,
+      "speaker": "User B",
+      "text": "No alerts so far. The dashboard looks clean.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 48,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The vendor's package status is missing. Need to confirm the package status to proceed with the rollout.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "VENDOR_PACKAGE_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please confirm the vendor's package status to proceed with the deployment."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 48,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The vendor's package status is missing. Need to confirm the package status to proceed with the rollout.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "VENDOR_PACKAGE_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please confirm the vendor's package status to proceed with the deployment."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.368773783033248,
+        "ollama_total_s": 17.338294005,
+        "model_load_s": 0.000959962,
+        "prompt_eval_s": 0.090463,
+        "generation_s": 17.158533,
+        "prompt_tokens": 7818,
+        "output_tokens": 653,
+        "total_tokens": 8471,
+        "generation_tokens_per_s": 38.05686651650232,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1694,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 49,
+      "speaker": "User A",
+      "text": "Alright. If anything pops up, let me know immediately.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.255833822011482,
+        "ollama_total_s": 15.254396793,
+        "model_load_s": 0.00094274,
+        "prompt_eval_s": 0.044759,
+        "generation_s": 15.072392,
+        "prompt_tokens": 7850,
+        "output_tokens": 569,
+        "total_tokens": 8419,
+        "generation_tokens_per_s": 37.751141291972765,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1837,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 50,
+      "speaker": "User B",
+      "text": "Definitely. I'll notify you right away.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.695494690036867,
+        "ollama_total_s": 12.691767362,
+        "model_load_s": 0.000937548,
+        "prompt_eval_s": 0.126727,
+        "generation_s": 12.475075,
+        "prompt_tokens": 7880,
+        "output_tokens": 511,
+        "total_tokens": 8391,
+        "generation_tokens_per_s": 40.961677585104695,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1590,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 51,
+      "speaker": "User A",
+      "text": "Thanks for running through all this. Let's reconvene then tomorrow before go-live.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "TIME_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 52",
+          "ground_truth_question": "User A referenced 'then'. Requesting precise reconvene time."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.872483572980855,
+        "ollama_total_s": 14.871102607,
+        "model_load_s": 0.000963113,
+        "prompt_eval_s": 0.079743,
+        "generation_s": 14.70487,
+        "prompt_tokens": 7918,
+        "output_tokens": 560,
+        "total_tokens": 8478,
+        "generation_tokens_per_s": 38.08262160767147,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1807,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 52,
+      "speaker": "User B",
+      "text": "Sounds good. I'll see you then.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.471578689990565,
+        "ollama_total_s": 12.470186247,
+        "model_load_s": 0.000923583,
+        "prompt_eval_s": 0.20521,
+        "generation_s": 12.24041,
+        "prompt_tokens": 7947,
+        "output_tokens": 445,
+        "total_tokens": 8392,
+        "generation_tokens_per_s": 36.35499137692283,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1306,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 53,
+      "speaker": "User A",
+      "text": "Alright, bye for now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.575604797981214,
+        "ollama_total_s": 14.574228799,
+        "model_load_s": 0.000872104,
+        "prompt_eval_s": 0.065284,
+        "generation_s": 14.430923,
+        "prompt_tokens": 7973,
+        "output_tokens": 570,
+        "total_tokens": 8543,
+        "generation_tokens_per_s": 39.49851301957609,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1861,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 54,
+      "speaker": "User B",
+      "text": "Bye David. Fingers crossed for a smooth rollout!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 54,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The monitoring dashboard has no alerts, indicating a missing context about ongoing issues. Confirming the vendor package check is necessary.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "VENDOR_PACKAGE_CHECK",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 47"
+          },
+          "natural_language_fallback": "Check if there are any alerts in the monitoring dashboard. If there are, please let me know."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 54,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The monitoring dashboard has no alerts, indicating a missing context about ongoing issues. Confirming the vendor package check is necessary.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "VENDOR_PACKAGE_CHECK",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 47"
+          },
+          "natural_language_fallback": "Check if there are any alerts in the monitoring dashboard. If there are, please let me know."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.99854827002855,
+        "ollama_total_s": 18.997134133,
+        "model_load_s": 0.000909201,
+        "prompt_eval_s": 0.147925,
+        "generation_s": 18.703806,
+        "prompt_tokens": 8005,
+        "output_tokens": 686,
+        "total_tokens": 8691,
+        "generation_tokens_per_s": 36.67702712485362,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1960,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 55,
+      "speaker": "User A",
+      "text": "Haha, yes—let's hope the weather doesn't mess with our luck.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_COMMENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 55",
+          "ground_truth_question": "User A made a weather joke. No actionable entity required."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.062657901959028,
+        "ollama_total_s": 14.060146323,
+        "model_load_s": 0.014406257,
+        "prompt_eval_s": 0.180913,
+        "generation_s": 13.694609,
+        "prompt_tokens": 8042,
+        "output_tokens": 488,
+        "total_tokens": 8530,
+        "generation_tokens_per_s": 35.6344602463641,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1398,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 56,
+      "speaker": "User B",
+      "text": "Toronto weather is always unpredictable.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_COMMENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 56",
+          "ground_truth_question": "User B commented on the weather. This is non-actionable."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.545956615998875,
+        "ollama_total_s": 18.543188949,
+        "model_load_s": 0.015481433,
+        "prompt_eval_s": 0.147202,
+        "generation_s": 18.289542,
+        "prompt_tokens": 8068,
+        "output_tokens": 665,
+        "total_tokens": 8733,
+        "generation_tokens_per_s": 36.359576418042614,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2269,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}

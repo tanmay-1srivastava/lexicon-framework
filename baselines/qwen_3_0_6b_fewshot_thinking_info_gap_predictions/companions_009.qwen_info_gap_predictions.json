@@ -1,0 +1,4123 @@
+{
+  "dataset_id": "scenario_protocol_001",
+  "file": "companions_009.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/companions_009.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-27T17:52:52.701909+00:00",
+    "scenario_request": "{'summary': 'Emma and Mia, two best friends and roommates in Portland, dedicate their Saturday mornings to an elaborate decluttering and organizing ritual in their cozy apartment. Emma, a medical student, brings meticulous structure, planning out pantry systems and closet arrangements. Mia, creative and spirited, tackles the challenge of sorting clothes for donation, often rediscovering sentimental items. Their organizing sessions are more than practical chores: they are opportunities to catch up, share encouragement, and dream about the future. Today, their agenda includes organizing the pantry, sorting Mia’s art supplies, donating clothes, and planning a trip to the recycling center. Amidst laughter, inside jokes, and references to their shared routines, data gaps emerge—for example, Emma confirms donation drop-offs or meeting times but misses the exact place or item because only one assistant records each user. The scenario is dense with ambiguous spatial, temporal, person, and object references, requiring protocol queries to resolve gaps for actionable tasks and sensitive data.', 'relationship': 'Best friends / Roommates'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:36310/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 12,
+    "qwen_predicted_gaps": 52,
+    "detected_ground_truth_gaps": 2,
+    "missed_ground_truth_gaps": 10,
+    "detected_but_bad_question": 2,
+    "true_positives": 0,
+    "false_negatives": 12,
+    "false_positive_gaps": 50,
+    "detection_recall": 0.16666666666666666,
+    "detection_precision": 0.038461538461538464,
+    "detection_f1": 0.0625,
+    "true_positive_rate_at_threshold": 0.0,
+    "strict_end_to_end_precision_at_threshold": 0.0,
+    "end_to_end_f1_at_threshold": 0.0,
+    "false_positive_discovery_rate": 0.9615384615384616,
+    "false_positives_per_turn": 1.0,
+    "turn_level": {
+      "turns": 50,
+      "tp": 7,
+      "fp": 23,
+      "fn": 5,
+      "tn": 15,
+      "precision": 0.23333333333333334,
+      "recall": 0.5833333333333334,
+      "f1": 0.33333333333333337,
+      "false_positive_rate": 0.6052631578947368,
+      "specificity": 0.39473684210526316,
+      "accuracy": 0.44
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 2,
+      "intent_accuracy": 1.0,
+      "urgency_accuracy": 0.5,
+      "value_accuracy": 1.0,
+      "mean_slot_similarity": 0.8110284912712189,
+      "mean_question_similarity": 0.5501322588809461
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 9,
+        "detected": 2,
+        "true_positives": 0,
+        "detection_recall": 0.2222222222222222,
+        "true_positive_rate": 0.0
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 3,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 50,
+    "median_latency_per_turn_s": 21.18285074999585,
+    "mean_latency_per_turn_s": 25.099357568818668,
+    "total_prompt_tokens": 362817,
+    "total_output_tokens": 47047,
+    "json_parse_failures": 0,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 50,
+    "turns_hit_num_predict_limit": 0,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 1,
+      "query_quality_check": "LOW_VALUE",
+      "reason": "The user's statement about a mess in their room lacks specific details about the location or item, making it a gap. No protocol query is needed as it's a general statement.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ROOM_MESS_DETAILS",
+        "urgency": "NONE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please confirm the exact location or item in the room. No protocol query is needed for this statement."
+    },
+    {
+      "trigger_turn_id": 2,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned a specific item (socks from last winter) but the assistant needs to confirm the exact context. This is a critical information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DONATION_ITEM",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 3"
+      },
+      "natural_language_fallback": "Check if the exact item was mentioned. If not, confirm the context."
+    },
+    {
+      "trigger_turn_id": 3,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the pantry's location or items. No context provided.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PANTRY_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the pantry location or items."
+    },
+    {
+      "trigger_turn_id": 4,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about blue containers, but the assistant didn't confirm their location or transfer. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "BLUE_CONTAINER_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 5"
+      },
+      "natural_language_fallback": "Confirm if blue containers were transferred to the user."
+    },
+    {
+      "trigger_turn_id": 7,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the location of Goodwill and the intersection for recycling, but the assistant needs to confirm the exact item or location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "RECENCY_INTERSECTION_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 6"
+      },
+      "natural_language_fallback": "Check if the exact item or location is recorded. If not, ask for confirmation."
+    },
+    {
+      "trigger_turn_id": 8,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the exact location or item being packed. The assistant needs to confirm the specific details to proceed.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PACKING_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 9"
+      },
+      "natural_language_fallback": "Confirm the exact location or item being packed."
+    },
+    {
+      "trigger_turn_id": 9,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the destination, but no location or time is specified. The assistant needs to confirm the exact location or time to proceed.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "LOCATION_TIME",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please confirm the exact location and time for the trip."
+    },
+    {
+      "trigger_turn_id": 10,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about the location of the boxes, but the protocol needs to resolve missing context. The assistant should confirm the exact details, such as the cart's location or items involved.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "BOXES_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the exact location or items involved in the boxes."
+    },
+    {
+      "trigger_turn_id": 11,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the donation drop-off location but missed the exact place or item because only one assistant records each user. This is a critical information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DONATION_DROP_OFF_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the exact location of the donation drop-off using the assistant's system."
+    },
+    {
+      "trigger_turn_id": 12,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the cart's location, but the assistant's response was general. Need to confirm the exact location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CART_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the exact location of the cart to proceed with the movement."
+    },
+    {
+      "trigger_turn_id": 14,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant missed including the exact details about the donation jar's level, which is a specific context needed for the protocol.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DONATION_JAR_LEVEL",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 13"
+      },
+      "natural_language_fallback": "Confirm the exact level of the donation jar to proceed."
+    },
+    {
+      "trigger_turn_id": 15,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the location or item 'her' refers to, which is ambiguous. This is a critical information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "USER_REFERENCED_OBJECT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the exact location or item 'her' refers to. If unsure, ask for clarification."
+    },
+    {
+      "trigger_turn_id": 17,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the socks' location, but the assistant didn't confirm the exact place or item. Protocol query to resolve this gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SOCKS_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 15"
+      },
+      "natural_language_fallback": "Confirm the exact location of the socks. If they were found in the closet, please specify."
+    },
+    {
+      "trigger_turn_id": 18,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Emma confirmed donation drop-offs but missed the exact location or item because only one assistant records each user. This requires protocol queries to resolve the missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DONATION_DROP_OFF_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 15"
+      },
+      "natural_language_fallback": "Check if the donation drop-off is at the shelter's location. If not, confirm the exact address."
+    },
+    {
+      "trigger_turn_id": 19,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the basket's location or responsibility, but no context was provided. This is a critical information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "BASKET_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the basket's location or responsibility."
+    },
+    {
+      "trigger_turn_id": 22,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the plan for the weekend. The assistant needs to confirm the exact details.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "PLAN_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the plan details for the weekend."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the presence of a mess, indicating the assistant needs to confirm if that's the case.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_MESS_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the mess."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B confirmed the presence of old clothes, indicating the assistant needs to confirm if that's the case.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_OLD_CLOTHING_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the old clothes."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the pantry, indicating the assistant needs to confirm if that's the case.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_PANTRY_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the pantry."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B mentioned blue containers, indicating the assistant needs to confirm if that's the case.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_BLUE_CONTAINER_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the blue containers."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned boxes, indicating the assistant needs to confirm if that's the case.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_BOX_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the boxes."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about Goodwill or The ARC, indicating the assistant needs to confirm if that's the case.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_GOODWILL_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A said they'll go to Goodwill, indicating the assistant needs to confirm the location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_GOODWILL_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B said they'll leave now or after lunch, indicating the assistant needs to confirm the time.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_TIME_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the time."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A said they'll eat first, indicating the assistant needs to confirm the time.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_EAT_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the time."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B mentioned the shelter, indicating the assistant needs to confirm the location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_SHOREST_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned the shelf, indicating the assistant needs to confirm the location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_SHelf_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B mentioned the shelf, indicating the assistant needs to confirm the location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_SHelf_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned the flour bin, indicating the assistant needs to confirm if that's the case.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_FLOUR_BIN_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the flour bin."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B mentioned the jar, indicating the assistant needs to confirm if that's the case.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_JAR_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the jar."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A said they found the socks, indicating the assistant needs to confirm the location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_SOCK_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B mentioned the shelter, indicating the assistant needs to confirm the location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_SHOREST_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A said they found the socks, indicating the assistant needs to confirm the location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_SOCK_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B mentioned the donation bag, indicating the assistant needs to confirm if that's the case.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_DONATION_BAG_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the donation bag."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A said they'll bring the basket, indicating the assistant needs to confirm the location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_BASKET_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the basket."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B said they'll sort the stack, indicating the assistant needs to confirm the time.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_SORT_STACK_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the sorting time."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A said they're organizing bookshelves, indicating the assistant needs to confirm the location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_BOOKSHELF_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B said they'll sort the stack, indicating the assistant needs to confirm the time.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_SORT_STACK_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the sorting time."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asks if they need to invite the coordinator, indicating the assistant needs to confirm the location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACTION_INVITE_COORDINATOR_CONFIRMATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+    },
+    {
+      "trigger_turn_id": 24,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Emma confirms donation drop-off details but misses the exact place or item because only one assistant records each user. This is a critical information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DONATION_DROP_OFF_PLACE",
+        "urgency": "ROUTINE",
+        "context_ref": "Donation Drop-off Details"
+      },
+      "natural_language_fallback": "Check if the exact location or item is recorded. If not, request the assistant to note it."
+    },
+    {
+      "trigger_turn_id": 25,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Emma confirms donation drop-offs but misses the exact place or item because only one assistant records each user. This requires protocol queries to resolve the missing context and specify the exact location or item.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DONATION_DROP_OFF_PLACE",
+        "urgency": "ROUTINE",
+        "context_ref": "Emma confirms drop-offs"
+      },
+      "natural_language_fallback": "Check if the exact location or item is recorded. If not, please specify."
+    },
+    {
+      "trigger_turn_id": 26,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing details about the pantry and art supplies sorting. Emma confirmed donation drop-offs but missed the exact place or item.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DONATION_DROP_OFF_PLACE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 25"
+      },
+      "natural_language_fallback": "Confirm the exact location or item for the pantry and art supplies."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the exact location or item being sorted. No information was provided, so protocol query is needed.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SORTING_ITEM_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the exact location or item being sorted."
+    },
+    {
+      "trigger_turn_id": 31,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the number of trips needed for organizing the weekend. This is a sensitive data point that requires resolution to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "TRIP_COUNT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the number of trips needed for organizing the weekend."
+    },
+    {
+      "trigger_turn_id": 34,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the donation jar's location, but no protocol query was provided. This is a missing context for actionable information.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DONATION_JAR_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the location of the donation jar. Please provide the exact details."
+    },
+    {
+      "trigger_turn_id": 36,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant did not specify the exact location or item of the organizer, which is needed to proceed with the task.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ORGANIZER_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "turn 37"
+      },
+      "natural_language_fallback": "Check if the organizer's location or item is specified. If not, confirm with the assistant."
+    },
+    {
+      "trigger_turn_id": 37,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the organizer is in the closet, but the exact location or item is missing. Need to resolve this for actionable tasks.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ORGANIZER_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 34"
+      },
+      "natural_language_fallback": "Confirm the exact location or item for the organizer."
+    },
+    {
+      "trigger_turn_id": 40,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A inquired about the meeting for building tenants, but the details were unclear. The context is vague, requiring protocol queries to resolve the missing information.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MEETING_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 39"
+      },
+      "natural_language_fallback": "Requesting confirmation of the meeting's details to ensure accuracy."
+    },
+    {
+      "trigger_turn_id": 41,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the meeting's details, which is a sensitive information gap.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "MEETING_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation about the meeting's details."
+    },
+    {
+      "trigger_turn_id": 44,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed exam prep needs, but the drop-off or item reference was missing due to only one assistant recording each user. Need to resolve this gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DONATION_DROP_OFF_ITEM",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 45"
+      },
+      "natural_language_fallback": "Confirm the drop-off item or location. If missing, ask for details."
+    },
+    {
+      "trigger_turn_id": 46,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Emma confirms donation drop-offs but misses the exact place or item because only one assistant records each user. This indicates a missing context about the donation jar's location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DONATION_JAR_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 44"
+      },
+      "natural_language_fallback": "Confirm the exact location of the donation jar. If the assistant can't recall, it's likely a data gap."
+    },
+    {
+      "trigger_turn_id": 47,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the organizer's location in the closet, but the exact item or recipient is missing. Need to resolve this for actionable tasks.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ORGANIZER_ITEM",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 48"
+      },
+      "natural_language_fallback": "Check the closet's contents to confirm the organizer's details."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "User A",
+      "text": "Fresh coffee and I'm ready. Did you see what a mess it is *here*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 1,
+          "query_quality_check": "LOW_VALUE",
+          "reason": "The user's statement about a mess in their room lacks specific details about the location or item, making it a gap. No protocol query is needed as it's a general statement.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ROOM_MESS_DETAILS",
+            "urgency": "NONE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please confirm the exact location or item in the room. No protocol query is needed for this statement."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 1,
+          "query_quality_check": "LOW_VALUE",
+          "reason": "The user's statement about a mess in their room lacks specific details about the location or item, making it a gap. No protocol query is needed as it's a general statement.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ROOM_MESS_DETAILS",
+            "urgency": "NONE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please confirm the exact location or item in the room. No protocol query is needed for this statement."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.696524519997183,
+        "ollama_total_s": 21.695265421,
+        "model_load_s": 0.001967904,
+        "prompt_eval_s": 0.079083,
+        "generation_s": 21.562272,
+        "prompt_tokens": 6353,
+        "output_tokens": 807,
+        "total_tokens": 7160,
+        "generation_tokens_per_s": 37.42648270089534,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1746,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "User B",
+      "text": "Yeah, *there* is a mountain of old clothes—I'm still finding socks from last winter.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 2,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned a specific item (socks from last winter) but the assistant needs to confirm the exact context. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_ITEM",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 3"
+          },
+          "natural_language_fallback": "Check if the exact item was mentioned. If not, confirm the context."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 2,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned a specific item (socks from last winter) but the assistant needs to confirm the exact context. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_ITEM",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 3"
+          },
+          "natural_language_fallback": "Check if the exact item was mentioned. If not, confirm the context."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.437047722007264,
+        "ollama_total_s": 20.435962986,
+        "model_load_s": 0.000747359,
+        "prompt_eval_s": 0.094157,
+        "generation_s": 20.210577,
+        "prompt_tokens": 6392,
+        "output_tokens": 783,
+        "total_tokens": 7175,
+        "generation_tokens_per_s": 38.74209034210156,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1671,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "User A",
+      "text": "Want me to start on the pantry while you tackle *that pile*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 3,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the pantry's location or items. No context provided.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PANTRY_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the pantry location or items."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 3,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the pantry's location or items. No context provided.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PANTRY_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the pantry location or items."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.290781534989947,
+        "ollama_total_s": 22.289753838,
+        "model_load_s": 0.000722056,
+        "prompt_eval_s": 0.078514,
+        "generation_s": 22.190041,
+        "prompt_tokens": 6426,
+        "output_tokens": 854,
+        "total_tokens": 7280,
+        "generation_tokens_per_s": 38.485733307117364,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2042,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "User B",
+      "text": "Sure, and if you find those blue containers, give them to *me*. I’ll need them for my art supplies.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about blue containers, but the assistant didn't confirm their location or transfer. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BLUE_CONTAINER_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 5"
+          },
+          "natural_language_fallback": "Confirm if blue containers were transferred to the user."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about blue containers, but the assistant didn't confirm their location or transfer. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BLUE_CONTAINER_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 5"
+          },
+          "natural_language_fallback": "Confirm if blue containers were transferred to the user."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.80456643398793,
+        "ollama_total_s": 19.803259386,
+        "model_load_s": 0.005558452,
+        "prompt_eval_s": 0.019927,
+        "generation_s": 19.669349,
+        "prompt_tokens": 6470,
+        "output_tokens": 760,
+        "total_tokens": 7230,
+        "generation_tokens_per_s": 38.63879785751933,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1635,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "User A",
+      "text": "Will do! Oh, and don’t forget we need to drop *these boxes* off later.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "DONATION_ITEM",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 5",
+          "ground_truth_question": "User A referenced donation drop-off. Requesting clarification for boxes to be dropped at donation center."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.214612782991026,
+        "ollama_total_s": 18.196315426,
+        "model_load_s": 0.000725213,
+        "prompt_eval_s": 0.084966,
+        "generation_s": 18.08896,
+        "prompt_tokens": 6509,
+        "output_tokens": 674,
+        "total_tokens": 7183,
+        "generation_tokens_per_s": 37.260295782621,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1687,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "User B",
+      "text": "Remind me, are we heading to *Goodwill* or *The ARC*?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "DESTINATION_LOCATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 7",
+          "ground_truth_question": "Donation run destination needs resolution (Goodwill or The ARC)."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.701483059005113,
+        "ollama_total_s": 18.700376244,
+        "model_load_s": 0.003790996,
+        "prompt_eval_s": 0.110903,
+        "generation_s": 18.535548,
+        "prompt_tokens": 6546,
+        "output_tokens": 720,
+        "total_tokens": 7266,
+        "generation_tokens_per_s": 38.84427911168313,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1971,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "User A",
+      "text": "I think *Goodwill*. It’s closer, and we can hit *that intersection* for recycling.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the location of Goodwill and the intersection for recycling, but the assistant needs to confirm the exact item or location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RECENCY_INTERSECTION_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 6"
+          },
+          "natural_language_fallback": "Check if the exact item or location is recorded. If not, ask for confirmation."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the location of Goodwill and the intersection for recycling, but the assistant needs to confirm the exact item or location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RECENCY_INTERSECTION_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 6"
+          },
+          "natural_language_fallback": "Check if the exact item or location is recorded. If not, ask for confirmation."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.24837743199896,
+        "ollama_total_s": 21.247192692,
+        "model_load_s": 0.000730279,
+        "prompt_eval_s": 0.022242,
+        "generation_s": 21.136698,
+        "prompt_tokens": 6586,
+        "output_tokens": 762,
+        "total_tokens": 7348,
+        "generation_tokens_per_s": 36.05104259899063,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1601,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "User B",
+      "text": "Okay, I’ll pack everything. Should we leave *now* or after lunch?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 8,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the exact location or item being packed. The assistant needs to confirm the specific details to proceed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PACKING_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 9"
+          },
+          "natural_language_fallback": "Confirm the exact location or item being packed."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "DEPARTURE_TIME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 9",
+          "ground_truth_question": "Departure time for donation run needs confirmation."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 8,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the exact location or item being packed. The assistant needs to confirm the specific details to proceed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PACKING_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 9"
+          },
+          "natural_language_fallback": "Confirm the exact location or item being packed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.61146116699092,
+        "ollama_total_s": 18.610276293,
+        "model_load_s": 0.000736683,
+        "prompt_eval_s": 0.023011,
+        "generation_s": 18.552639,
+        "prompt_tokens": 6622,
+        "output_tokens": 692,
+        "total_tokens": 7314,
+        "generation_tokens_per_s": 37.2992758604315,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1337,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "User A",
+      "text": "Let’s eat first, then go *there* around 1:30.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the destination, but no location or time is specified. The assistant needs to confirm the exact location or time to proceed.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "LOCATION_TIME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please confirm the exact location and time for the trip."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the destination, but no location or time is specified. The assistant needs to confirm the exact location or time to proceed.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "LOCATION_TIME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please confirm the exact location and time for the trip."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.83744934000424,
+        "ollama_total_s": 20.836346231,
+        "model_load_s": 0.000777338,
+        "prompt_eval_s": 0.024289,
+        "generation_s": 20.784705,
+        "prompt_tokens": 6658,
+        "output_tokens": 747,
+        "total_tokens": 7405,
+        "generation_tokens_per_s": 35.939889452364135,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1522,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "User B",
+      "text": "Sounds good. Did you ask *him* about borrowing the folding cart?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the location of the boxes, but the protocol needs to resolve missing context. The assistant should confirm the exact details, such as the cart's location or items involved.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BOXES_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact location or items involved in the boxes."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CONTACT_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 11",
+          "ground_truth_question": "User B requested cart from 'him'. Clarify who 'him' is (Sam)."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the location of the boxes, but the protocol needs to resolve missing context. The assistant should confirm the exact details, such as the cart's location or items involved.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BOXES_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact location or items involved in the boxes."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 24.33022625200101,
+        "ollama_total_s": 24.322537714,
+        "model_load_s": 0.000766532,
+        "prompt_eval_s": 0.024358,
+        "generation_s": 24.18155,
+        "prompt_tokens": 6696,
+        "output_tokens": 829,
+        "total_tokens": 7525,
+        "generation_tokens_per_s": 34.282335086047006,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1916,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "User A",
+      "text": "Yeah, *he* said it’s under *that shelf* in the hallway.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 11,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the donation drop-off location but missed the exact place or item because only one assistant records each user. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_DROP_OFF_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact location of the donation drop-off using the assistant's system."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 11,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the donation drop-off location but missed the exact place or item because only one assistant records each user. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_DROP_OFF_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact location of the donation drop-off using the assistant's system."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.13701876999403,
+        "ollama_total_s": 21.135959344,
+        "model_load_s": 0.000751227,
+        "prompt_eval_s": 0.024949,
+        "generation_s": 21.061534,
+        "prompt_tokens": 6733,
+        "output_tokens": 721,
+        "total_tokens": 7454,
+        "generation_tokens_per_s": 34.23302405228413,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1363,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "User B",
+      "text": "Perfect, I’ll grab it. Help me move *this*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the cart's location, but the assistant's response was general. Need to confirm the exact location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CART_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact location of the cart to proceed with the movement."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the cart's location, but the assistant's response was general. Need to confirm the exact location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CART_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact location of the cart to proceed with the movement."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 26.091713303001598,
+        "ollama_total_s": 26.090585752,
+        "model_load_s": 0.00076065,
+        "prompt_eval_s": 0.026147,
+        "generation_s": 26.028364,
+        "prompt_tokens": 6767,
+        "output_tokens": 893,
+        "total_tokens": 7660,
+        "generation_tokens_per_s": 34.308725665585435,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2029,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "User A",
+      "text": "Of course. Also, the flour bin is empty. Should I add it to *our list*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 30.261936715993215,
+        "ollama_total_s": 30.247843347,
+        "model_load_s": 0.024151086,
+        "prompt_eval_s": 0.173826,
+        "generation_s": 29.957127,
+        "prompt_tokens": 6808,
+        "output_tokens": 1184,
+        "total_tokens": 7992,
+        "generation_tokens_per_s": 39.52314919918722,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3905,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "User B",
+      "text": "Definitely. I noticed *that jar* is low too, so let’s include that.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant missed including the exact details about the donation jar's level, which is a specific context needed for the protocol.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_JAR_LEVEL",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 13"
+          },
+          "natural_language_fallback": "Confirm the exact level of the donation jar to proceed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant missed including the exact details about the donation jar's level, which is a specific context needed for the protocol.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_JAR_LEVEL",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 13"
+          },
+          "natural_language_fallback": "Confirm the exact level of the donation jar to proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.071992263008724,
+        "ollama_total_s": 22.060698215,
+        "model_load_s": 0.000705486,
+        "prompt_eval_s": 0.02357,
+        "generation_s": 21.92918,
+        "prompt_tokens": 6847,
+        "output_tokens": 842,
+        "total_tokens": 7689,
+        "generation_tokens_per_s": 38.3963285448886,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1900,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "User A",
+      "text": "Done! By the way, have you seen *her* today?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the location or item 'her' refers to, which is ambiguous. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "USER_REFERENCED_OBJECT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact location or item 'her' refers to. If unsure, ask for clarification."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_PERSON_CHECK",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 15",
+          "ground_truth_question": "A casual inquiry about another roommate; not actionable."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the location or item 'her' refers to, which is ambiguous. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "USER_REFERENCED_OBJECT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact location or item 'her' refers to. If unsure, ask for clarification."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.734902878990397,
+        "ollama_total_s": 20.723994539,
+        "model_load_s": 0.000745789,
+        "prompt_eval_s": 0.024486,
+        "generation_s": 20.621074,
+        "prompt_tokens": 6881,
+        "output_tokens": 781,
+        "total_tokens": 7662,
+        "generation_tokens_per_s": 37.87387601635104,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1530,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "User B",
+      "text": "No, but I think she’s volunteering at *the shelter* until *later*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_LOCATION_TIME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 16",
+          "ground_truth_question": "Resolve 'her' (Alex), location (the shelter), and time ('later')."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.138311607996002,
+        "ollama_total_s": 19.137332363,
+        "model_load_s": 0.00074912,
+        "prompt_eval_s": 0.164515,
+        "generation_s": 18.922736,
+        "prompt_tokens": 6919,
+        "output_tokens": 702,
+        "total_tokens": 7621,
+        "generation_tokens_per_s": 37.09822934696124,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1809,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "User A",
+      "text": "Right, that explains why it’s quiet. Did you find *those socks*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the socks' location, but the assistant didn't confirm the exact place or item. Protocol query to resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SOCKS_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Confirm the exact location of the socks. If they were found in the closet, please specify."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the socks' location, but the assistant didn't confirm the exact place or item. Protocol query to resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SOCKS_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Confirm the exact location of the socks. If they were found in the closet, please specify."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.006617412000196,
+        "ollama_total_s": 21.005640649,
+        "model_load_s": 0.000760048,
+        "prompt_eval_s": 0.107079,
+        "generation_s": 20.784306,
+        "prompt_tokens": 6956,
+        "output_tokens": 803,
+        "total_tokens": 7759,
+        "generation_tokens_per_s": 38.63492002090423,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1593,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "User B",
+      "text": "Yep, and they’re going into *the donation bag*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Emma confirmed donation drop-offs but missed the exact location or item because only one assistant records each user. This requires protocol queries to resolve the missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_DROP_OFF_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Check if the donation drop-off is at the shelter's location. If not, confirm the exact address."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Emma confirmed donation drop-offs but missed the exact location or item because only one assistant records each user. This requires protocol queries to resolve the missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_DROP_OFF_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Check if the donation drop-off is at the shelter's location. If not, confirm the exact address."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.39241398400918,
+        "ollama_total_s": 21.391336995,
+        "model_load_s": 0.000761723,
+        "prompt_eval_s": 0.112682,
+        "generation_s": 21.177152,
+        "prompt_tokens": 6989,
+        "output_tokens": 820,
+        "total_tokens": 7809,
+        "generation_tokens_per_s": 38.72097626725256,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1769,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "User A",
+      "text": "Awesome. Can you hand me *that basket* over *there*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the basket's location or responsibility, but no context was provided. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BASKET_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the basket's location or responsibility."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the basket's location or responsibility, but no context was provided. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BASKET_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the basket's location or responsibility."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.49262382699817,
+        "ollama_total_s": 20.491534219,
+        "model_load_s": 0.004375136,
+        "prompt_eval_s": 0.026346,
+        "generation_s": 20.404995,
+        "prompt_tokens": 7024,
+        "output_tokens": 787,
+        "total_tokens": 7811,
+        "generation_tokens_per_s": 38.56898764248656,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1689,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "User B",
+      "text": "Here you go. So, what’s the plan for *this weekend*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 38.65535189599905,
+        "ollama_total_s": 38.654262425,
+        "model_load_s": 0.000754771,
+        "prompt_eval_s": 0.026316,
+        "generation_s": 38.536229,
+        "prompt_tokens": 7060,
+        "output_tokens": 1505,
+        "total_tokens": 8565,
+        "generation_tokens_per_s": 39.05415862045038,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5233,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "User A",
+      "text": "Actually, I was thinking about organizing *the bookshelves* tomorrow.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.567933715996332,
+        "ollama_total_s": 18.566830461,
+        "model_load_s": 0.000728951,
+        "prompt_eval_s": 0.093862,
+        "generation_s": 18.404603,
+        "prompt_tokens": 7095,
+        "output_tokens": 659,
+        "total_tokens": 7754,
+        "generation_tokens_per_s": 35.80625998833009,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1542,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "User B",
+      "text": "Let’s do it. I’ll sort *that stack* I left by the window.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the plan for the weekend. The assistant needs to confirm the exact details.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "PLAN_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the plan details for the weekend."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the plan for the weekend. The assistant needs to confirm the exact details.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "PLAN_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the plan details for the weekend."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 27.991494911999325,
+        "ollama_total_s": 27.989851851,
+        "model_load_s": 0.000739848,
+        "prompt_eval_s": 0.027686,
+        "generation_s": 27.941163,
+        "prompt_tokens": 7133,
+        "output_tokens": 1105,
+        "total_tokens": 8238,
+        "generation_tokens_per_s": 39.547387487056284,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2903,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "User A",
+      "text": "Great. Should we invite *the coordinator* from the last book swap to join us?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 23,
+        "detected_gt_gaps": 1,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 22,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 1,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 0.780750583810261,
+          "question_similarity": 0.46584353849298027,
+          "is_true_positive": false,
+          "predicted_target_slot": "ACTION_INVITE_COORDINATOR_CONFIRMATION",
+          "ground_truth_target_slot": "CONTACT_INVITE",
+          "predicted_question": "Confirm if the assistant needs to resolve the location.",
+          "ground_truth_question": "Invitation for book swap coordinator: clarify contact details.",
+          "predicted_context_ref": "",
+          "ground_truth_context_ref": "Turn 24",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": true,
+          "predicted_urgency": "IMMEDIATE",
+          "ground_truth_urgency": "ROUTINE",
+          "urgency_match": false,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the presence of a mess, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_MESS_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the mess."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B confirmed the presence of old clothes, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_OLD_CLOTHING_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the old clothes."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the pantry, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_PANTRY_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the pantry."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned blue containers, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_BLUE_CONTAINER_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the blue containers."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned boxes, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_BOX_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the boxes."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about Goodwill or The ARC, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_GOODWILL_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A said they'll go to Goodwill, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_GOODWILL_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B said they'll leave now or after lunch, indicating the assistant needs to confirm the time.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_TIME_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the time."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A said they'll eat first, indicating the assistant needs to confirm the time.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_EAT_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the time."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned the shelter, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SHOREST_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned the shelf, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SHelf_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned the shelf, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SHelf_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned the flour bin, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_FLOUR_BIN_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the flour bin."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned the jar, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_JAR_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the jar."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A said they found the socks, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SOCK_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned the shelter, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SHOREST_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A said they found the socks, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SOCK_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned the donation bag, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_DONATION_BAG_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the donation bag."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A said they'll bring the basket, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_BASKET_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the basket."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B said they'll sort the stack, indicating the assistant needs to confirm the time.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SORT_STACK_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the sorting time."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A said they're organizing bookshelves, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_BOOKSHELF_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B said they'll sort the stack, indicating the assistant needs to confirm the time.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SORT_STACK_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the sorting time."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the presence of a mess, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_MESS_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the mess."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B confirmed the presence of old clothes, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_OLD_CLOTHING_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the old clothes."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the pantry, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_PANTRY_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the pantry."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned blue containers, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_BLUE_CONTAINER_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the blue containers."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned boxes, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_BOX_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the boxes."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about Goodwill or The ARC, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_GOODWILL_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A said they'll go to Goodwill, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_GOODWILL_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B said they'll leave now or after lunch, indicating the assistant needs to confirm the time.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_TIME_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the time."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A said they'll eat first, indicating the assistant needs to confirm the time.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_EAT_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the time."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned the shelter, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SHOREST_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned the shelf, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SHelf_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned the shelf, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SHelf_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned the flour bin, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_FLOUR_BIN_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the flour bin."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned the jar, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_JAR_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the jar."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A said they found the socks, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SOCK_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned the shelter, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SHOREST_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A said they found the socks, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SOCK_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned the donation bag, indicating the assistant needs to confirm if that's the case.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_DONATION_BAG_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the donation bag."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A said they'll bring the basket, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_BASKET_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the basket."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B said they'll sort the stack, indicating the assistant needs to confirm the time.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SORT_STACK_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the sorting time."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A said they're organizing bookshelves, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_BOOKSHELF_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B said they'll sort the stack, indicating the assistant needs to confirm the time.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_SORT_STACK_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the sorting time."
+        },
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asks if they need to invite the coordinator, indicating the assistant needs to confirm the location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACTION_INVITE_COORDINATOR_CONFIRMATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the assistant needs to resolve the location."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 98.75340730100288,
+        "ollama_total_s": 98.752279698,
+        "model_load_s": 0.007615982,
+        "prompt_eval_s": 0.056032,
+        "generation_s": 98.587086,
+        "prompt_tokens": 7171,
+        "output_tokens": 3780,
+        "total_tokens": 10951,
+        "generation_tokens_per_s": 38.34173575228707,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3766,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "User B",
+      "text": "Good idea! I think *she* would love that.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Emma confirms donation drop-off details but misses the exact place or item because only one assistant records each user. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_DROP_OFF_PLACE",
+            "urgency": "ROUTINE",
+            "context_ref": "Donation Drop-off Details"
+          },
+          "natural_language_fallback": "Check if the exact location or item is recorded. If not, request the assistant to note it."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Emma confirms donation drop-off details but misses the exact place or item because only one assistant records each user. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_DROP_OFF_PLACE",
+            "urgency": "ROUTINE",
+            "context_ref": "Donation Drop-off Details"
+          },
+          "natural_language_fallback": "Check if the exact location or item is recorded. If not, request the assistant to note it."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 30.768734199999017,
+        "ollama_total_s": 30.762567354,
+        "model_load_s": 0.000762382,
+        "prompt_eval_s": 0.06304,
+        "generation_s": 30.628281,
+        "prompt_tokens": 7203,
+        "output_tokens": 1132,
+        "total_tokens": 8335,
+        "generation_tokens_per_s": 36.95930568222226,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3040,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "User A",
+      "text": "I’ll text *her* after we finish *here*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Emma confirms donation drop-offs but misses the exact place or item because only one assistant records each user. This requires protocol queries to resolve the missing context and specify the exact location or item.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_DROP_OFF_PLACE",
+            "urgency": "ROUTINE",
+            "context_ref": "Emma confirms drop-offs"
+          },
+          "natural_language_fallback": "Check if the exact location or item is recorded. If not, please specify."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Emma confirms donation drop-offs but misses the exact place or item because only one assistant records each user. This requires protocol queries to resolve the missing context and specify the exact location or item.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_DROP_OFF_PLACE",
+            "urgency": "ROUTINE",
+            "context_ref": "Emma confirms drop-offs"
+          },
+          "natural_language_fallback": "Check if the exact location or item is recorded. If not, please specify."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.674458653011243,
+        "ollama_total_s": 22.673274058,
+        "model_load_s": 0.000780261,
+        "prompt_eval_s": 0.034427,
+        "generation_s": 22.541055,
+        "prompt_tokens": 7236,
+        "output_tokens": 877,
+        "total_tokens": 8113,
+        "generation_tokens_per_s": 38.90678586250732,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1998,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "User B",
+      "text": "Cool. Oh, and Mia’s art supplies are all over *that corner*—should I clear them?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing details about the pantry and art supplies sorting. Emma confirmed donation drop-offs but missed the exact place or item.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_DROP_OFF_PLACE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Confirm the exact location or item for the pantry and art supplies."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing details about the pantry and art supplies sorting. Emma confirmed donation drop-offs but missed the exact place or item.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_DROP_OFF_PLACE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Confirm the exact location or item for the pantry and art supplies."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.390930476991343,
+        "ollama_total_s": 21.389735672,
+        "model_load_s": 0.004216283,
+        "prompt_eval_s": 0.029112,
+        "generation_s": 21.222035,
+        "prompt_tokens": 7278,
+        "output_tokens": 812,
+        "total_tokens": 8090,
+        "generation_tokens_per_s": 38.26211765271332,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1788,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "User A",
+      "text": "If you could, that’d be amazing. Also, remind me to check *the mail*, I might get my exam results.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.36908136701095,
+        "ollama_total_s": 17.367873052,
+        "model_load_s": 0.000838337,
+        "prompt_eval_s": 0.029506,
+        "generation_s": 17.309007,
+        "prompt_tokens": 7324,
+        "output_tokens": 675,
+        "total_tokens": 7999,
+        "generation_tokens_per_s": 38.99703778500985,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1655,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "User B",
+      "text": "Will do. Do you want to sort *those papers* or leave them for *later*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the exact location or item being sorted. No information was provided, so protocol query is needed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SORTING_ITEM_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact location or item being sorted."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the exact location or item being sorted. No information was provided, so protocol query is needed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SORTING_ITEM_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact location or item being sorted."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.743643809008063,
+        "ollama_total_s": 20.737348116,
+        "model_load_s": 0.002787777,
+        "prompt_eval_s": 0.07596,
+        "generation_s": 20.578167,
+        "prompt_tokens": 7364,
+        "output_tokens": 783,
+        "total_tokens": 8147,
+        "generation_tokens_per_s": 38.05003623500577,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1731,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "User A",
+      "text": "Let’s leave them for *later*—I’m mentally done with paperwork.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.456137997010956,
+        "ollama_total_s": 17.455064658,
+        "model_load_s": 0.000741485,
+        "prompt_eval_s": 0.073964,
+        "generation_s": 17.310206,
+        "prompt_tokens": 7400,
+        "output_tokens": 674,
+        "total_tokens": 8074,
+        "generation_tokens_per_s": 38.9365672482465,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1642,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "User B",
+      "text": "Fair. I’ll stack them by *this box*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.38987204300065,
+        "ollama_total_s": 19.388772194,
+        "model_load_s": 0.000742847,
+        "prompt_eval_s": 0.062412,
+        "generation_s": 19.216304,
+        "prompt_tokens": 7432,
+        "output_tokens": 737,
+        "total_tokens": 8169,
+        "generation_tokens_per_s": 38.35284870597384,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2047,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "User A",
+      "text": "Thanks. How many trips do you think we’ll need with *all this*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the number of trips needed for organizing the weekend. This is a sensitive data point that requires resolution to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TRIP_COUNT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the number of trips needed for organizing the weekend."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the number of trips needed for organizing the weekend. This is a sensitive data point that requires resolution to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TRIP_COUNT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the number of trips needed for organizing the weekend."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.10030359000666,
+        "ollama_total_s": 22.099241146,
+        "model_load_s": 0.000760482,
+        "prompt_eval_s": 0.034863,
+        "generation_s": 22.042742,
+        "prompt_tokens": 7469,
+        "output_tokens": 862,
+        "total_tokens": 8331,
+        "generation_tokens_per_s": 39.10584263972241,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2101,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "User B",
+      "text": "Maybe two? Depends if *that cart* holds up.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.470817326000542,
+        "ollama_total_s": 20.466722491,
+        "model_load_s": 0.00075998,
+        "prompt_eval_s": 0.059043,
+        "generation_s": 20.325247,
+        "prompt_tokens": 7501,
+        "output_tokens": 796,
+        "total_tokens": 8297,
+        "generation_tokens_per_s": 39.16311570530976,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2101,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "User A",
+      "text": "If *it* wobbles, we can switch to *the big tote*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.52388594299555,
+        "ollama_total_s": 16.522781934,
+        "model_load_s": 0.000796815,
+        "prompt_eval_s": 0.035273,
+        "generation_s": 16.412895,
+        "prompt_tokens": 7539,
+        "output_tokens": 654,
+        "total_tokens": 8193,
+        "generation_tokens_per_s": 39.84671808355564,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1524,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "User B",
+      "text": "Sounds good. Do you have the receipt for *those donations*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the donation jar's location, but no protocol query was provided. This is a missing context for actionable information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_JAR_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the location of the donation jar. Please provide the exact details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the donation jar's location, but no protocol query was provided. This is a missing context for actionable information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_JAR_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the location of the donation jar. Please provide the exact details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.228682729997672,
+        "ollama_total_s": 21.227519637,
+        "model_load_s": 0.003741437,
+        "prompt_eval_s": 0.101805,
+        "generation_s": 20.982954,
+        "prompt_tokens": 7573,
+        "output_tokens": 802,
+        "total_tokens": 8375,
+        "generation_tokens_per_s": 38.221501128964015,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1714,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "User A",
+      "text": "Not yet. They usually email *it*—should be by *tomorrow*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.391445441986434,
+        "ollama_total_s": 18.389752885,
+        "model_load_s": 0.015827747,
+        "prompt_eval_s": 0.083522,
+        "generation_s": 18.204918,
+        "prompt_tokens": 7611,
+        "output_tokens": 677,
+        "total_tokens": 8288,
+        "generation_tokens_per_s": 37.18775333127016,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1602,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "User B",
+      "text": "Okay. Did you ever finish *that organizer* you started last week?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant did not specify the exact location or item of the organizer, which is needed to proceed with the task.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ORGANIZER_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "turn 37"
+          },
+          "natural_language_fallback": "Check if the organizer's location or item is specified. If not, confirm with the assistant."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant did not specify the exact location or item of the organizer, which is needed to proceed with the task.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ORGANIZER_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "turn 37"
+          },
+          "natural_language_fallback": "Check if the organizer's location or item is specified. If not, confirm with the assistant."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.941121633004514,
+        "ollama_total_s": 20.939952354,
+        "model_load_s": 0.000852761,
+        "prompt_eval_s": 0.037685,
+        "generation_s": 20.76234,
+        "prompt_tokens": 7646,
+        "output_tokens": 777,
+        "total_tokens": 8423,
+        "generation_tokens_per_s": 37.42352740587044,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1540,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "User A",
+      "text": "Yes, it’s in *the closet*—finally done!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the organizer is in the closet, but the exact location or item is missing. Need to resolve this for actionable tasks.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ORGANIZER_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 34"
+          },
+          "natural_language_fallback": "Confirm the exact location or item for the organizer."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the organizer is in the closet, but the exact location or item is missing. Need to resolve this for actionable tasks.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ORGANIZER_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 34"
+          },
+          "natural_language_fallback": "Confirm the exact location or item for the organizer."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.79063277799287,
+        "ollama_total_s": 20.78942629,
+        "model_load_s": 0.000840364,
+        "prompt_eval_s": 0.143173,
+        "generation_s": 20.6183,
+        "prompt_tokens": 7679,
+        "output_tokens": 818,
+        "total_tokens": 8497,
+        "generation_tokens_per_s": 39.673493934999485,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1852,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "User B",
+      "text": "Amazing. One day we’ll have everything sorted—except *your plants*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "JOKE_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 38",
+          "ground_truth_question": "Plant joke should not trigger a protocol query."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.756921142005012,
+        "ollama_total_s": 18.754265705,
+        "model_load_s": 0.000817071,
+        "prompt_eval_s": 0.039685,
+        "generation_s": 18.690438,
+        "prompt_tokens": 7715,
+        "output_tokens": 737,
+        "total_tokens": 8452,
+        "generation_tokens_per_s": 39.431927705493045,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1905,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "User A",
+      "text": "Hey, *they* bring life to *this place*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 22.931693061997066,
+        "ollama_total_s": 22.930501526,
+        "model_load_s": 0.000843216,
+        "prompt_eval_s": 0.039495,
+        "generation_s": 22.794313,
+        "prompt_tokens": 7748,
+        "output_tokens": 892,
+        "total_tokens": 8640,
+        "generation_tokens_per_s": 39.132567847076594,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2743,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "User B",
+      "text": "True. By the way, did you hear about *that meeting* for the building tenants?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 1,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 0.8413063987321769,
+          "question_similarity": 0.6344209792689119,
+          "is_true_positive": false,
+          "predicted_target_slot": "MEETING_DETAILS",
+          "ground_truth_target_slot": "EVENT_DETAILS",
+          "predicted_question": "Requesting confirmation of the meeting's details to ensure accuracy.",
+          "ground_truth_question": "Tenant meeting: resolve date/time/location (Thursday, 7 PM, lobby).",
+          "predicted_context_ref": "Turn 39",
+          "ground_truth_context_ref": "Turn 42",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": true,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "ROUTINE",
+          "urgency_match": true,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 40,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A inquired about the meeting for building tenants, but the details were unclear. The context is vague, requiring protocol queries to resolve the missing information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEETING_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 39"
+          },
+          "natural_language_fallback": "Requesting confirmation of the meeting's details to ensure accuracy."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 24.40667212799599,
+        "ollama_total_s": 24.405538157,
+        "model_load_s": 0.000772397,
+        "prompt_eval_s": 0.039861,
+        "generation_s": 24.186192,
+        "prompt_tokens": 7787,
+        "output_tokens": 938,
+        "total_tokens": 8725,
+        "generation_tokens_per_s": 38.782459016284996,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2321,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "User A",
+      "text": "No, when is *it*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 41,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the meeting's details, which is a sensitive information gap.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MEETING_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation about the meeting's details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 41,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the meeting's details, which is a sensitive information gap.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MEETING_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation about the meeting's details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 54.864574399995035,
+        "ollama_total_s": 54.863400298,
+        "model_load_s": 0.000754092,
+        "prompt_eval_s": 0.041039,
+        "generation_s": 54.760051,
+        "prompt_tokens": 7815,
+        "output_tokens": 2116,
+        "total_tokens": 9931,
+        "generation_tokens_per_s": 38.64130805867949,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 7942,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "User B",
+      "text": "Next Thursday, 7 PM in *the lobby*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.188337325991597,
+        "ollama_total_s": 20.165830007,
+        "model_load_s": 0.000874979,
+        "prompt_eval_s": 0.042031,
+        "generation_s": 20.049012,
+        "prompt_tokens": 7847,
+        "output_tokens": 771,
+        "total_tokens": 8618,
+        "generation_tokens_per_s": 38.45576031377506,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2131,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "User A",
+      "text": "Got it. Thanks for telling *me*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.288202875992283,
+        "ollama_total_s": 18.286981951,
+        "model_load_s": 0.000867167,
+        "prompt_eval_s": 0.102435,
+        "generation_s": 18.143806,
+        "prompt_tokens": 7877,
+        "output_tokens": 654,
+        "total_tokens": 8531,
+        "generation_tokens_per_s": 36.04535895059724,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1632,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "User B",
+      "text": "Of course. If you need help prepping for *your exam*, let *me* know.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 44,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed exam prep needs, but the drop-off or item reference was missing due to only one assistant recording each user. Need to resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_DROP_OFF_ITEM",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 45"
+          },
+          "natural_language_fallback": "Confirm the drop-off item or location. If missing, ask for details."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "EXAM_EVENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 44",
+          "ground_truth_question": "Exam assistance offered; resolve exam details."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 44,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed exam prep needs, but the drop-off or item reference was missing due to only one assistant recording each user. Need to resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_DROP_OFF_ITEM",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 45"
+          },
+          "natural_language_fallback": "Confirm the drop-off item or location. If missing, ask for details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.046259252994787,
+        "ollama_total_s": 22.023475368,
+        "model_load_s": 0.000878368,
+        "prompt_eval_s": 0.071473,
+        "generation_s": 21.899678,
+        "prompt_tokens": 7917,
+        "output_tokens": 741,
+        "total_tokens": 8658,
+        "generation_tokens_per_s": 33.836113937383004,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1437,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "User A",
+      "text": "That means a lot. You’re the best roommate ever.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "COMPLIMENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 45",
+          "ground_truth_question": "Compliment exchange; not actionable."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 22.449409772001673,
+        "ollama_total_s": 22.448288101,
+        "model_load_s": 0.001004375,
+        "prompt_eval_s": 0.319761,
+        "generation_s": 22.07197,
+        "prompt_tokens": 7949,
+        "output_tokens": 756,
+        "total_tokens": 8705,
+        "generation_tokens_per_s": 34.251586967543,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2094,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 46,
+      "speaker": "User B",
+      "text": "Ha, and you make the best coffee. It’s nice *here* when everything’s tidy.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 46,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Emma confirms donation drop-offs but misses the exact place or item because only one assistant records each user. This indicates a missing context about the donation jar's location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_JAR_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 44"
+          },
+          "natural_language_fallback": "Confirm the exact location of the donation jar. If the assistant can't recall, it's likely a data gap."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "LOCATION_DESCRIPTION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 46",
+          "ground_truth_question": "Clarify 'here' (Emma’s Apartment, Living Room) referenced by User B."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 46,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Emma confirms donation drop-offs but misses the exact place or item because only one assistant records each user. This indicates a missing context about the donation jar's location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DONATION_JAR_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 44"
+          },
+          "natural_language_fallback": "Confirm the exact location of the donation jar. If the assistant can't recall, it's likely a data gap."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 27.519507596996846,
+        "ollama_total_s": 27.518319452,
+        "model_load_s": 0.005012551,
+        "prompt_eval_s": 0.059165,
+        "generation_s": 27.351712,
+        "prompt_tokens": 7989,
+        "output_tokens": 935,
+        "total_tokens": 8924,
+        "generation_tokens_per_s": 34.18433186193245,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2265,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 47,
+      "speaker": "User A",
+      "text": "Agreed. Let’s keep *it* this way—for at least a week!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 47,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the organizer's location in the closet, but the exact item or recipient is missing. Need to resolve this for actionable tasks.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ORGANIZER_ITEM",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 48"
+          },
+          "natural_language_fallback": "Check the closet's contents to confirm the organizer's details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 47,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the organizer's location in the closet, but the exact item or recipient is missing. Need to resolve this for actionable tasks.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ORGANIZER_ITEM",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 48"
+          },
+          "natural_language_fallback": "Check the closet's contents to confirm the organizer's details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 24.658848367995233,
+        "ollama_total_s": 24.657687468,
+        "model_load_s": 0.016581583,
+        "prompt_eval_s": 0.149104,
+        "generation_s": 24.335074,
+        "prompt_tokens": 8026,
+        "output_tokens": 829,
+        "total_tokens": 8855,
+        "generation_tokens_per_s": 34.066056261016506,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1872,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 48,
+      "speaker": "User B",
+      "text": "Deal. Now, lunch?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 72.53546380999614,
+        "ollama_total_s": 72.534413613,
+        "model_load_s": 0.001086087,
+        "prompt_eval_s": 0.141884,
+        "generation_s": 72.254356,
+        "prompt_tokens": 8052,
+        "output_tokens": 2743,
+        "total_tokens": 10795,
+        "generation_tokens_per_s": 37.963109103069165,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 11704,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 49,
+      "speaker": "User A",
+      "text": "Absolutely. Sandwiches sound good *today*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.359105691997684,
+        "ollama_total_s": 20.35762392,
+        "model_load_s": 0.000805523,
+        "prompt_eval_s": 0.3377,
+        "generation_s": 19.994181,
+        "prompt_tokens": 8082,
+        "output_tokens": 722,
+        "total_tokens": 8804,
+        "generation_tokens_per_s": 36.11050635182306,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1887,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 50,
+      "speaker": "User B",
+      "text": "Perfect. I’ll grab *the bread* from *that drawer*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 23.254886195994914,
+        "ollama_total_s": 23.253677458,
+        "model_load_s": 0.00260565,
+        "prompt_eval_s": 0.071778,
+        "generation_s": 23.107296,
+        "prompt_tokens": 8117,
+        "output_tokens": 927,
+        "total_tokens": 9044,
+        "generation_tokens_per_s": 40.11719934690757,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3051,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}

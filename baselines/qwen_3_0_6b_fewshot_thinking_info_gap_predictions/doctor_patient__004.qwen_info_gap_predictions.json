@@ -1,0 +1,2892 @@
+{
+  "dataset_id": "scenario_protocol_001",
+  "file": "doctor_patient__004.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/doctor_patient__004.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-27T18:21:26.971171+00:00",
+    "scenario_request": "{'summary': 'Carlos, a 47-year-old chef in Miami, is managing type 2 diabetes and working towards weight loss. After experiencing fatigue and tingling in his feet, his doctor suspects diabetic neuropathy and orders blood tests. Results prompt adjustments to his insulin regimen and introduction of metformin. Carlos is actively improving his diet, focusing on reducing refined carbohydrates. Over several weeks, he notes better energy and blood glucose, motivating further adherence to his health plan. This follow-up conversation shows Carlos and his endocrinologist coordinating ongoing diabetes care, medication adjustments, diet, and lifestyle changes, with context-awareness challenges due to the assistants only hearing their respective users.', 'relationship': 'Doctor/Patient'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:36310/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 11,
+    "qwen_predicted_gaps": 24,
+    "detected_ground_truth_gaps": 0,
+    "missed_ground_truth_gaps": 11,
+    "detected_but_bad_question": 0,
+    "true_positives": 0,
+    "false_negatives": 11,
+    "false_positive_gaps": 24,
+    "detection_recall": 0.0,
+    "detection_precision": 0.0,
+    "detection_f1": 0.0,
+    "true_positive_rate_at_threshold": 0.0,
+    "strict_end_to_end_precision_at_threshold": 0.0,
+    "end_to_end_f1_at_threshold": 0.0,
+    "false_positive_discovery_rate": 1.0,
+    "false_positives_per_turn": 0.5333333333333333,
+    "turn_level": {
+      "turns": 45,
+      "tp": 7,
+      "fp": 17,
+      "fn": 4,
+      "tn": 17,
+      "precision": 0.2916666666666667,
+      "recall": 0.6363636363636364,
+      "f1": 0.4,
+      "false_positive_rate": 0.5,
+      "specificity": 0.5,
+      "accuracy": 0.5333333333333333
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 0,
+      "intent_accuracy": 0.0,
+      "urgency_accuracy": 0.0,
+      "value_accuracy": 0.0,
+      "mean_slot_similarity": null,
+      "mean_question_similarity": null
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 8,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 3,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 45,
+    "median_latency_per_turn_s": 19.086238552001305,
+    "mean_latency_per_turn_s": 20.417857967934104,
+    "total_prompt_tokens": 326024,
+    "total_output_tokens": 34289,
+    "json_parse_failures": 0,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 45,
+    "turns_hit_num_predict_limit": 0,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 2,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about Carlos's comfort and check-in. The scenario includes health context, so resolving his health status is necessary.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "HEALTH_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": "Scenario Request"
+      },
+      "natural_language_fallback": "Confirm Carlos's health status and any adjustments."
+    },
+    {
+      "trigger_turn_id": 3,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned their breakfast, but the assistant should resolve the missing health context about their insulin regimen and tests.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "INSULIN_REGIMEN_TESTS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 4"
+      },
+      "natural_language_fallback": "Confirm the specific health adjustments and tests done."
+    },
+    {
+      "trigger_turn_id": 6,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about tingling timing, but the assistant didn't specify the time. Protocol query needed to resolve missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "TINGLING_TIMING",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the tingling timing with the user."
+    },
+    {
+      "trigger_turn_id": 7,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned tingling in feet, but the assistant's context lacks information about its nature or duration. This is a missing context that needs resolution.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "TINGLING_NATURE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the nature of the tingling (e.g., during work or after dinner) to ensure proper context."
+    },
+    {
+      "trigger_turn_id": 12,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about steps, which is part of their health data. The assistant's response is a protocol query to resolve missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "HEALTH_DATA_STEP_COUNT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting permission to access User A's health data step count."
+    },
+    {
+      "trigger_turn_id": 13,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A provided their own step count, which is a missing context for the assistant to adjust the health plan.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "USER_STEP_COUNT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the user's step count to adjust the health plan."
+    },
+    {
+      "trigger_turn_id": 15,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about Carlos' weight tracking or current weight status.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "WEIGHT_TRACKING",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if Carlos' weight is tracked in his health plan or update the tracking method."
+    },
+    {
+      "trigger_turn_id": 17,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the coffee details. The assistant needs to ask about the coffee's specifics to proceed.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "COFFEE_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask about the coffee details."
+    },
+    {
+      "trigger_turn_id": 19,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed medication details, but missing context on insulin dosage and timing.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "INSULIN_DOSAGE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming insulin dosage and timing with the assistant."
+    },
+    {
+      "trigger_turn_id": 21,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned his weight and medication, but the assistant did not provide context about his weight or the specific adjustments.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "WEIGHT_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming Carlos' weight and medication adjustments."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Carlos mentioned his weight and steps, but no context on his current medication refill or test strips. This is a missing context for his health plan update.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MEDICATION_REFILL_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 22"
+      },
+      "natural_language_fallback": "Confirming his current medication refill status and test strip refill."
+    },
+    {
+      "trigger_turn_id": 24,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the check-in date and the assistant's role in coordinating with the user. The assistant's response is incomplete, blocking the protocol for a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CHECK_IN_DATE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 25"
+      },
+      "natural_language_fallback": "Confirm the check-in date and ensure the assistant's role is transferred."
+    },
+    {
+      "trigger_turn_id": 25,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the same time as today, but the context about metformin and insulin needs clarification.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MEDICATION_ADJUSTMENT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the time is confirmed and the medication adjustments are set."
+    },
+    {
+      "trigger_turn_id": 27,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned a blood pressure monitor showing higher readings in the morning. This indicates a potential concern, which needs to be addressed by the assistant. The protocol payload resolves the missing context about the blood pressure monitor's readings.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "BLOOD_PRESSURE_MONITOR_READINGS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the blood pressure readings are a concern. If not, suggest a follow-up."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about his blood pressure readings, which is part of his diabetes management plan. The assistant needs to confirm if this is a new issue or part of his routine.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CURRENT_READINGS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming his current blood pressure readings with the assistant."
+    },
+    {
+      "trigger_turn_id": 31,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about recording blood pressure readings. This is a missing context for the assistant to resolve.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "BLOOD_PRESSURE_RECORDING_METHOD",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the assistant to confirm the method of recording blood pressure readings."
+    },
+    {
+      "trigger_turn_id": 32,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned tingling in feet, which is a missing context. The assistant needs to resolve this to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DIABETIC_NEUROPATHY_TINGLING",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting permission to access User A's visit to Dr. Lee's office."
+    },
+    {
+      "trigger_turn_id": 34,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the new diet—low-GI foods. The assistant might not have context to determine its effectiveness.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DAILY_DIET_EFFECTIVENESS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 35"
+      },
+      "natural_language_fallback": "Confirm if the diet is worth trying with a follow-up question."
+    },
+    {
+      "trigger_turn_id": 35,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about fruit avoidance, which is a missing context. The assistant might not have the information to confirm or resolve this.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FRUIT_AVOIDANCE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 34"
+      },
+      "natural_language_fallback": "Confirm if the assistant knows about fruit avoidance. If not, ask for clarification."
+    },
+    {
+      "trigger_turn_id": 36,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about a diet, but the context is about Carlos and his health. Need to confirm if the user is referring to Carlos or another individual.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "USER_REFERENCED_IN_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 35"
+      },
+      "natural_language_fallback": "Confirm if the user is referring to Carlos or another person."
+    },
+    {
+      "trigger_turn_id": 37,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about insurance approval, which is a missing context. The assistant should request confirmation or clarification on insurance details.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "INSURANCE_APPROVAL",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the assistant to confirm or clarify the insurance details."
+    },
+    {
+      "trigger_turn_id": 39,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about bringing items for their next visit. No context provided, so protocol query needed.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "NEXT_VISIT_ITEMS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please specify the items you want to bring for your next visit."
+    },
+    {
+      "trigger_turn_id": 42,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's concern about blood pressure readings indicates a personal health issue. The assistant should resolve this by asking if the user needs to be informed about their own health data.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PERSONAL_HEALTH_DATA",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask if the user needs to be informed about their own blood pressure readings."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about metformin's necessity, which is part of their health plan. The assistant needs to resolve this missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MEDICATION_Necessity",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming metformin's use and necessity for diabetes management."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "User A",
+      "text": "Good morning, doctor. I'm just settling in *here* with my coffee. Ready to talk.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.11078082099266,
+        "ollama_total_s": 17.109512269,
+        "model_load_s": 0.002061339,
+        "prompt_eval_s": 0.089636,
+        "generation_s": 16.935862,
+        "prompt_tokens": 6291,
+        "output_tokens": 604,
+        "total_tokens": 6895,
+        "generation_tokens_per_s": 35.66396561332396,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1609,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "User B",
+      "text": "Morning, Carlos. Glad you're *home*. Are you comfortable to start the check-in now?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 2,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about Carlos's comfort and check-in. The scenario includes health context, so resolving his health status is necessary.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "HEALTH_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Scenario Request"
+          },
+          "natural_language_fallback": "Confirm Carlos's health status and any adjustments."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 2,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about Carlos's comfort and check-in. The scenario includes health context, so resolving his health status is necessary.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "HEALTH_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Scenario Request"
+          },
+          "natural_language_fallback": "Confirm Carlos's health status and any adjustments."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.32080903700262,
+        "ollama_total_s": 22.31975776,
+        "model_load_s": 0.00075769,
+        "prompt_eval_s": 0.115995,
+        "generation_s": 22.124446,
+        "prompt_tokens": 6330,
+        "output_tokens": 811,
+        "total_tokens": 7141,
+        "generation_tokens_per_s": 36.65628508844922,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2182,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "User A",
+      "text": "Yes, I'm in my kitchen. Had a good breakfast - eggs and avocado. No toast this time.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 3,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned their breakfast, but the assistant should resolve the missing health context about their insulin regimen and tests.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INSULIN_REGIMEN_TESTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Confirm the specific health adjustments and tests done."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 3,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned their breakfast, but the assistant should resolve the missing health context about their insulin regimen and tests.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INSULIN_REGIMEN_TESTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Confirm the specific health adjustments and tests done."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.99579045700375,
+        "ollama_total_s": 18.98936684,
+        "model_load_s": 0.000712065,
+        "prompt_eval_s": 0.066653,
+        "generation_s": 18.762316,
+        "prompt_tokens": 6371,
+        "output_tokens": 721,
+        "total_tokens": 7092,
+        "generation_tokens_per_s": 38.42809171319789,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1859,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "User B",
+      "text": "That's excellent. Skipping the bread helps reduce those refined carbs. How have you been feeling lately?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.086238552001305,
+        "ollama_total_s": 19.085208759,
+        "model_load_s": 0.00071217,
+        "prompt_eval_s": 0.027293,
+        "generation_s": 19.035746,
+        "prompt_tokens": 6410,
+        "output_tokens": 738,
+        "total_tokens": 7148,
+        "generation_tokens_per_s": 38.76916617819969,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2391,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "User A",
+      "text": "Much better, actually. Less tired than *before*. The tingling in my feet is still *there*, but not as bad.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.90692146299989,
+        "ollama_total_s": 16.905860028,
+        "model_load_s": 0.000707044,
+        "prompt_eval_s": 0.060333,
+        "generation_s": 16.824818,
+        "prompt_tokens": 6456,
+        "output_tokens": 684,
+        "total_tokens": 7140,
+        "generation_tokens_per_s": 40.654228770855056,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2010,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "User B",
+      "text": "Good to hear. About the tingling: have you noticed it more at *night* or during the *day*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 6,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about tingling timing, but the assistant didn't specify the time. Protocol query needed to resolve missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TINGLING_TIMING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the tingling timing with the user."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 6,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about tingling timing, but the assistant didn't specify the time. Protocol query needed to resolve missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TINGLING_TIMING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the tingling timing with the user."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.943114609006443,
+        "ollama_total_s": 16.941954226,
+        "model_load_s": 0.005830022,
+        "prompt_eval_s": 0.0581,
+        "generation_s": 16.804955,
+        "prompt_tokens": 6500,
+        "output_tokens": 629,
+        "total_tokens": 7129,
+        "generation_tokens_per_s": 37.429436734582154,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1261,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "User A",
+      "text": "Mostly in the evenings, after dinner. Sometimes when I'm on my feet at *work*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned tingling in feet, but the assistant's context lacks information about its nature or duration. This is a missing context that needs resolution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TINGLING_NATURE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the nature of the tingling (e.g., during work or after dinner) to ensure proper context."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned tingling in feet, but the assistant's context lacks information about its nature or duration. This is a missing context that needs resolution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TINGLING_NATURE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the nature of the tingling (e.g., during work or after dinner) to ensure proper context."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.822388069995213,
+        "ollama_total_s": 19.821254326,
+        "model_load_s": 0.000750377,
+        "prompt_eval_s": 0.027832,
+        "generation_s": 19.680543,
+        "prompt_tokens": 6540,
+        "output_tokens": 704,
+        "total_tokens": 7244,
+        "generation_tokens_per_s": 35.771370739110196,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1653,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "User B",
+      "text": "Your last labs looked improved. Your glucose average dropped to 110, and kidney function was stable. We'll continue with insulin, but I want to add *metformin*, as we discussed.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.43340977600019,
+        "ollama_total_s": 18.432047174,
+        "model_load_s": 0.000738265,
+        "prompt_eval_s": 0.02046,
+        "generation_s": 18.38805,
+        "prompt_tokens": 6601,
+        "output_tokens": 640,
+        "total_tokens": 7241,
+        "generation_tokens_per_s": 34.80521316833487,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1931,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "User A",
+      "text": "Ok. I'll pick up *it* from the pharmacy later. Should I start *tonight* or wait until tomorrow?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "MEDICATION_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 8",
+          "ground_truth_question": "User A confirmed a pharmacy pickup. Requesting the prescribed medication name entity from Turn 8."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.644013129000086,
+        "ollama_total_s": 17.641197197,
+        "model_load_s": 0.001316264,
+        "prompt_eval_s": 0.027364,
+        "generation_s": 17.562056,
+        "prompt_tokens": 6646,
+        "output_tokens": 621,
+        "total_tokens": 7267,
+        "generation_tokens_per_s": 35.36032455425492,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1760,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "User B",
+      "text": "You can start *tonight*, with dinner. Also, let's reduce your *insulin* dose by 2 units. Take 18 units at *bedtime*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "INSULIN_TYPE_AND_DOSE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 10",
+          "ground_truth_question": "User A agreed to change insulin regimen. Requesting insulin type and new dose data from Turn 10."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.71255872900656,
+        "ollama_total_s": 17.697472102,
+        "model_load_s": 0.001172575,
+        "prompt_eval_s": 0.043514,
+        "generation_s": 17.618613,
+        "prompt_tokens": 6706,
+        "output_tokens": 596,
+        "total_tokens": 7302,
+        "generation_tokens_per_s": 33.8278614780857,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1712,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "User A",
+      "text": "Will do. Just to confirm: metformin with dinner, insulin 18 units before I go to bed?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.116894035003497,
+        "ollama_total_s": 19.115592464,
+        "model_load_s": 0.000747579,
+        "prompt_eval_s": 0.094545,
+        "generation_s": 18.992713,
+        "prompt_tokens": 6750,
+        "output_tokens": 676,
+        "total_tokens": 7426,
+        "generation_tokens_per_s": 35.592598066426845,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2039,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "User B",
+      "text": "Exactly. How many steps are you getting each *day* lately?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about steps, which is part of their health data. The assistant's response is a protocol query to resolve missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "HEALTH_DATA_STEP_COUNT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access User A's health data step count."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about steps, which is part of their health data. The assistant's response is a protocol query to resolve missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "HEALTH_DATA_STEP_COUNT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access User A's health data step count."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.251026751997415,
+        "ollama_total_s": 21.245349517,
+        "model_load_s": 0.00137773,
+        "prompt_eval_s": 0.023001,
+        "generation_s": 21.14837,
+        "prompt_tokens": 6784,
+        "output_tokens": 725,
+        "total_tokens": 7509,
+        "generation_tokens_per_s": 34.28160184449204,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1684,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "User A",
+      "text": "I average about 7,500 steps. I walk to the *market* and sometimes salsa dance at *that place* downtown.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A provided their own step count, which is a missing context for the assistant to adjust the health plan.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "USER_STEP_COUNT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the user's step count to adjust the health plan."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "DANCE_VENUE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 13",
+          "ground_truth_question": "User A mentioned salsa dancing at an unspecified venue. Requesting the place name from Turn 13."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A provided their own step count, which is a missing context for the assistant to adjust the health plan.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "USER_STEP_COUNT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the user's step count to adjust the health plan."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.188530532992445,
+        "ollama_total_s": 21.18728736,
+        "model_load_s": 0.000828048,
+        "prompt_eval_s": 0.022728,
+        "generation_s": 21.139522,
+        "prompt_tokens": 6833,
+        "output_tokens": 798,
+        "total_tokens": 7631,
+        "generation_tokens_per_s": 37.749197924153634,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1990,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "User B",
+      "text": "That's great. Is your weight trending down? Last record was 204 pounds.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "WEIGHT_COMMENTARY",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 14",
+          "ground_truth_question": "User B asked about weight trend. No value missing; not actionable."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.59025368800212,
+        "ollama_total_s": 18.588932606,
+        "model_load_s": 0.000693912,
+        "prompt_eval_s": 0.151457,
+        "generation_s": 18.333059,
+        "prompt_tokens": 6872,
+        "output_tokens": 664,
+        "total_tokens": 7536,
+        "generation_tokens_per_s": 36.21872378199405,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1948,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "User A",
+      "text": "Checked on *it* this morning: 198.6! Feeling lighter, jeans fit better.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about Carlos' weight tracking or current weight status.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WEIGHT_TRACKING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if Carlos' weight is tracked in his health plan or update the tracking method."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_COMMENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 15",
+          "ground_truth_question": "User A made a casual remark about clothing fit. No protocol query required."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about Carlos' weight tracking or current weight status.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WEIGHT_TRACKING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if Carlos' weight is tracked in his health plan or update the tracking method."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.60171119599545,
+        "ollama_total_s": 20.599394161,
+        "model_load_s": 0.000731078,
+        "prompt_eval_s": 0.024142,
+        "generation_s": 20.551781,
+        "prompt_tokens": 6914,
+        "output_tokens": 783,
+        "total_tokens": 7697,
+        "generation_tokens_per_s": 38.09888787740586,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2028,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "User B",
+      "text": "Fantastic. Any episodes of low blood sugar? Dizziness, sweating, after *exercise* or *meals*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.164320875002886,
+        "ollama_total_s": 17.163265151,
+        "model_load_s": 0.000698798,
+        "prompt_eval_s": 0.024784,
+        "generation_s": 17.071895,
+        "prompt_tokens": 6958,
+        "output_tokens": 605,
+        "total_tokens": 7563,
+        "generation_tokens_per_s": 35.43836229077088,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1681,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "User A",
+      "text": "No, not really. Once after dancing at *the club*, I felt a bit shaky but it passed quickly.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the coffee details. The assistant needs to ask about the coffee's specifics to proceed.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "COFFEE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask about the coffee details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the coffee details. The assistant needs to ask about the coffee's specifics to proceed.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "COFFEE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask about the coffee details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 44.65871343499748,
+        "ollama_total_s": 44.657539844,
+        "model_load_s": 0.022562458,
+        "prompt_eval_s": 0.071809,
+        "generation_s": 44.369959,
+        "prompt_tokens": 7001,
+        "output_tokens": 1594,
+        "total_tokens": 8595,
+        "generation_tokens_per_s": 35.92520786417675,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5650,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "User B",
+      "text": "Good. Remember to keep *glucose tablets* with you if you're active. Also, did you inform your manager about your new medication?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.125233879007283,
+        "ollama_total_s": 15.124061715,
+        "model_load_s": 0.000780268,
+        "prompt_eval_s": 0.026373,
+        "generation_s": 15.068302,
+        "prompt_tokens": 7050,
+        "output_tokens": 552,
+        "total_tokens": 7602,
+        "generation_tokens_per_s": 36.63319198141901,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1443,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "User A",
+      "text": "Yes, I told *her* last week. She's supportive, even offered to adjust my shifts if I need to.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed medication details, but missing context on insulin dosage and timing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INSULIN_DOSAGE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming insulin dosage and timing with the assistant."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "MANAGER_CONTACT_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 19",
+          "ground_truth_question": "User A confirmed notifying manager. Requesting manager's contact name entity from Turn 19."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed medication details, but missing context on insulin dosage and timing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INSULIN_DOSAGE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming insulin dosage and timing with the assistant."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.472767539002234,
+        "ollama_total_s": 21.471666513,
+        "model_load_s": 0.00074922,
+        "prompt_eval_s": 0.027107,
+        "generation_s": 21.421268,
+        "prompt_tokens": 7095,
+        "output_tokens": 757,
+        "total_tokens": 7852,
+        "generation_tokens_per_s": 35.338711041755325,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1945,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "User B",
+      "text": "Great support. Any plans for fishing or salsa this weekend? Be sure to stay hydrated and snack wisely.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.09976596100023,
+        "ollama_total_s": 17.098660899,
+        "model_load_s": 0.000726461,
+        "prompt_eval_s": 0.092737,
+        "generation_s": 16.951135999,
+        "prompt_tokens": 7136,
+        "output_tokens": 573,
+        "total_tokens": 7709,
+        "generation_tokens_per_s": 33.80304423454587,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1556,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "User A",
+      "text": "Going to *the bay* early Saturday, then dancing at *Juan's Place* in the evening. I’ll bring almonds for snacks, skip the empanadas.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned his weight and medication, but the assistant did not provide context about his weight or the specific adjustments.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WEIGHT_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming Carlos' weight and medication adjustments."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "WEEKEND_LOCATION_LIST",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 21",
+          "ground_truth_question": "Requesting location entities for 'the bay' and 'Juan's Place' as mentioned in Turn 21."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned his weight and medication, but the assistant did not provide context about his weight or the specific adjustments.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WEIGHT_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming Carlos' weight and medication adjustments."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.60719620301097,
+        "ollama_total_s": 20.605882594,
+        "model_load_s": 0.026408732,
+        "prompt_eval_s": 0.037016,
+        "generation_s": 20.401271,
+        "prompt_tokens": 7190,
+        "output_tokens": 814,
+        "total_tokens": 8004,
+        "generation_tokens_per_s": 39.89947489055951,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2116,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "User B",
+      "text": "Smart choices. Did you refill your *test strips* and *lancets*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 24.54818476299988,
+        "ollama_total_s": 24.547076394,
+        "model_load_s": 0.000799161,
+        "prompt_eval_s": 0.032685,
+        "generation_s": 24.36085,
+        "prompt_tokens": 7228,
+        "output_tokens": 986,
+        "total_tokens": 8214,
+        "generation_tokens_per_s": 40.47477817892233,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3258,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "User A",
+      "text": "Picked up *them* yesterday. Pharmacy was packed, but I got everything.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Carlos mentioned his weight and steps, but no context on his current medication refill or test strips. This is a missing context for his health plan update.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_REFILL_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 22"
+          },
+          "natural_language_fallback": "Confirming his current medication refill status and test strip refill."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Carlos mentioned his weight and steps, but no context on his current medication refill or test strips. This is a missing context for his health plan update.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_REFILL_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 22"
+          },
+          "natural_language_fallback": "Confirming his current medication refill status and test strip refill."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.90896930299641,
+        "ollama_total_s": 20.906656588,
+        "model_load_s": 0.000704397,
+        "prompt_eval_s": 0.119526,
+        "generation_s": 20.267834,
+        "prompt_tokens": 7265,
+        "output_tokens": 778,
+        "total_tokens": 8043,
+        "generation_tokens_per_s": 38.38594691470238,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1890,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "User B",
+      "text": "Excellent. Let's schedule your next check-in for two weeks from *now*. Does Thursday work?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the check-in date and the assistant's role in coordinating with the user. The assistant's response is incomplete, blocking the protocol for a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CHECK_IN_DATE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Confirm the check-in date and ensure the assistant's role is transferred."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the check-in date and the assistant's role in coordinating with the user. The assistant's response is incomplete, blocking the protocol for a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CHECK_IN_DATE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Confirm the check-in date and ensure the assistant's role is transferred."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.348758841995732,
+        "ollama_total_s": 20.347673691,
+        "model_load_s": 0.016208502,
+        "prompt_eval_s": 0.055315,
+        "generation_s": 20.180382,
+        "prompt_tokens": 7305,
+        "output_tokens": 784,
+        "total_tokens": 8089,
+        "generation_tokens_per_s": 38.84961146919815,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1862,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "User A",
+      "text": "Thursday sounds good. Same time as *today*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the same time as today, but the context about metformin and insulin needs clarification.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_ADJUSTMENT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the time is confirmed and the medication adjustments are set."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the same time as today, but the context about metformin and insulin needs clarification.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_ADJUSTMENT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the time is confirmed and the medication adjustments are set."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.537725941001554,
+        "ollama_total_s": 18.514732423,
+        "model_load_s": 0.000735614,
+        "prompt_eval_s": 0.028634,
+        "generation_s": 18.376497,
+        "prompt_tokens": 7336,
+        "output_tokens": 714,
+        "total_tokens": 8050,
+        "generation_tokens_per_s": 38.85397744738837,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1562,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "User B",
+      "text": "Yes, 10 AM. I'll send you the appointment link. Anything else you want to discuss?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.340279087002273,
+        "ollama_total_s": 19.339158223,
+        "model_load_s": 0.00079022,
+        "prompt_eval_s": 0.03825,
+        "generation_s": 19.239861,
+        "prompt_tokens": 7378,
+        "output_tokens": 768,
+        "total_tokens": 8146,
+        "generation_tokens_per_s": 39.91712829941962,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2500,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "User A",
+      "text": "Just one thing: I noticed my blood pressure monitor shows higher readings in the *morning*. Should I worry about *that*?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 27,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned a blood pressure monitor showing higher readings in the morning. This indicates a potential concern, which needs to be addressed by the assistant. The protocol payload resolves the missing context about the blood pressure monitor's readings.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BLOOD_PRESSURE_MONITOR_READINGS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the blood pressure readings are a concern. If not, suggest a follow-up."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "BP_MORNING_VALUE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 29",
+          "ground_truth_question": "User A mentioned blood pressure readings are higher in the morning. Requesting average morning values from Turn 29."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 27,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned a blood pressure monitor showing higher readings in the morning. This indicates a potential concern, which needs to be addressed by the assistant. The protocol payload resolves the missing context about the blood pressure monitor's readings.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BLOOD_PRESSURE_MONITOR_READINGS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the blood pressure readings are a concern. If not, suggest a follow-up."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.155090551998,
+        "ollama_total_s": 19.153939564,
+        "model_load_s": 0.000761112,
+        "prompt_eval_s": 0.116678,
+        "generation_s": 18.96001,
+        "prompt_tokens": 7425,
+        "output_tokens": 760,
+        "total_tokens": 8185,
+        "generation_tokens_per_s": 40.08436704411021,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1826,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "User B",
+      "text": "Morning spikes can happen. What's your average reading at *that time*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about his blood pressure readings, which is part of his diabetes management plan. The assistant needs to confirm if this is a new issue or part of his routine.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CURRENT_READINGS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming his current blood pressure readings with the assistant."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about his blood pressure readings, which is part of his diabetes management plan. The assistant needs to confirm if this is a new issue or part of his routine.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CURRENT_READINGS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming his current blood pressure readings with the assistant."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.790701853009523,
+        "ollama_total_s": 22.789630439,
+        "model_load_s": 0.00076547,
+        "prompt_eval_s": 0.031765,
+        "generation_s": 22.62523,
+        "prompt_tokens": 7461,
+        "output_tokens": 864,
+        "total_tokens": 8325,
+        "generation_tokens_per_s": 38.18745709988363,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2390,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "User A",
+      "text": "Usually around 140/88 early, goes down by *afternoon*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.079832748000626,
+        "ollama_total_s": 17.078730684,
+        "model_load_s": 0.000770815,
+        "prompt_eval_s": 0.032134,
+        "generation_s": 16.890604,
+        "prompt_tokens": 7500,
+        "output_tokens": 601,
+        "total_tokens": 8101,
+        "generation_tokens_per_s": 35.581912878900006,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1601,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "User B",
+      "text": "Let's track *those numbers* for a week. If it's consistently high, we'll adjust your meds.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.756694930008962,
+        "ollama_total_s": 15.75554363,
+        "model_load_s": 0.000780069,
+        "prompt_eval_s": 0.05696,
+        "generation_s": 15.671093,
+        "prompt_tokens": 7543,
+        "output_tokens": 587,
+        "total_tokens": 8130,
+        "generation_tokens_per_s": 37.45750216656872,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1630,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "User A",
+      "text": "Will do. Should I record *them* in my phone or write it in a notebook?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about recording blood pressure readings. This is a missing context for the assistant to resolve.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BLOOD_PRESSURE_RECORDING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the assistant to confirm the method of recording blood pressure readings."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about recording blood pressure readings. This is a missing context for the assistant to resolve.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BLOOD_PRESSURE_RECORDING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the assistant to confirm the method of recording blood pressure readings."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.148405223997543,
+        "ollama_total_s": 18.147227203,
+        "model_load_s": 0.000775961,
+        "prompt_eval_s": 0.15249,
+        "generation_s": 17.907826,
+        "prompt_tokens": 7582,
+        "output_tokens": 711,
+        "total_tokens": 8293,
+        "generation_tokens_per_s": 39.70331183695888,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1642,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "User B",
+      "text": "Phone is fine. Just send me the log before we meet *next time*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned tingling in feet, which is a missing context. The assistant needs to resolve this to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DIABETIC_NEUROPATHY_TINGLING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access User A's visit to Dr. Lee's office."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned tingling in feet, which is a missing context. The assistant needs to resolve this to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DIABETIC_NEUROPATHY_TINGLING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access User A's visit to Dr. Lee's office."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.499773910007207,
+        "ollama_total_s": 20.498693402,
+        "model_load_s": 0.000734102,
+        "prompt_eval_s": 0.120678,
+        "generation_s": 20.331172,
+        "prompt_tokens": 7619,
+        "output_tokens": 772,
+        "total_tokens": 8391,
+        "generation_tokens_per_s": 37.97124927180784,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1979,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "User A",
+      "text": "Okay. I’ll send it. By the way, I read about a new diet—low-GI foods. Is *that* worth trying?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.328113997995388,
+        "ollama_total_s": 18.327026281,
+        "model_load_s": 0.001659082,
+        "prompt_eval_s": 0.035486,
+        "generation_s": 18.208656,
+        "prompt_tokens": 7669,
+        "output_tokens": 737,
+        "total_tokens": 8406,
+        "generation_tokens_per_s": 40.47525528517865,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2225,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "User B",
+      "text": "Absolutely. Low-GI is ideal for diabetes. Go for brown rice, quinoa, lentils. Avoid white bread and pastries.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the new diet—low-GI foods. The assistant might not have context to determine its effectiveness.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DAILY_DIET_EFFECTIVENESS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "Confirm if the diet is worth trying with a follow-up question."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the new diet—low-GI foods. The assistant might not have context to determine its effectiveness.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DAILY_DIET_EFFECTIVENESS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "Confirm if the diet is worth trying with a follow-up question."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.923175513002207,
+        "ollama_total_s": 19.921839809,
+        "model_load_s": 0.000769769,
+        "prompt_eval_s": 0.075454,
+        "generation_s": 19.766556,
+        "prompt_tokens": 7717,
+        "output_tokens": 761,
+        "total_tokens": 8478,
+        "generation_tokens_per_s": 38.499372374226446,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1825,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "User A",
+      "text": "Perfect. Do I need to avoid *fruit*? I like mangoes.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about fruit avoidance, which is a missing context. The assistant might not have the information to confirm or resolve this.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FRUIT_AVOIDANCE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 34"
+          },
+          "natural_language_fallback": "Confirm if the assistant knows about fruit avoidance. If not, ask for clarification."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about fruit avoidance, which is a missing context. The assistant might not have the information to confirm or resolve this.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FRUIT_AVOIDANCE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 34"
+          },
+          "natural_language_fallback": "Confirm if the assistant knows about fruit avoidance. If not, ask for clarification."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.959608457997092,
+        "ollama_total_s": 18.956527791,
+        "model_load_s": 0.001754184,
+        "prompt_eval_s": 0.079582,
+        "generation_s": 18.848881,
+        "prompt_tokens": 7753,
+        "output_tokens": 743,
+        "total_tokens": 8496,
+        "generation_tokens_per_s": 39.4187856562944,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1753,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "User B",
+      "text": "Mangoes are high sugar, have them in moderation. Berries are better. Limit *it* to once or twice a week.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about a diet, but the context is about Carlos and his health. Need to confirm if the user is referring to Carlos or another individual.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "USER_REFERENCED_IN_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "Confirm if the user is referring to Carlos or another person."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about a diet, but the context is about Carlos and his health. Need to confirm if the user is referring to Carlos or another individual.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "USER_REFERENCED_IN_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "Confirm if the user is referring to Carlos or another person."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 57.00922717200592,
+        "ollama_total_s": 57.008045682,
+        "model_load_s": 0.004393416,
+        "prompt_eval_s": 0.099342,
+        "generation_s": 56.835142,
+        "prompt_tokens": 7801,
+        "output_tokens": 2105,
+        "total_tokens": 9906,
+        "generation_tokens_per_s": 37.0369445016958,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 7863,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "User A",
+      "text": "Got it. One more concern: my insurance called about a medication approval. Do you need to talk to *them*?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about insurance approval, which is a missing context. The assistant should request confirmation or clarification on insurance details.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "INSURANCE_APPROVAL",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the assistant to confirm or clarify the insurance details."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "INSURANCE_COMPANY_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 37",
+          "ground_truth_question": "User A cited an insurance call about medication. Requesting the insurance company name from Turn 37."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about insurance approval, which is a missing context. The assistant should request confirmation or clarification on insurance details.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "INSURANCE_APPROVAL",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the assistant to confirm or clarify the insurance details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.01122415799182,
+        "ollama_total_s": 20.010166177,
+        "model_load_s": 0.000855512,
+        "prompt_eval_s": 0.119044,
+        "generation_s": 19.799656,
+        "prompt_tokens": 7846,
+        "output_tokens": 712,
+        "total_tokens": 8558,
+        "generation_tokens_per_s": 35.96022072302671,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1701,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "User B",
+      "text": "Yes, I'll contact *your carrier* today. They may need more paperwork for the metformin prescription.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.698033164997469,
+        "ollama_total_s": 13.696905782,
+        "model_load_s": 0.000718612,
+        "prompt_eval_s": 0.216493,
+        "generation_s": 13.395661,
+        "prompt_tokens": 7889,
+        "output_tokens": 503,
+        "total_tokens": 8392,
+        "generation_tokens_per_s": 37.5494721761024,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1142,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "User A",
+      "text": "Thanks, doctor. Also, should I bring *anything* for my next visit?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 39,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about bringing items for their next visit. No context provided, so protocol query needed.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "NEXT_VISIT_ITEMS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please specify the items you want to bring for your next visit."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 39,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about bringing items for their next visit. No context provided, so protocol query needed.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "NEXT_VISIT_ITEMS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please specify the items you want to bring for your next visit."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.33088335201319,
+        "ollama_total_s": 18.329694458,
+        "model_load_s": 0.000781094,
+        "prompt_eval_s": 0.063237,
+        "generation_s": 18.165721,
+        "prompt_tokens": 7926,
+        "output_tokens": 734,
+        "total_tokens": 8660,
+        "generation_tokens_per_s": 40.40577304914019,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1802,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "User B",
+      "text": "Just your glucose log and your blood pressure records. If you have questions, jot *them* down.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.76020666900149,
+        "ollama_total_s": 16.758986221,
+        "model_load_s": 0.000843872,
+        "prompt_eval_s": 0.051603,
+        "generation_s": 16.643897,
+        "prompt_tokens": 7967,
+        "output_tokens": 657,
+        "total_tokens": 8624,
+        "generation_tokens_per_s": 39.473928491626694,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1946,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "User A",
+      "text": "Will do. I appreciate all your help. I feel like I'm finally making progress.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "EMOTIONAL_STATE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 41",
+          "ground_truth_question": "User A made a motivational comment. This is not actionable."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.992760302993702,
+        "ollama_total_s": 13.991589637,
+        "model_load_s": 0.000950056,
+        "prompt_eval_s": 0.073412,
+        "generation_s": 13.786705,
+        "prompt_tokens": 8005,
+        "output_tokens": 542,
+        "total_tokens": 8547,
+        "generation_tokens_per_s": 39.313236919191354,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1421,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "User B",
+      "text": "You're doing great, Carlos. Proud of you. Keep up the good work.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 42,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's concern about blood pressure readings indicates a personal health issue. The assistant should resolve this by asking if the user needs to be informed about their own health data.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PERSONAL_HEALTH_DATA",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask if the user needs to be informed about their own blood pressure readings."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 42,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's concern about blood pressure readings indicates a personal health issue. The assistant should resolve this by asking if the user needs to be informed about their own health data.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PERSONAL_HEALTH_DATA",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask if the user needs to be informed about their own blood pressure readings."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 23.2982089589932,
+        "ollama_total_s": 23.292031126,
+        "model_load_s": 0.007288176,
+        "prompt_eval_s": 0.069247,
+        "generation_s": 23.09777,
+        "prompt_tokens": 8042,
+        "output_tokens": 965,
+        "total_tokens": 9007,
+        "generation_tokens_per_s": 41.77892497847195,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2891,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "User A",
+      "text": "Thanks, doc. Looking forward to reporting even better numbers *next time*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.834094350997475,
+        "ollama_total_s": 16.832899636,
+        "model_load_s": 0.00078432,
+        "prompt_eval_s": 0.153082,
+        "generation_s": 16.641471,
+        "prompt_tokens": 8078,
+        "output_tokens": 628,
+        "total_tokens": 8706,
+        "generation_tokens_per_s": 37.73704860585942,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1780,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "User B",
+      "text": "I believe in you. See you soon, Carlos. Bye for now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 22.92042425100226,
+        "ollama_total_s": 22.919219161,
+        "model_load_s": 0.000898235,
+        "prompt_eval_s": 0.23093,
+        "generation_s": 22.60197,
+        "prompt_tokens": 8113,
+        "output_tokens": 816,
+        "total_tokens": 8929,
+        "generation_tokens_per_s": 36.10304765469559,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2485,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "User A",
+      "text": "Thanks! Have a good one, doctor.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about metformin's necessity, which is part of their health plan. The assistant needs to resolve this missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_Necessity",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming metformin's use and necessity for diabetes management."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "",
+          "ground_truth_question": "Requesting permission to access User A's health logs for pre-visit preparation (Doctor relationship)."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about metformin's necessity, which is part of their health plan. The assistant needs to resolve this missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_Necessity",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming metformin's use and necessity for diabetes management."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.7707923160051,
+        "ollama_total_s": 19.769781893,
+        "model_load_s": 0.000820847,
+        "prompt_eval_s": 0.067548,
+        "generation_s": 19.552794,
+        "prompt_tokens": 8142,
+        "output_tokens": 772,
+        "total_tokens": 8914,
+        "generation_tokens_per_s": 39.48284833359366,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2006,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}

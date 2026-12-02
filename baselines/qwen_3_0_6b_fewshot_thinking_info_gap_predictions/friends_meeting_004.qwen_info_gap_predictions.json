@@ -1,0 +1,3524 @@
+{
+  "dataset_id": "scenario_protocol_001",
+  "file": "friends_meeting_004.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/friends_meeting_004.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-27T19:27:48.531156+00:00",
+    "scenario_request": "{'summary': 'Jessica, a 25-year-old elementary school teacher in Seattle, meets her close childhood friends for their monthly dinner tradition at a cozy Italian restaurant downtown. The group—Jessica, Maya, Chris, Sam, and Rachel—catch up on life, share stories, joke, and discuss plans for a future weekend trip, weaving in playful conversation and relying heavily on shared context and inside jokes.', 'relationship': 'Close Friends / Childhood Friends'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:36310/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 15,
+    "qwen_predicted_gaps": 26,
+    "detected_ground_truth_gaps": 4,
+    "missed_ground_truth_gaps": 11,
+    "detected_but_bad_question": 0,
+    "true_positives": 4,
+    "false_negatives": 11,
+    "false_positive_gaps": 22,
+    "detection_recall": 0.26666666666666666,
+    "detection_precision": 0.15384615384615385,
+    "detection_f1": 0.1951219512195122,
+    "true_positive_rate_at_threshold": 0.26666666666666666,
+    "strict_end_to_end_precision_at_threshold": 0.15384615384615385,
+    "end_to_end_f1_at_threshold": 0.1951219512195122,
+    "false_positive_discovery_rate": 0.8461538461538461,
+    "false_positives_per_turn": 0.3793103448275862,
+    "turn_level": {
+      "turns": 58,
+      "tp": 6,
+      "fp": 20,
+      "fn": 9,
+      "tn": 23,
+      "precision": 0.23076923076923078,
+      "recall": 0.4,
+      "f1": 0.29268292682926833,
+      "false_positive_rate": 0.46511627906976744,
+      "specificity": 0.5348837209302325,
+      "accuracy": 0.5
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 4,
+      "intent_accuracy": 0.75,
+      "urgency_accuracy": 0.0,
+      "value_accuracy": 1.0,
+      "mean_slot_similarity": 0.7796809214338742,
+      "mean_question_similarity": 0.7768561779336036
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 12,
+        "detected": 4,
+        "true_positives": 4,
+        "detection_recall": 0.3333333333333333,
+        "true_positive_rate": 0.3333333333333333
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 3,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 58,
+    "median_latency_per_turn_s": 17.455258828995284,
+    "mean_latency_per_turn_s": 23.105106506759103,
+    "total_prompt_tokens": 419461,
+    "total_output_tokens": 50231,
+    "json_parse_failures": 1,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 58,
+    "turns_hit_num_predict_limit": 1,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 4,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B mentioned Sam texting about the construction near the market, but the assistant didn't transfer the entity (construction's name or location) to User A. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CONSTRUCTION_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 5"
+      },
+      "natural_language_fallback": "Confirm the construction's exact location or name to resolve the gap."
+    },
+    {
+      "trigger_turn_id": 6,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B mentions Rachel's presence, but no context about her location or the reason. This could block the assistant from proceeding without clarification.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "RACHEL_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the location or reason for Rachel's presence."
+    },
+    {
+      "trigger_turn_id": 8,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Chris's arrival time is missing. The user's statement is about his arrival, but the context is incomplete.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ARRIVAL_TIME",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm Chris's arrival time and any specific details you need."
+    },
+    {
+      "trigger_turn_id": 9,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned a place, but no context about the menu or location details. This could be a missing context to proceed with the next steps.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MENU_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the user to specify the menu details or location to proceed."
+    },
+    {
+      "trigger_turn_id": 11,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A requested ordering wine, which is a missing context about the menu and order details. The assistant should confirm the order to proceed.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "ORDERING_WINE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the order details and menu options."
+    },
+    {
+      "trigger_turn_id": 12,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about the color of the wine or the mural, which is a specific context or entity. The protocol payload should resolve this gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ORDER_COLOR",
+        "urgency": "ROUTINE",
+        "context_ref": "Mural Color"
+      },
+      "natural_language_fallback": "Confirm the wine color or mural color."
+    },
+    {
+      "trigger_turn_id": 14,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant needs to resolve the missing entity 'he' to proceed with the promotion query.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PERSONALITY_IDENTITY",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please specify who 'he' refers to to proceed with the promotion details."
+    },
+    {
+      "trigger_turn_id": 16,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed Chris' promotion status. Needs to resolve missing context about the promotion details.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PRODUCTION_PROMOTION_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the promotion status is set. If not, confirm."
+    },
+    {
+      "trigger_turn_id": 17,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned Rachel texting a meme to the group. This is a specific context that needs to be resolved.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MEME_SENDER",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if Rachel is the one sending the meme."
+    },
+    {
+      "trigger_turn_id": 18,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B mentioned Sam's name but no context about the place or Sam's specific details. This is a missing information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SAM_NAME",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask Sam's name to resolve the missing context."
+    },
+    {
+      "trigger_turn_id": 20,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about purchasing a candleholder, but no context was provided. This is a missing information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PURCHASE_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming purchase details with the candleholder context."
+    },
+    {
+      "trigger_turn_id": 21,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned ordering wine and a candleholder, but no context about the dinner's details or the group's activities.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "DINNER_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if you'd like to know more about the dinner's details or activities."
+    },
+    {
+      "trigger_turn_id": 22,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant needs to request details about the meal or Venmo process to ensure accuracy.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "MEAL_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please specify the type of food or Venmo details to proceed."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned a candleholder on the table, but no context about its details or its significance.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CANDLEHOLDER_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask for details about the candleholder's purpose or significance."
+    },
+    {
+      "trigger_turn_id": 24,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about a book they lent, but the assistant didn't transfer the details. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "BOOK_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the book's details or ask for clarification."
+    },
+    {
+      "trigger_turn_id": 25,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed they've finished the book and will bring it to the party. No missing information.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "BOOK_FINISHED",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the book is ready for the party."
+    },
+    {
+      "trigger_turn_id": 27,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant did not request permission to access the food order, which is necessary for the conversation.",
+      "protocol_payload": {
+        "intent": "REQUEST_PERMISSION",
+        "target_slot": "FOOD_ORDER_PERMISSION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the need to request permission to proceed with the food order."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant did not specify the type of food being ordered. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ORDERING_TYPE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check the ordering details to ensure they are specified."
+    },
+    {
+      "trigger_turn_id": 33,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The user mentioned allergies, but no context was provided about the reason or the person involved. This could be a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ALLERGIES_REASON",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 34"
+      },
+      "natural_language_fallback": "Check if the allergy is related to the person mentioned in the conversation."
+    },
+    {
+      "trigger_turn_id": 34,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the weekend destination, but the assistant didn't specify the location. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DATE_OF_WEEKEND_DESTINATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the user to specify the weekend destination."
+    },
+    {
+      "trigger_turn_id": 39,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the destination but didn't specify the cabin details. The assistant needs to resolve this missing context about the cabin location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CABIN_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 35"
+      },
+      "natural_language_fallback": "Ask the user to specify the cabin details they mentioned in previous conversations."
+    },
+    {
+      "trigger_turn_id": 42,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The date is set, but details like time or location are missing. Need to resolve this gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DATE_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Provide the time and location for the date."
+    },
+    {
+      "trigger_turn_id": 48,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant confirmed the availability of the camera, but the owner's name is missing. This is a critical information gap that needs resolution.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "OWNER_OF_CAMERA",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 49"
+      },
+      "natural_language_fallback": "Please provide the owner's name so we can confirm the camera's ownership."
+    },
+    {
+      "trigger_turn_id": 49,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about a missing context regarding the charger and taking pictures. The assistant should resolve these to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CHARGER_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 40"
+      },
+      "natural_language_fallback": "Check if the charger was mentioned in the conversation. If not, ask the assistant to confirm."
+    },
+    {
+      "trigger_turn_id": 51,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about gelato and pictures. Need to confirm details or ask for permission.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "GELATO_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming gelato details and permission to take pictures."
+    },
+    {
+      "trigger_turn_id": 57,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned their own dinner plan, but the assistant needs to know the specifics of the meal or dessert to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DINNER_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the user about the details of their dinner plan."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "User A",
+      "text": "Just got *here*, you know I had to run from school like a crazy person.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.39495752300718,
+        "ollama_total_s": 16.393705801,
+        "model_load_s": 0.010015703,
+        "prompt_eval_s": 0.079906,
+        "generation_s": 16.215381,
+        "prompt_tokens": 6236,
+        "output_tokens": 592,
+        "total_tokens": 6828,
+        "generation_tokens_per_s": 36.50854703938193,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1853,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "User B",
+      "text": "No kidding! I saw the traffic outside *your place*—total gridlock.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 23.09772686600627,
+        "ollama_total_s": 23.096624843,
+        "model_load_s": 0.000726075,
+        "prompt_eval_s": 0.095804,
+        "generation_s": 22.941762,
+        "prompt_tokens": 6272,
+        "output_tokens": 823,
+        "total_tokens": 7095,
+        "generation_tokens_per_s": 35.87344337370425,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2925,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "User A",
+      "text": "Honestly. But at least I made it before *everyone else*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "ATTENDEE_LIST",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 3",
+          "ground_truth_question": "User A referenced 'everyone else'. Please confirm all expected attendees for tonight's reservation."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.251268619991606,
+        "ollama_total_s": 20.250121055,
+        "model_load_s": 0.000771868,
+        "prompt_eval_s": 0.017292,
+        "generation_s": 20.120445,
+        "prompt_tokens": 6305,
+        "output_tokens": 722,
+        "total_tokens": 7027,
+        "generation_tokens_per_s": 35.883898194100574,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2449,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "User B",
+      "text": "Sam texted, they're stuck by *that construction* near the market.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 1,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 1.0,
+          "question_similarity": 0.7604067492061624,
+          "is_true_positive": true,
+          "predicted_target_slot": "CONSTRUCTION_LOCATION",
+          "ground_truth_target_slot": "CONSTRUCTION_LOCATION",
+          "predicted_question": "Confirm the construction's exact location or name to resolve the gap.",
+          "ground_truth_question": "User B referenced 'that construction'. Please provide precise location for route planning.",
+          "predicted_context_ref": "Turn 5",
+          "ground_truth_context_ref": "Turn 4",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": true,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "IMMEDIATE",
+          "urgency_match": false,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned Sam texting about the construction near the market, but the assistant didn't transfer the entity (construction's name or location) to User A. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONSTRUCTION_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 5"
+          },
+          "natural_language_fallback": "Confirm the construction's exact location or name to resolve the gap."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.813020621993928,
+        "ollama_total_s": 19.811800782,
+        "model_load_s": 0.000732171,
+        "prompt_eval_s": 0.018275,
+        "generation_s": 19.719594,
+        "prompt_tokens": 6340,
+        "output_tokens": 738,
+        "total_tokens": 7078,
+        "generation_tokens_per_s": 37.424705599922596,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2025,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "User A",
+      "text": "Figures. That spot’s been a nightmare since last month.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.606032241994399,
+        "ollama_total_s": 12.604895905,
+        "model_load_s": 0.000795806,
+        "prompt_eval_s": 0.199051,
+        "generation_s": 12.376223,
+        "prompt_tokens": 6372,
+        "output_tokens": 472,
+        "total_tokens": 6844,
+        "generation_tokens_per_s": 38.13764506344141,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1347,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "User B",
+      "text": "Rachel's already *here*, by the window, waving.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 1,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 0.7586206896551724,
+          "question_similarity": 0.7593903006229461,
+          "is_true_positive": true,
+          "predicted_target_slot": "RACHEL_LOCATION",
+          "ground_truth_target_slot": "TABLE_LOCATION",
+          "predicted_question": "Confirm the location or reason for Rachel's presence.",
+          "ground_truth_question": "User B indicated Rachel is at the table 'by the window'. Requesting table number or coordinates for arrivals.",
+          "predicted_context_ref": "",
+          "ground_truth_context_ref": "Turn 6",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": true,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "IMMEDIATE",
+          "urgency_match": false,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 6,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentions Rachel's presence, but no context about her location or the reason. This could block the assistant from proceeding without clarification.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RACHEL_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the location or reason for Rachel's presence."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.35316749800404,
+        "ollama_total_s": 19.352088089,
+        "model_load_s": 0.000686522,
+        "prompt_eval_s": 0.016439,
+        "generation_s": 19.297935,
+        "prompt_tokens": 6403,
+        "output_tokens": 795,
+        "total_tokens": 7198,
+        "generation_tokens_per_s": 41.19611761569308,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2364,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "User A",
+      "text": "I see *her*, classic Rachel, always gets the best seat.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.658216166004422,
+        "ollama_total_s": 19.657081186,
+        "model_load_s": 0.000863102,
+        "prompt_eval_s": 0.020295,
+        "generation_s": 19.597227,
+        "prompt_tokens": 6436,
+        "output_tokens": 751,
+        "total_tokens": 7187,
+        "generation_tokens_per_s": 38.32174827591679,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2399,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "User B",
+      "text": "Chris said he'd come straight *after work*, so he'll probably be late.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 8,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Chris's arrival time is missing. The user's statement is about his arrival, but the context is incomplete.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ARRIVAL_TIME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm Chris's arrival time and any specific details you need."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 8,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Chris's arrival time is missing. The user's statement is about his arrival, but the context is incomplete.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ARRIVAL_TIME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm Chris's arrival time and any specific details you need."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.472210395004367,
+        "ollama_total_s": 16.471113455,
+        "model_load_s": 0.000713988,
+        "prompt_eval_s": 0.077694,
+        "generation_s": 16.373152,
+        "prompt_tokens": 6472,
+        "output_tokens": 627,
+        "total_tokens": 7099,
+        "generation_tokens_per_s": 38.294398048708025,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1598,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "User A",
+      "text": "Ha! Some things never change. Oh, check out *this place*, the menu looks amazing.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned a place, but no context about the menu or location details. This could be a missing context to proceed with the next steps.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MENU_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to specify the menu details or location to proceed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned a place, but no context about the menu or location details. This could be a missing context to proceed with the next steps.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MENU_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to specify the menu details or location to proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 14.792262274990208,
+        "ollama_total_s": 14.791204324,
+        "model_load_s": 0.001137546,
+        "prompt_eval_s": 0.016657,
+        "generation_s": 14.706004,
+        "prompt_tokens": 6511,
+        "output_tokens": 599,
+        "total_tokens": 7110,
+        "generation_tokens_per_s": 40.7316630676831,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1356,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "User B",
+      "text": "Love the vibe. That mural over *there* is gorgeous.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.341655152005842,
+        "ollama_total_s": 15.340422852,
+        "model_load_s": 0.00068025,
+        "prompt_eval_s": 0.05273,
+        "generation_s": 15.174021,
+        "prompt_tokens": 6547,
+        "output_tokens": 590,
+        "total_tokens": 7137,
+        "generation_tokens_per_s": 38.882244857839595,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1786,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "User A",
+      "text": "Let’s order some *wine* while we wait for the others.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 11,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested ordering wine, which is a missing context about the menu and order details. The assistant should confirm the order to proceed.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "ORDERING_WINE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the order details and menu options."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 11,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested ordering wine, which is a missing context about the menu and order details. The assistant should confirm the order to proceed.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "ORDERING_WINE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the order details and menu options."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.720532022009138,
+        "ollama_total_s": 16.719449756,
+        "model_load_s": 0.000733482,
+        "prompt_eval_s": 0.049241,
+        "generation_s": 16.589883999,
+        "prompt_tokens": 6581,
+        "output_tokens": 662,
+        "total_tokens": 7243,
+        "generation_tokens_per_s": 39.9038353758172,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1700,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "User B",
+      "text": "Red or white? Or should we ask *her* opinion?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the color of the wine or the mural, which is a specific context or entity. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ORDER_COLOR",
+            "urgency": "ROUTINE",
+            "context_ref": "Mural Color"
+          },
+          "natural_language_fallback": "Confirm the wine color or mural color."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the color of the wine or the mural, which is a specific context or entity. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ORDER_COLOR",
+            "urgency": "ROUTINE",
+            "context_ref": "Mural Color"
+          },
+          "natural_language_fallback": "Confirm the wine color or mural color."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.146062268002424,
+        "ollama_total_s": 17.144968541,
+        "model_load_s": 0.000715524,
+        "prompt_eval_s": 0.018436,
+        "generation_s": 17.010772,
+        "prompt_tokens": 6614,
+        "output_tokens": 649,
+        "total_tokens": 7263,
+        "generation_tokens_per_s": 38.152295498405365,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1623,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "User A",
+      "text": "Rachel’s the expert, let’s go with whatever she picks.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.79195056000026,
+        "ollama_total_s": 12.790861405,
+        "model_load_s": 0.000766346,
+        "prompt_eval_s": 0.020071,
+        "generation_s": 12.74219,
+        "prompt_tokens": 6647,
+        "output_tokens": 516,
+        "total_tokens": 7163,
+        "generation_tokens_per_s": 40.495393648972424,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1466,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "User B",
+      "text": "Speaking of experts, did *he* finally get that promotion?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 1,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "question",
+          "slot_similarity": 0.5844072587309552,
+          "question_similarity": 0.8582561052947093,
+          "is_true_positive": true,
+          "predicted_target_slot": "PERSONALITY_IDENTITY",
+          "ground_truth_target_slot": "PERSON_PROMOTED",
+          "predicted_question": "Please specify who 'he' refers to to proceed with the promotion details.",
+          "ground_truth_question": "User B asked about 'he' getting a promotion. Please confirm which friend this refers to.",
+          "predicted_context_ref": "",
+          "ground_truth_context_ref": "Turn 14",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": true,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "IMMEDIATE",
+          "urgency_match": false,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant needs to resolve the missing entity 'he' to proceed with the promotion query.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PERSONALITY_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please specify who 'he' refers to to proceed with the promotion details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.329258477999247,
+        "ollama_total_s": 17.315879158,
+        "model_load_s": 0.000723984,
+        "prompt_eval_s": 0.051858,
+        "generation_s": 17.195813,
+        "prompt_tokens": 6680,
+        "output_tokens": 635,
+        "total_tokens": 7315,
+        "generation_tokens_per_s": 36.92759394394437,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1506,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "User A",
+      "text": "Chris? Yeah, he got it last week!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.62597365900001,
+        "ollama_total_s": 14.624894205,
+        "model_load_s": 0.0007311,
+        "prompt_eval_s": 0.084226,
+        "generation_s": 14.456793,
+        "prompt_tokens": 6710,
+        "output_tokens": 554,
+        "total_tokens": 7264,
+        "generation_tokens_per_s": 38.32108545788821,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1456,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "User B",
+      "text": "Awesome. He’ll be insufferable *tonight*, then.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed Chris' promotion status. Needs to resolve missing context about the promotion details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PRODUCTION_PROMOTION_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the promotion status is set. If not, confirm."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed Chris' promotion status. Needs to resolve missing context about the promotion details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PRODUCTION_PROMOTION_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the promotion status is set. If not, confirm."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.774451620003674,
+        "ollama_total_s": 17.773251538,
+        "model_load_s": 0.00071079,
+        "prompt_eval_s": 0.021525,
+        "generation_s": 17.728922,
+        "prompt_tokens": 6744,
+        "output_tokens": 665,
+        "total_tokens": 7409,
+        "generation_tokens_per_s": 37.50933079856745,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1781,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "User A",
+      "text": "No doubt. Oh, check this—Rachel just texted a meme to *the group*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned Rachel texting a meme to the group. This is a specific context that needs to be resolved.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEME_SENDER",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if Rachel is the one sending the meme."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned Rachel texting a meme to the group. This is a specific context that needs to be resolved.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEME_SENDER",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if Rachel is the one sending the meme."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 42.139003866002895,
+        "ollama_total_s": 42.137864144,
+        "model_load_s": 0.001907071,
+        "prompt_eval_s": 0.122649,
+        "generation_s": 41.99255,
+        "prompt_tokens": 6784,
+        "output_tokens": 1600,
+        "total_tokens": 8384,
+        "generation_tokens_per_s": 38.10199666369392,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5752,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "User B",
+      "text": "Ha! Classic. Show it to *Sam* when they get in.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned Sam's name but no context about the place or Sam's specific details. This is a missing information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SAM_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask Sam's name to resolve the missing context."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B mentioned Sam's name but no context about the place or Sam's specific details. This is a missing information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SAM_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask Sam's name to resolve the missing context."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.468871706994832,
+        "ollama_total_s": 17.467784464,
+        "model_load_s": 0.000738525,
+        "prompt_eval_s": 0.076081,
+        "generation_s": 17.368828,
+        "prompt_tokens": 6819,
+        "output_tokens": 680,
+        "total_tokens": 7499,
+        "generation_tokens_per_s": 39.15059784114391,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1795,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "User A",
+      "text": "Will do. Oh, I love *that candleholder* on the table.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.175568546997965,
+        "ollama_total_s": 12.174152846,
+        "model_load_s": 0.0007542,
+        "prompt_eval_s": 0.031049,
+        "generation_s": 12.038189,
+        "prompt_tokens": 6855,
+        "output_tokens": 483,
+        "total_tokens": 7338,
+        "generation_tokens_per_s": 40.12231407896986,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1233,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "User B",
+      "text": "Me too—should we ask if *we* can buy one?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about purchasing a candleholder, but no context was provided. This is a missing information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PURCHASE_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming purchase details with the candleholder context."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about purchasing a candleholder, but no context was provided. This is a missing information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PURCHASE_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming purchase details with the candleholder context."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.248873570992146,
+        "ollama_total_s": 19.247762535,
+        "model_load_s": 0.000789583,
+        "prompt_eval_s": 0.024131,
+        "generation_s": 19.177007,
+        "prompt_tokens": 6889,
+        "output_tokens": 695,
+        "total_tokens": 7584,
+        "generation_tokens_per_s": 36.24131753197983,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1828,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "User A",
+      "text": "Maybe. After *dinner*, we can check with the manager.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 1,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 0.7756957373493694,
+          "question_similarity": 0.7293715566105965,
+          "is_true_positive": true,
+          "predicted_target_slot": "DINNER_CONTEXT",
+          "ground_truth_target_slot": "EVENT_TIME_END_DINNER",
+          "predicted_question": "Confirm if you'd like to know more about the dinner's details or activities.",
+          "ground_truth_question": "User A mentioned 'after dinner'. Requesting dinner end time estimate.",
+          "predicted_context_ref": "",
+          "ground_truth_context_ref": "Turn 21",
+          "predicted_intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": false,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "IMMEDIATE",
+          "urgency_match": false,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned ordering wine and a candleholder, but no context about the dinner's details or the group's activities.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "DINNER_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if you'd like to know more about the dinner's details or activities."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.547919036995154,
+        "ollama_total_s": 17.523525668,
+        "model_load_s": 0.000771239,
+        "prompt_eval_s": 0.027208,
+        "generation_s": 17.469245,
+        "prompt_tokens": 6923,
+        "output_tokens": 659,
+        "total_tokens": 7582,
+        "generation_tokens_per_s": 37.72343910684177,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1546,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "User B",
+      "text": "So, same deal as last time? Rachel covers the bill and we Venmo her *later*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant needs to request details about the meal or Venmo process to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MEAL_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please specify the type of food or Venmo details to proceed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant needs to request details about the meal or Venmo process to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MEAL_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please specify the type of food or Venmo details to proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.05750444700243,
+        "ollama_total_s": 21.056469544,
+        "model_load_s": 0.000748093,
+        "prompt_eval_s": 0.062384,
+        "generation_s": 20.96025,
+        "prompt_tokens": 6964,
+        "output_tokens": 780,
+        "total_tokens": 7744,
+        "generation_tokens_per_s": 37.21329659713029,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2293,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "User A",
+      "text": "Works for me. I owe her for *last month* anyway.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned a candleholder on the table, but no context about its details or its significance.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CANDLEHOLDER_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask for details about the candleholder's purpose or significance."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned a candleholder on the table, but no context about its details or its significance.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CANDLEHOLDER_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask for details about the candleholder's purpose or significance."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 24.034071927002515,
+        "ollama_total_s": 24.032992756,
+        "model_load_s": 0.00074009,
+        "prompt_eval_s": 0.026188,
+        "generation_s": 23.979563,
+        "prompt_tokens": 6998,
+        "output_tokens": 878,
+        "total_tokens": 7876,
+        "generation_tokens_per_s": 36.61451211600478,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2363,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "User B",
+      "text": "Speaking of owing, did you ever get *that book* I lent you?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about a book they lent, but the assistant didn't transfer the details. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BOOK_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the book's details or ask for clarification."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "",
+          "ground_truth_question": "User B requests update on book lending. Confirm return and log transfer."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about a book they lent, but the assistant didn't transfer the details. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BOOK_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the book's details or ask for clarification."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.11009923501115,
+        "ollama_total_s": 18.101855585,
+        "model_load_s": 0.003942352,
+        "prompt_eval_s": 0.030797,
+        "generation_s": 17.993395,
+        "prompt_tokens": 7034,
+        "output_tokens": 637,
+        "total_tokens": 7671,
+        "generation_tokens_per_s": 35.40187941186196,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1520,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "User A",
+      "text": "Yes! Finished it yesterday, will bring it to *the party* tomorrow.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed they've finished the book and will bring it to the party. No missing information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BOOK_FINISHED",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the book is ready for the party."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "EVENT_PARTY_DETAILS",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 25",
+          "ground_truth_question": "User A will bring a book to 'the party' tomorrow. Requesting time, location, and host info."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed they've finished the book and will bring it to the party. No missing information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BOOK_FINISHED",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the book is ready for the party."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 23.84456196599058,
+        "ollama_total_s": 23.84341575,
+        "model_load_s": 0.000856357,
+        "prompt_eval_s": 0.028977,
+        "generation_s": 23.779383,
+        "prompt_tokens": 7070,
+        "output_tokens": 820,
+        "total_tokens": 7890,
+        "generation_tokens_per_s": 34.48365333953366,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2375,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "User B",
+      "text": "Great. Oh, Sam just walked in—look at *him*, always smiling.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.696907566991285,
+        "ollama_total_s": 14.695493293,
+        "model_load_s": 0.000778364,
+        "prompt_eval_s": 0.027303,
+        "generation_s": 14.633618,
+        "prompt_tokens": 7107,
+        "output_tokens": 547,
+        "total_tokens": 7654,
+        "generation_tokens_per_s": 37.379682864483684,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1635,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "User A",
+      "text": "Right on time for *the food*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 27,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant did not request permission to access the food order, which is necessary for the conversation.",
+          "protocol_payload": {
+            "intent": "REQUEST_PERMISSION",
+            "target_slot": "FOOD_ORDER_PERMISSION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the need to request permission to proceed with the food order."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 27,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant did not request permission to access the food order, which is necessary for the conversation.",
+          "protocol_payload": {
+            "intent": "REQUEST_PERMISSION",
+            "target_slot": "FOOD_ORDER_PERMISSION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the need to request permission to proceed with the food order."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.441645950995735,
+        "ollama_total_s": 17.440481679,
+        "model_load_s": 0.000868698,
+        "prompt_eval_s": 0.027772,
+        "generation_s": 17.389727,
+        "prompt_tokens": 7136,
+        "output_tokens": 672,
+        "total_tokens": 7808,
+        "generation_tokens_per_s": 38.64350486928288,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1616,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "User B",
+      "text": "Speaking of which, did you see what *they’re* ordering?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant did not specify the type of food being ordered. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ORDERING_TYPE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the ordering details to ensure they are specified."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant did not specify the type of food being ordered. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ORDERING_TYPE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the ordering details to ensure they are specified."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.82828130100097,
+        "ollama_total_s": 16.827222128,
+        "model_load_s": 0.000807771,
+        "prompt_eval_s": 0.094986,
+        "generation_s": 16.672182,
+        "prompt_tokens": 7170,
+        "output_tokens": 681,
+        "total_tokens": 7851,
+        "generation_tokens_per_s": 40.84648308181857,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1770,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "User A",
+      "text": "Rachel’s going for the ravioli, Sam’s eyeing the lasagna. What about *us*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.072673353002756,
+        "ollama_total_s": 13.071606335,
+        "model_load_s": 0.025000327,
+        "prompt_eval_s": 0.048814,
+        "generation_s": 12.931926,
+        "prompt_tokens": 7213,
+        "output_tokens": 496,
+        "total_tokens": 7709,
+        "generation_tokens_per_s": 38.354689007654386,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1418,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "User B",
+      "text": "Let’s split the gnocchi and that salad. Oh, here comes *that waiter* again.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.88247872699867,
+        "ollama_total_s": 13.881371718,
+        "model_load_s": 0.000764385,
+        "prompt_eval_s": 0.05906,
+        "generation_s": 13.75276,
+        "prompt_tokens": 7254,
+        "output_tokens": 514,
+        "total_tokens": 7768,
+        "generation_tokens_per_s": 37.3743161372699,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1344,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "User A",
+      "text": "Got it. I’ll ask *him* if the gnocchi has pine nuts—I can’t have those.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.110935329998028,
+        "ollama_total_s": 13.109745602,
+        "model_load_s": 0.000775071,
+        "prompt_eval_s": 0.071087,
+        "generation_s": 13.004155,
+        "prompt_tokens": 7297,
+        "output_tokens": 522,
+        "total_tokens": 7819,
+        "generation_tokens_per_s": 40.14101646742906,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1622,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "User B",
+      "text": "Good call. Remember what happened *last time*?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.271931934999884,
+        "ollama_total_s": 12.270883366,
+        "model_load_s": 0.00073612,
+        "prompt_eval_s": 0.047809,
+        "generation_s": 12.13262,
+        "prompt_tokens": 7328,
+        "output_tokens": 433,
+        "total_tokens": 7761,
+        "generation_tokens_per_s": 35.68891138105372,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1083,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "User A",
+      "text": "How could I forget! Allergies are no joke.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user mentioned allergies, but no context was provided about the reason or the person involved. This could be a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ALLERGIES_REASON",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 34"
+          },
+          "natural_language_fallback": "Check if the allergy is related to the person mentioned in the conversation."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user mentioned allergies, but no context was provided about the reason or the person involved. This could be a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ALLERGIES_REASON",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 34"
+          },
+          "natural_language_fallback": "Check if the allergy is related to the person mentioned in the conversation."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.785290885993163,
+        "ollama_total_s": 17.784110526,
+        "model_load_s": 0.000799124,
+        "prompt_eval_s": 0.095824,
+        "generation_s": 17.586342,
+        "prompt_tokens": 7360,
+        "output_tokens": 695,
+        "total_tokens": 8055,
+        "generation_tokens_per_s": 39.51930424189408,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1808,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "User B",
+      "text": "So, about the weekend getaway—where are *we* thinking of going?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the weekend destination, but the assistant didn't specify the location. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DATE_OF_WEEKEND_DESTINATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to specify the weekend destination."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the weekend destination, but the assistant didn't specify the location. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DATE_OF_WEEKEND_DESTINATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to specify the weekend destination."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.381703436010866,
+        "ollama_total_s": 16.38055368,
+        "model_load_s": 0.000798693,
+        "prompt_eval_s": 0.111365,
+        "generation_s": 16.24496,
+        "prompt_tokens": 7396,
+        "output_tokens": 639,
+        "total_tokens": 8035,
+        "generation_tokens_per_s": 39.33527691050024,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1526,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "User A",
+      "text": "Rachel mentioned *that cabin* near the lake.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "DESTINATION_CABIN_LOCATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 35",
+          "ground_truth_question": "Weekend plans mention 'that cabin'. Please provide GPS coordinates or address."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.226415723009268,
+        "ollama_total_s": 18.225314132,
+        "model_load_s": 0.000785436,
+        "prompt_eval_s": 0.10806,
+        "generation_s": 18.093136,
+        "prompt_tokens": 7426,
+        "output_tokens": 731,
+        "total_tokens": 8157,
+        "generation_tokens_per_s": 40.40206186478673,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2286,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "User B",
+      "text": "The one she rented last spring? That was *amazing*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 328.73173989100906,
+        "ollama_total_s": 328.730485671,
+        "model_load_s": 0.000761265,
+        "prompt_eval_s": 0.159509,
+        "generation_s": 328.543245,
+        "prompt_tokens": 7460,
+        "output_tokens": 12288,
+        "total_tokens": 19748,
+        "generation_tokens_per_s": 37.40146902122428,
+        "json_parse_ok": false,
+        "thinking_returned": true,
+        "thinking_chars": 52757,
+        "hit_num_predict_limit": true,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "User A",
+      "text": "Yeah, I’d love to go *there* again.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.433151065997663,
+        "ollama_total_s": 15.431876064,
+        "model_load_s": 0.001087339,
+        "prompt_eval_s": 0.074551,
+        "generation_s": 14.766918,
+        "prompt_tokens": 7492,
+        "output_tokens": 545,
+        "total_tokens": 8037,
+        "generation_tokens_per_s": 36.90682104417455,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1573,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "User B",
+      "text": "Who’s driving *this time*? Last time Sam’s car nearly broke down!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.059669601003407,
+        "ollama_total_s": 18.058483253,
+        "model_load_s": 0.000892722,
+        "prompt_eval_s": 0.042624,
+        "generation_s": 17.91383,
+        "prompt_tokens": 7529,
+        "output_tokens": 631,
+        "total_tokens": 8160,
+        "generation_tokens_per_s": 35.22418154018431,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2018,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "User A",
+      "text": "Rachel offered to drive, so at least we’ll survive *the trip*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 39,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the destination but didn't specify the cabin details. The assistant needs to resolve this missing context about the cabin location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CABIN_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "Ask the user to specify the cabin details they mentioned in previous conversations."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 39,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the destination but didn't specify the cabin details. The assistant needs to resolve this missing context about the cabin location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CABIN_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "Ask the user to specify the cabin details they mentioned in previous conversations."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.590419838001253,
+        "ollama_total_s": 20.589259615,
+        "model_load_s": 0.000810318,
+        "prompt_eval_s": 0.127712,
+        "generation_s": 20.427642,
+        "prompt_tokens": 7565,
+        "output_tokens": 783,
+        "total_tokens": 8348,
+        "generation_tokens_per_s": 38.330415228541796,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2219,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "User B",
+      "text": "Let’s set a date *now* while everyone’s here.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 21.174961055003223,
+        "ollama_total_s": 21.173765989,
+        "model_load_s": 0.000814447,
+        "prompt_eval_s": 0.071493,
+        "generation_s": 20.984212,
+        "prompt_tokens": 7598,
+        "output_tokens": 836,
+        "total_tokens": 8434,
+        "generation_tokens_per_s": 39.83947550663327,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2863,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "User A",
+      "text": "Let’s do next Saturday if *everyone* is free.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "GROUP_MEMBER_AVAILABILITY",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 41",
+          "ground_truth_question": "Checking for group availability for next Saturday. Please confirm who is free."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.8476874439948,
+        "ollama_total_s": 17.846340626,
+        "model_load_s": 0.005502979,
+        "prompt_eval_s": 0.035713,
+        "generation_s": 17.736223,
+        "prompt_tokens": 7630,
+        "output_tokens": 643,
+        "total_tokens": 8273,
+        "generation_tokens_per_s": 36.253490949003066,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2000,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "User B",
+      "text": "I’ll check my calendar. Looks good, but *Chris* may have work stuff.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 42,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The date is set, but details like time or location are missing. Need to resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DATE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Provide the time and location for the date."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 42,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The date is set, but details like time or location are missing. Need to resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DATE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Provide the time and location for the date."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.17881084700639,
+        "ollama_total_s": 22.177653915,
+        "model_load_s": 0.000832462,
+        "prompt_eval_s": 0.036568,
+        "generation_s": 22.040935,
+        "prompt_tokens": 7668,
+        "output_tokens": 782,
+        "total_tokens": 8450,
+        "generation_tokens_per_s": 35.479438599133836,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2111,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "User A",
+      "text": "Let’s check with him—he’s just coming in.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.824838489003014,
+        "ollama_total_s": 13.823766874,
+        "model_load_s": 0.000820169,
+        "prompt_eval_s": 0.085101,
+        "generation_s": 13.715165,
+        "prompt_tokens": 7699,
+        "output_tokens": 510,
+        "total_tokens": 8209,
+        "generation_tokens_per_s": 37.18511589178839,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1456,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "User B",
+      "text": "Perfect timing. Oh, weather’s supposed to be sunny *then*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_COMMENT_WEATHER",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 44",
+          "ground_truth_question": "Conversation about weather forecast. No action required."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.008690028000274,
+        "ollama_total_s": 20.007549062,
+        "model_load_s": 0.002384323,
+        "prompt_eval_s": 0.04562,
+        "generation_s": 19.732258,
+        "prompt_tokens": 7734,
+        "output_tokens": 687,
+        "total_tokens": 8421,
+        "generation_tokens_per_s": 34.81608643065583,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2208,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "User A",
+      "text": "Awesome, makes packing easier. Oh, did you bring *that charger* I asked for?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "",
+          "ground_truth_question": "User A will pick up 'that charger' from User B. Confirm handoff and log for privacy."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.499399442007416,
+        "ollama_total_s": 14.498252849,
+        "model_load_s": 0.000838774,
+        "prompt_eval_s": 0.130624,
+        "generation_s": 14.285524,
+        "prompt_tokens": 7773,
+        "output_tokens": 501,
+        "total_tokens": 8274,
+        "generation_tokens_per_s": 35.070467138622284,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1368,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 46,
+      "speaker": "User B",
+      "text": "Yep, got it in my bag. Remind me to give it to you before *we leave*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 22.64799579400278,
+        "ollama_total_s": 22.646912757,
+        "model_load_s": 0.000762925,
+        "prompt_eval_s": 0.109226,
+        "generation_s": 22.447925,
+        "prompt_tokens": 7815,
+        "output_tokens": 777,
+        "total_tokens": 8592,
+        "generation_tokens_per_s": 34.613444227027664,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2662,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 47,
+      "speaker": "User A",
+      "text": "Thanks! So, who’s taking pictures *tonight*? Last time, all I got was blurry pasta.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PHOTO_RESPONSIBILITY",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 47",
+          "ground_truth_question": "User A asks about who will take pictures. This is non-actionable, for social context only."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.42885896199732,
+        "ollama_total_s": 16.427318845,
+        "model_load_s": 0.000800847,
+        "prompt_eval_s": 0.112377,
+        "generation_s": 16.161229,
+        "prompt_tokens": 7858,
+        "output_tokens": 577,
+        "total_tokens": 8435,
+        "generation_tokens_per_s": 35.702730281218095,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1798,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 48,
+      "speaker": "User B",
+      "text": "Rachel brought her fancy camera—she’s on it.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 48,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant confirmed the availability of the camera, but the owner's name is missing. This is a critical information gap that needs resolution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "OWNER_OF_CAMERA",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 49"
+          },
+          "natural_language_fallback": "Please provide the owner's name so we can confirm the camera's ownership."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 48,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant confirmed the availability of the camera, but the owner's name is missing. This is a critical information gap that needs resolution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "OWNER_OF_CAMERA",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 49"
+          },
+          "natural_language_fallback": "Please provide the owner's name so we can confirm the camera's ownership."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.30757012599497,
+        "ollama_total_s": 17.306446159,
+        "model_load_s": 0.0008364,
+        "prompt_eval_s": 0.040307,
+        "generation_s": 17.222013,
+        "prompt_tokens": 7889,
+        "output_tokens": 678,
+        "total_tokens": 8567,
+        "generation_tokens_per_s": 39.36822019586212,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1617,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 49,
+      "speaker": "User A",
+      "text": "Perfect. Oh, I see *that dessert cart* rolling our way.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 49,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about a missing context regarding the charger and taking pictures. The assistant should resolve these to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CHARGER_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 40"
+          },
+          "natural_language_fallback": "Check if the charger was mentioned in the conversation. If not, ask the assistant to confirm."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 49,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about a missing context regarding the charger and taking pictures. The assistant should resolve these to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CHARGER_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 40"
+          },
+          "natural_language_fallback": "Check if the charger was mentioned in the conversation. If not, ask the assistant to confirm."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.48536058900936,
+        "ollama_total_s": 20.484149173,
+        "model_load_s": 0.00079928,
+        "prompt_eval_s": 0.046676,
+        "generation_s": 20.359498,
+        "prompt_tokens": 7924,
+        "output_tokens": 794,
+        "total_tokens": 8718,
+        "generation_tokens_per_s": 38.99899693008148,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2240,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 50,
+      "speaker": "User B",
+      "text": "Time to indulge! I call dibs on *that tiramisu*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.808034108995344,
+        "ollama_total_s": 17.806715939,
+        "model_load_s": 0.000834163,
+        "prompt_eval_s": 0.104507,
+        "generation_s": 17.636094,
+        "prompt_tokens": 7960,
+        "output_tokens": 723,
+        "total_tokens": 8683,
+        "generation_tokens_per_s": 40.99547212665117,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2444,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 51,
+      "speaker": "User A",
+      "text": "Deal—as long as I get a bite of *your gelato*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 51,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about gelato and pictures. Need to confirm details or ask for permission.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "GELATO_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming gelato details and permission to take pictures."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 51,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about gelato and pictures. Need to confirm details or ask for permission.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "GELATO_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming gelato details and permission to take pictures."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.436816540997825,
+        "ollama_total_s": 18.427070113,
+        "model_load_s": 0.001174892,
+        "prompt_eval_s": 0.195798,
+        "generation_s": 18.185101,
+        "prompt_tokens": 7995,
+        "output_tokens": 719,
+        "total_tokens": 8714,
+        "generation_tokens_per_s": 39.537861241463546,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1971,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 52,
+      "speaker": "User B",
+      "text": "You got it. Next up: figuring out *the bill* before Rachel hunts us down.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "BILL_SPLIT_DETAILS",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 52",
+          "ground_truth_question": "User B referenced bill payment. Requesting itemized breakdown for group settlement."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.6814353439986,
+        "ollama_total_s": 14.676432387,
+        "model_load_s": 0.000804294,
+        "prompt_eval_s": 0.231474,
+        "generation_s": 14.419443,
+        "prompt_tokens": 8034,
+        "output_tokens": 533,
+        "total_tokens": 8567,
+        "generation_tokens_per_s": 36.963979815309095,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1661,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 53,
+      "speaker": "User A",
+      "text": "True. I’ll Venmo her *after dinner*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.08679969300283,
+        "ollama_total_s": 16.081938086,
+        "model_load_s": 0.001538786,
+        "prompt_eval_s": 0.054544,
+        "generation_s": 15.962048,
+        "prompt_tokens": 8066,
+        "output_tokens": 612,
+        "total_tokens": 8678,
+        "generation_tokens_per_s": 38.34094472087792,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1935,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 54,
+      "speaker": "User B",
+      "text": "Okay, let’s make plans for *next time* now, before everyone gets too sleepy.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "NEXT_EVENT_LOCATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 54",
+          "ground_truth_question": "Planning for next dinner. Please provide location and date for calendar entry."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.961706166999647,
+        "ollama_total_s": 14.960119612,
+        "model_load_s": 0.000745918,
+        "prompt_eval_s": 0.083102,
+        "generation_s": 14.78446,
+        "prompt_tokens": 8105,
+        "output_tokens": 557,
+        "total_tokens": 8662,
+        "generation_tokens_per_s": 37.674693563376685,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1739,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 55,
+      "speaker": "User A",
+      "text": "Agreed. Let’s pick a new spot, maybe that tapas place Maya mentioned?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.634764351998456,
+        "ollama_total_s": 14.633517678,
+        "model_load_s": 0.0007523,
+        "prompt_eval_s": 0.12574,
+        "generation_s": 14.420423,
+        "prompt_tokens": 8143,
+        "output_tokens": 558,
+        "total_tokens": 8701,
+        "generation_tokens_per_s": 38.69512010847394,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1715,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 56,
+      "speaker": "User B",
+      "text": "Love it. I’ll ping *her* for details.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.50731753099535,
+        "ollama_total_s": 17.506163345,
+        "model_load_s": 0.002018097,
+        "prompt_eval_s": 0.125305,
+        "generation_s": 17.273089,
+        "prompt_tokens": 8175,
+        "output_tokens": 670,
+        "total_tokens": 8845,
+        "generation_tokens_per_s": 38.78866136798114,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2190,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 57,
+      "speaker": "User A",
+      "text": "Great—can’t wait! This night was exactly what I needed.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 57,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned their own dinner plan, but the assistant needs to know the specifics of the meal or dessert to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DINNER_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user about the details of their dinner plan."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 57,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned their own dinner plan, but the assistant needs to know the specifics of the meal or dessert to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DINNER_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user about the details of their dinner plan."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.25640995100548,
+        "ollama_total_s": 20.251062372,
+        "model_load_s": 0.000857712,
+        "prompt_eval_s": 0.152105,
+        "generation_s": 19.960345,
+        "prompt_tokens": 8209,
+        "output_tokens": 762,
+        "total_tokens": 8971,
+        "generation_tokens_per_s": 38.175692855008265,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2235,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 58,
+      "speaker": "User B",
+      "text": "Same. Best therapy ever. Let’s remember to bring board games *next time*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_COMMENT_BOARD_GAMES",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 58",
+          "ground_truth_question": "User B proposed board games at next dinner—non-actionable, casual remark."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.010256053996272,
+        "ollama_total_s": 13.009159503,
+        "model_load_s": 0.000836558,
+        "prompt_eval_s": 0.215722,
+        "generation_s": 12.76336,
+        "prompt_tokens": 8247,
+        "output_tokens": 513,
+        "total_tokens": 8760,
+        "generation_tokens_per_s": 40.19317797194469,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1448,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}

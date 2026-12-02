@@ -1,0 +1,4511 @@
+{
+  "dataset_id": "scenario_protocol_001_olga_bone_health",
+  "file": "doctor_patient__010.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/doctor_patient__010.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-27T18:52:46.709682+00:00",
+    "scenario_request": "{'summary': \"Olga, a 58-year-old librarian in Cleveland, is working on managing postmenopausal bone health after her doctor diagnosed mild osteopenia. She's implementing lifestyle changes, following medical advice regarding nutrition, exercise, and supplementation, and communicating regularly with her physician. Their interactions include scheduling follow-ups, discussing lab results, addressing symptoms, and handling ambiguities arising from context-dependent language and local events.\", 'relationship': 'Patient / Physician'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:36310/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 16,
+    "qwen_predicted_gaps": 53,
+    "detected_ground_truth_gaps": 1,
+    "missed_ground_truth_gaps": 15,
+    "detected_but_bad_question": 0,
+    "true_positives": 1,
+    "false_negatives": 15,
+    "false_positive_gaps": 52,
+    "detection_recall": 0.0625,
+    "detection_precision": 0.018867924528301886,
+    "detection_f1": 0.028985507246376812,
+    "true_positive_rate_at_threshold": 0.0625,
+    "strict_end_to_end_precision_at_threshold": 0.018867924528301886,
+    "end_to_end_f1_at_threshold": 0.028985507246376812,
+    "false_positive_discovery_rate": 0.9811320754716981,
+    "false_positives_per_turn": 0.896551724137931,
+    "turn_level": {
+      "turns": 58,
+      "tp": 9,
+      "fp": 22,
+      "fn": 7,
+      "tn": 20,
+      "precision": 0.2903225806451613,
+      "recall": 0.5625,
+      "f1": 0.3829787234042554,
+      "false_positive_rate": 0.5238095238095238,
+      "specificity": 0.47619047619047616,
+      "accuracy": 0.5
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 1,
+      "intent_accuracy": 1.0,
+      "urgency_accuracy": 1.0,
+      "value_accuracy": 1.0,
+      "mean_slot_similarity": 0.838985512340986,
+      "mean_question_similarity": 0.7722059155437037
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 12,
+        "detected": 1,
+        "true_positives": 1,
+        "detection_recall": 0.08333333333333333,
+        "true_positive_rate": 0.08333333333333333
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 4,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 58,
+    "median_latency_per_turn_s": 18.759541995495965,
+    "mean_latency_per_turn_s": 36.17507802872469,
+    "total_prompt_tokens": 432819,
+    "total_output_tokens": 78025,
+    "json_parse_failures": 2,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 58,
+    "turns_hit_num_predict_limit": 2,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 4,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed their current state of joint stiffness and asked if they're still doing exercises. This indicates a missing context about the effectiveness of the exercises.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EXERCISE_EFFECTIVENESS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the effectiveness of exercises and follow-up with the physician."
+    },
+    {
+      "trigger_turn_id": 6,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about reviewing dietary guidelines sent over. The assistant needs to confirm the review status.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DAILY_DIETARY_GUIDELINES_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if dietary guidelines were reviewed and any follow-up needed."
+    },
+    {
+      "trigger_turn_id": 7,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the purpose of fortified orange juice for calcium absorption. This is a specific context gap that needs resolution.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PURPOSE_OF_ORANGE_JUICE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 6"
+      },
+      "natural_language_fallback": "Confirm the purpose of fortified orange juice for calcium absorption."
+    },
+    {
+      "trigger_turn_id": 9,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the specific benefit of yogurt for calcium absorption. This is a missing context for the dietary guidelines.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "YOGURT_BENEFIT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 8"
+      },
+      "natural_language_fallback": "Requesting clarification on the specific benefit of yogurt for calcium absorption."
+    },
+    {
+      "trigger_turn_id": 10,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about yogurt's role in calcium absorption, which is a missing context. The protocol payload should resolve this to ensure accuracy.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "YOGURT_CALORIC_COMFORT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the role of yogurt in calcium absorption. If unsure, ask for clarification."
+    },
+    {
+      "trigger_turn_id": 12,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about vitamin D tablets, but the context is missing. The protocol should resolve this gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SUPPLEMENTAL_VITAMIN_D_DOSAGE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the dosage as per the supplement plan."
+    },
+    {
+      "trigger_turn_id": 13,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned starting vitamin D supplements, but no context on their effectiveness or next steps. This could lead to incorrect assumptions about their progress.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SUPPLEMENT_EFFECTIVENESS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the supplements are effective and next steps are clear."
+    },
+    {
+      "trigger_turn_id": 17,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about Olga's joint status. The assistant should confirm if she's still doing the exercises.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EXERCISES_COMPLETED",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if she's still following the exercises."
+    },
+    {
+      "trigger_turn_id": 18,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about Olga's joint improvement, which is a missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "JOINT_IMPROVEMENT_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 4"
+      },
+      "natural_language_fallback": "Check if the joint improvement is tracked in the system."
+    },
+    {
+      "trigger_turn_id": 19,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about scheduling a bone density scan. The assistant needs to confirm the next steps or resolve any missing context about the scan's purpose.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "NEXT_ACTION_STEP",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the next action step for bone density scan."
+    },
+    {
+      "trigger_turn_id": 20,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about follow-up and lab results, which are missing context. The assistant should resolve this gap to ensure proper documentation.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "NEXT_FOLLOW_UP_ACTION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 19"
+      },
+      "natural_language_fallback": "Confirm the next follow-up action and lab results."
+    },
+    {
+      "trigger_turn_id": 22,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned following exercises, but the protocol needs to resolve the context of what exercises they are doing.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EXERCISES_LIST",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check the exercises list to confirm."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the specific exercises they're following. This is a missing context for the protocol query.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "EXERCISES_LIST",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 5"
+      },
+      "natural_language_fallback": "Ask the user to specify the exercises they're following."
+    },
+    {
+      "trigger_turn_id": 24,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the necessity of scheduling a bone density scan. The assistant needs to confirm if the scan is part of the routine.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "SCANS_BONE_DENSITY",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the scan schedule with your physician."
+    },
+    {
+      "trigger_turn_id": 26,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about their lab results, which is a missing context. The protocol payload should resolve this gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "LAB_RESULTS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the lab results and details."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's mention of their joints and exercises needs confirmation about effectiveness.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EXERCISE_EFFECTIVENESS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the effectiveness of the exercises."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's mention of following exercises every morning needs confirmation about timing.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EXERCISE_TIMING",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check the timing of the exercises."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's mention of yogurt for morning needs confirmation about timing or substitution.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SUPPLEMENT_TIMING",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the timing or substitution for yogurt."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's mention of yogurt and herbal tea needs confirmation about timing or substitution.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SUPPLEMENT_TIMING",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check the timing or substitution for yogurt."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's mention of keeping the bottle in the kitchen needs confirmation about location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SUPPLEMENT_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the location of the vitamin D tablet."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's mention of muscle pain after gardening needs confirmation about timing or cause.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MUSCLE_PAIN_TIMING",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check the timing or cause of muscle pain."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's mention of expecting the same response needs confirmation about expected outcome.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EXPECTED_OUTCOME",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the expected outcome of joint pain."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's mention of the scan needs confirmation about when it's scheduled.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SCAN_SCHEDULED",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check the scheduled time for the scan."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's mention of calling the nurse needs confirmation about who they should contact.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "NURSE_CONTACT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the nurse's contact details."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's mention of the lab technician needs confirmation about their role.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "LAB_TECHNICIAN",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the role of the lab technician."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's mention of the lab technician needs confirmation about their role.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "LAB_TECHNICIAN",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the role of the lab technician."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's mention of the results needs confirmation about the results.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "RESULT_CONFIRMATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check the confirmation of the calcium and vitamin D results."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B's mention of the scan needs confirmation about when it's scheduled.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SCAN_SCHEDULED",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the scheduled time for the scan."
+    },
+    {
+      "trigger_turn_id": 29,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked if they should contact the nurse, which is a protocol query to resolve missing context about contacting the nurse.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "NURSE_CONTACTATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "User B confirmed the nurse's contact information. Please check if there's a specific person you need to reach out to."
+    },
+    {
+      "trigger_turn_id": 30,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked if they should schedule a follow-up with their nurse, which is a missing context for the assistant.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "SCHEDULE_FOLLOW_UP",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Schedule a follow-up with your nurse to address any concerns."
+    },
+    {
+      "trigger_turn_id": 31,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned their joint stiffness, which is a missing context. Need to confirm if they need more details about their joint status.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "JOINT_STIFFNESS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if there's more information about their joint condition."
+    },
+    {
+      "trigger_turn_id": 32,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant's response to the user's question about joint pain is vague, indicating a missing context about expected outcomes. This is a gap that needs resolution.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "EXPECTED_OUTCOME",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 33"
+      },
+      "natural_language_fallback": "Confirm the expected outcome for joint pain. If it's a personal issue, please specify."
+    },
+    {
+      "trigger_turn_id": 35,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned using knee pads, but the duration or time when they used them is not specified. This could affect their activity level.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "KNEE_PAD_USAGE_DURATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the duration of knee pad use during the gardening session."
+    },
+    {
+      "trigger_turn_id": 41,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about a bone density scan, but the conversation didn't mention it.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "BONE_DENSITY_SCAN",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting permission to access bone density scan results."
+    },
+    {
+      "trigger_turn_id": 41,
+      "query_quality_check": "LOW_VALUE",
+      "reason": "User B asked about the neighbor's situation, but the conversation didn't provide that info.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "NEIGHBORSHIP_INFO",
+        "urgency": "NONE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Small talk about neighbor's situation. Should be filtered out."
+    },
+    {
+      "trigger_turn_id": 44,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the purpose of the walk.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "WALK_PURPOSE",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the purpose of the walk with her physician."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the exercises, but the protocol payload should include requesting permission to access the exercises.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Request permission to access the exercises during the session."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned following exercises, but the protocol payload should include requesting permission to access the exercises.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Request permission to access the exercises during the session."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about dietary guidelines, but the protocol payload should include requesting permission to access the dietary info.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Request permission to access the dietary guidelines during the session."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned yogurt, but the protocol payload should include requesting permission to access the yogurt info.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Request permission to access the yogurt during the session."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about fortified orange juice, but the protocol payload should include requesting permission to access the info.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Request permission to access the fortified orange juice during the session."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned vitamin D tablets, but the protocol payload should include requesting permission to access the info.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Request permission to access the vitamin D tablets during the session."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned muscle pain, but the protocol payload should include requesting permission to access the info.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Request permission to access the muscle pain during the session."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about joint pain, but the protocol payload should include requesting permission to access the info.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Request permission to access the joint pain during the session."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the scan, but the protocol payload should include requesting permission to access the info.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Request permission to access the scan during the session."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the lab results, but the protocol payload should include requesting permission to access the info.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Request permission to access the lab results during the session."
+    },
+    {
+      "trigger_turn_id": 46,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the calcium content in their supplements, which is a missing context point.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SUPPLEMENTAL_CALENDAR",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the calcium content in supplements and lab results."
+    },
+    {
+      "trigger_turn_id": 47,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about her daughter's update on bone health. This is a missing context for protocol queries.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "DAUGHTER_UPDATE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the daughter's update with her."
+    },
+    {
+      "trigger_turn_id": 51,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the supplement's purpose (calcium absorption or something else).",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SUPPLEMENT_PURPOSE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "User B confirmed the purpose is calcium absorption. Clarifying the exact reason."
+    },
+    {
+      "trigger_turn_id": 52,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the next walk's details, which is a missing context for protocol resolution.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "NEXT_WALK_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "User B confirmed the next walk details. Please provide the specific distance or route."
+    },
+    {
+      "trigger_turn_id": 53,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned their next walk, which is a context for protocol. The walking distance and path details are missing.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "WALKING_DISTANCE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm walking distance and path details for protocol."
+    },
+    {
+      "trigger_turn_id": 56,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned completing a stroll, but the assistant needs to know if there's more to track progress or adjust exercises.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "EXERCISE_TRACKING",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if there's a specific exercise plan or activity mentioned next."
+    },
+    {
+      "trigger_turn_id": 58,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about her sun hat and sunscreen, which is a missing context about her health practices.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "HEALTH_HIGHLIGHTS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if she's scheduling a follow-up with her physician about her health progress."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "User A",
+      "text": "Good afternoon, Doctor. I'm outside right now, just finished my stroll here.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.645029047009302,
+        "ollama_total_s": 12.602202657,
+        "model_load_s": 0.002118103,
+        "prompt_eval_s": 0.046049,
+        "generation_s": 12.455469,
+        "prompt_tokens": 6245,
+        "output_tokens": 477,
+        "total_tokens": 6722,
+        "generation_tokens_per_s": 38.29643026689721,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1283,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "User B",
+      "text": "That's excellent, Olga. How did your joints feel during your walk today?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.80971702998795,
+        "ollama_total_s": 14.808693689,
+        "model_load_s": 0.000703611,
+        "prompt_eval_s": 0.046253,
+        "generation_s": 14.646259,
+        "prompt_tokens": 6281,
+        "output_tokens": 593,
+        "total_tokens": 6874,
+        "generation_tokens_per_s": 40.488154688511244,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1883,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "User A",
+      "text": "Not bad, actually. A little stiffness near the end, but nowhere as bad as last week.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.066187864998938,
+        "ollama_total_s": 13.065211467,
+        "model_load_s": 0.000707623,
+        "prompt_eval_s": 0.089175,
+        "generation_s": 12.956019,
+        "prompt_tokens": 6320,
+        "output_tokens": 493,
+        "total_tokens": 6813,
+        "generation_tokens_per_s": 38.05181205739201,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1417,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "User B",
+      "text": "That's encouraging. Are you still doing the exercises I demonstrated to you in the office?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed their current state of joint stiffness and asked if they're still doing exercises. This indicates a missing context about the effectiveness of the exercises.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXERCISE_EFFECTIVENESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the effectiveness of exercises and follow-up with the physician."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed their current state of joint stiffness and asked if they're still doing exercises. This indicates a missing context about the effectiveness of the exercises.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXERCISE_EFFECTIVENESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the effectiveness of exercises and follow-up with the physician."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.356144890989526,
+        "ollama_total_s": 17.354801664,
+        "model_load_s": 0.000705679,
+        "prompt_eval_s": 0.130485,
+        "generation_s": 17.202739,
+        "prompt_tokens": 6357,
+        "output_tokens": 653,
+        "total_tokens": 7010,
+        "generation_tokens_per_s": 37.95907151762286,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1591,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "User A",
+      "text": "Yes, I've been following them every morning before breakfast. I even do them out here sometimes if the weather is nice.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 10.92677642700437,
+        "ollama_total_s": 10.925486271,
+        "model_load_s": 0.000737153,
+        "prompt_eval_s": 0.063731,
+        "generation_s": 10.761396,
+        "prompt_tokens": 6401,
+        "output_tokens": 446,
+        "total_tokens": 6847,
+        "generation_tokens_per_s": 41.44443713436436,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1219,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "User B",
+      "text": "Wonderful. Did you have a chance to review the dietary guidelines I sent over?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 1,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 0.838985512340986,
+          "question_similarity": 0.7722059155437037,
+          "is_true_positive": true,
+          "predicted_target_slot": "DAILY_DIETARY_GUIDELINES_STATUS",
+          "ground_truth_target_slot": "DIETARY_GUIDELINE_DOCUMENT",
+          "predicted_question": "Confirm if dietary guidelines were reviewed and any follow-up needed.",
+          "ground_truth_question": "Requesting specific details of the dietary guidelines sent to Olga by her physician.",
+          "predicted_context_ref": "",
+          "ground_truth_context_ref": "Turn 6",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": true,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "ROUTINE",
+          "urgency_match": true,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 6,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about reviewing dietary guidelines sent over. The assistant needs to confirm the review status.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DAILY_DIETARY_GUIDELINES_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if dietary guidelines were reviewed and any follow-up needed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.046940952001023,
+        "ollama_total_s": 18.045888097,
+        "model_load_s": 0.000721555,
+        "prompt_eval_s": 0.05743,
+        "generation_s": 17.885412,
+        "prompt_tokens": 6437,
+        "output_tokens": 702,
+        "total_tokens": 7139,
+        "generation_tokens_per_s": 39.24986463828734,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1988,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "User A",
+      "text": "I glanced at them; I wanted to ask about one thing. The part about fortified orange juice instead of milk—is that for calcium absorption or something else?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the purpose of fortified orange juice for calcium absorption. This is a specific context gap that needs resolution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PURPOSE_OF_ORANGE_JUICE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 6"
+          },
+          "natural_language_fallback": "Confirm the purpose of fortified orange juice for calcium absorption."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the purpose of fortified orange juice for calcium absorption. This is a specific context gap that needs resolution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PURPOSE_OF_ORANGE_JUICE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 6"
+          },
+          "natural_language_fallback": "Confirm the purpose of fortified orange juice for calcium absorption."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.3172762030008,
+        "ollama_total_s": 16.316300581,
+        "model_load_s": 0.000720909,
+        "prompt_eval_s": 0.069923,
+        "generation_s": 16.182696,
+        "prompt_tokens": 6487,
+        "output_tokens": 649,
+        "total_tokens": 7136,
+        "generation_tokens_per_s": 40.104566012980776,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1591,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "User B",
+      "text": "Yes, mainly for absorption. Some people tolerate it better than dairy, and it's fortified with calcium and vitamin D.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "FOOD_RECOMMENDATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 8",
+          "ground_truth_question": "Confirmation of the recommended food for calcium intake (fortified orange juice) for Olga."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.421195135000744,
+        "ollama_total_s": 15.420140757,
+        "model_load_s": 0.000694908,
+        "prompt_eval_s": 0.110133,
+        "generation_s": 15.289059,
+        "prompt_tokens": 6530,
+        "output_tokens": 580,
+        "total_tokens": 7110,
+        "generation_tokens_per_s": 37.93562442266722,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1834,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "User A",
+      "text": "Got it. I did get some at the store. Is it okay if I keep up with yogurt too? I enjoy it in the morning.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the specific benefit of yogurt for calcium absorption. This is a missing context for the dietary guidelines.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "YOGURT_BENEFIT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 8"
+          },
+          "natural_language_fallback": "Requesting clarification on the specific benefit of yogurt for calcium absorption."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the specific benefit of yogurt for calcium absorption. This is a missing context for the dietary guidelines.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "YOGURT_BENEFIT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 8"
+          },
+          "natural_language_fallback": "Requesting clarification on the specific benefit of yogurt for calcium absorption."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.34866512399458,
+        "ollama_total_s": 18.347651116,
+        "model_load_s": 0.000726265,
+        "prompt_eval_s": 0.021998,
+        "generation_s": 18.21634,
+        "prompt_tokens": 6578,
+        "output_tokens": 688,
+        "total_tokens": 7266,
+        "generation_tokens_per_s": 37.76828934901303,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1832,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "User B",
+      "text": "Absolutely. Yogurt is excellent, especially if you choose low-sugar varieties.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about yogurt's role in calcium absorption, which is a missing context. The protocol payload should resolve this to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "YOGURT_CALORIC_COMFORT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the role of yogurt in calcium absorption. If unsure, ask for clarification."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about yogurt's role in calcium absorption, which is a missing context. The protocol payload should resolve this to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "YOGURT_CALORIC_COMFORT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the role of yogurt in calcium absorption. If unsure, ask for clarification."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.094363899013842,
+        "ollama_total_s": 16.093326608,
+        "model_load_s": 0.003817606,
+        "prompt_eval_s": 0.018966,
+        "generation_s": 16.00758,
+        "prompt_tokens": 6617,
+        "output_tokens": 618,
+        "total_tokens": 7235,
+        "generation_tokens_per_s": 38.60671007110381,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1400,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "User A",
+      "text": "Thanks. I also remembered your note about avoiding excess caffeine. I switched to herbal tea in the afternoon instead of coffee.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.389125263987808,
+        "ollama_total_s": 16.388034964,
+        "model_load_s": 0.008262135,
+        "prompt_eval_s": 0.029395,
+        "generation_s": 16.28126,
+        "prompt_tokens": 6661,
+        "output_tokens": 603,
+        "total_tokens": 7264,
+        "generation_tokens_per_s": 37.036445582221525,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1909,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "User B",
+      "text": "That's a positive adjustment, Olga. Now, about your supplements—are you taking the vitamin D tablets I prescribed?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about vitamin D tablets, but the context is missing. The protocol should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENTAL_VITAMIN_D_DOSAGE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the dosage as per the supplement plan."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "SUPPLEMENT_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 12",
+          "ground_truth_question": "Request clarification of the exact vitamin D supplement prescribed and currently taken by Olga."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about vitamin D tablets, but the context is missing. The protocol should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENTAL_VITAMIN_D_DOSAGE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the dosage as per the supplement plan."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.724044510003296,
+        "ollama_total_s": 15.723024861,
+        "model_load_s": 0.000739464,
+        "prompt_eval_s": 0.077709,
+        "generation_s": 15.620903,
+        "prompt_tokens": 6705,
+        "output_tokens": 620,
+        "total_tokens": 7325,
+        "generation_tokens_per_s": 39.69040714227596,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1408,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "User A",
+      "text": "Yes, I started them two days ago. I keep the bottle in the kitchen so I remember at breakfast.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned starting vitamin D supplements, but no context on their effectiveness or next steps. This could lead to incorrect assumptions about their progress.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENT_EFFECTIVENESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the supplements are effective and next steps are clear."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned starting vitamin D supplements, but no context on their effectiveness or next steps. This could lead to incorrect assumptions about their progress.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENT_EFFECTIVENESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the supplements are effective and next steps are clear."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.593570059005287,
+        "ollama_total_s": 17.590957388,
+        "model_load_s": 0.000735738,
+        "prompt_eval_s": 0.020234,
+        "generation_s": 17.406664,
+        "prompt_tokens": 6747,
+        "output_tokens": 657,
+        "total_tokens": 7404,
+        "generation_tokens_per_s": 37.744165108259686,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1726,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "User B",
+      "text": "Great system. Have you noticed any side effects so far?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 37.83685851900373,
+        "ollama_total_s": 37.835860421,
+        "model_load_s": 0.000748661,
+        "prompt_eval_s": 0.02118,
+        "generation_s": 37.769353,
+        "prompt_tokens": 6779,
+        "output_tokens": 1451,
+        "total_tokens": 8230,
+        "generation_tokens_per_s": 38.417390946569824,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5555,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "User A",
+      "text": "No. Everything seems fine. The only thing different is that my muscle pain after gardening last weekend felt a little less severe. Could that be related yet?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.02894462599943,
+        "ollama_total_s": 16.027861853,
+        "model_load_s": 0.0007543,
+        "prompt_eval_s": 0.054069,
+        "generation_s": 15.754614,
+        "prompt_tokens": 6830,
+        "output_tokens": 602,
+        "total_tokens": 7432,
+        "generation_tokens_per_s": 38.21102821052931,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1952,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "User B",
+      "text": "It could be a positive sign, but it's early yet. As you increase activity, some soreness is normal, but let me know if anything becomes unusual or very painful.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.233848196003237,
+        "ollama_total_s": 20.232815933,
+        "model_load_s": 0.000730474,
+        "prompt_eval_s": 0.023004,
+        "generation_s": 20.114147,
+        "prompt_tokens": 6886,
+        "output_tokens": 788,
+        "total_tokens": 7674,
+        "generation_tokens_per_s": 39.17640653615587,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2436,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "User A",
+      "text": "Will do. I was talking with my friend yesterday—she mentioned her own joint pain got worse before it got better with exercise. Should I expect the same?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about Olga's joint status. The assistant should confirm if she's still doing the exercises.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXERCISES_COMPLETED",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if she's still following the exercises."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about Olga's joint status. The assistant should confirm if she's still doing the exercises.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXERCISES_COMPLETED",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if she's still following the exercises."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 27.96728261100361,
+        "ollama_total_s": 27.96625489,
+        "model_load_s": 0.000747192,
+        "prompt_eval_s": 0.022415,
+        "generation_s": 27.856301,
+        "prompt_tokens": 6938,
+        "output_tokens": 1050,
+        "total_tokens": 7988,
+        "generation_tokens_per_s": 37.693446807600196,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3210,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "User B",
+      "text": "Everyone's response is a bit different, but a slight increase in discomfort can happen at first. After a few weeks, most patients see improvement.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about Olga's joint improvement, which is a missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "JOINT_IMPROVEMENT_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Check if the joint improvement is tracked in the system."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about Olga's joint improvement, which is a missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "JOINT_IMPROVEMENT_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Check if the joint improvement is tracked in the system."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 24.163398471006076,
+        "ollama_total_s": 24.160891413,
+        "model_load_s": 0.000755135,
+        "prompt_eval_s": 0.10746,
+        "generation_s": 23.954194,
+        "prompt_tokens": 6987,
+        "output_tokens": 949,
+        "total_tokens": 7936,
+        "generation_tokens_per_s": 39.6172795461204,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2742,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "User A",
+      "text": "Okay, that's reassuring. By the way, do I need to schedule another bone density scan soon, or is that for next year?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about scheduling a bone density scan. The assistant needs to confirm the next steps or resolve any missing context about the scan's purpose.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "NEXT_ACTION_STEP",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the next action step for bone density scan."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about scheduling a bone density scan. The assistant needs to confirm the next steps or resolve any missing context about the scan's purpose.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "NEXT_ACTION_STEP",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the next action step for bone density scan."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.170418866997352,
+        "ollama_total_s": 19.169296545,
+        "model_load_s": 0.00075269,
+        "prompt_eval_s": 0.033249,
+        "generation_s": 19.007595,
+        "prompt_tokens": 7035,
+        "output_tokens": 732,
+        "total_tokens": 7767,
+        "generation_tokens_per_s": 38.510921555304606,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2070,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "User B",
+      "text": "For now, we'll repeat it in twelve months unless symptoms change. If you notice sudden pain or swelling, let me know immediately.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about follow-up and lab results, which are missing context. The assistant should resolve this gap to ensure proper documentation.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NEXT_FOLLOW_UP_ACTION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 19"
+          },
+          "natural_language_fallback": "Confirm the next follow-up action and lab results."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about follow-up and lab results, which are missing context. The assistant should resolve this gap to ensure proper documentation.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NEXT_FOLLOW_UP_ACTION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 19"
+          },
+          "natural_language_fallback": "Confirm the next follow-up action and lab results."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.387167499997304,
+        "ollama_total_s": 17.386088178,
+        "model_load_s": 0.004256346,
+        "prompt_eval_s": 0.024451,
+        "generation_s": 17.237631,
+        "prompt_tokens": 7082,
+        "output_tokens": 630,
+        "total_tokens": 7712,
+        "generation_tokens_per_s": 36.547945596468566,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1459,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "User A",
+      "text": "Alright. Should I call you directly or contact your nurse first if something comes up?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.374816665003891,
+        "ollama_total_s": 15.340669112,
+        "model_load_s": 0.008732429,
+        "prompt_eval_s": 0.025487,
+        "generation_s": 15.23654,
+        "prompt_tokens": 7119,
+        "output_tokens": 604,
+        "total_tokens": 7723,
+        "generation_tokens_per_s": 39.64154591527998,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1943,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "User B",
+      "text": "Either is fine. My nurse, Linda, can triage if I'm out. If it's urgent, call the clinic main line right away.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned following exercises, but the protocol needs to resolve the context of what exercises they are doing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXERCISES_LIST",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the exercises list to confirm."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned following exercises, but the protocol needs to resolve the context of what exercises they are doing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXERCISES_LIST",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the exercises list to confirm."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.812909136002418,
+        "ollama_total_s": 22.811832838,
+        "model_load_s": 0.000742759,
+        "prompt_eval_s": 0.08751,
+        "generation_s": 22.591356,
+        "prompt_tokens": 7169,
+        "output_tokens": 890,
+        "total_tokens": 8059,
+        "generation_tokens_per_s": 39.39559891845359,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2404,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "User A",
+      "text": "Okay, I'll keep Linda in mind. Is she the one who called to confirm my lab appointment last week?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the specific exercises they're following. This is a missing context for the protocol query.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "EXERCISES_LIST",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 5"
+          },
+          "natural_language_fallback": "Ask the user to specify the exercises they're following."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "STAFF_CONTACT_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 23",
+          "ground_truth_question": "Requesting full name of the clinic staff member (nurse) referenced in Turn 23."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the specific exercises they're following. This is a missing context for the protocol query.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "EXERCISES_LIST",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 5"
+          },
+          "natural_language_fallback": "Ask the user to specify the exercises they're following."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 28.994913218004513,
+        "ollama_total_s": 28.979150403,
+        "model_load_s": 0.000722956,
+        "prompt_eval_s": 0.026814,
+        "generation_s": 28.858454,
+        "prompt_tokens": 7212,
+        "output_tokens": 1146,
+        "total_tokens": 8358,
+        "generation_tokens_per_s": 39.711066989243434,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3474,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "User B",
+      "text": "Yes, that's her. She handles scheduling and patient follow-up.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the necessity of scheduling a bone density scan. The assistant needs to confirm if the scan is part of the routine.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "SCANS_BONE_DENSITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the scan schedule with your physician."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the necessity of scheduling a bone density scan. The assistant needs to confirm if the scan is part of the routine.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "SCANS_BONE_DENSITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the scan schedule with your physician."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 28.667093968004338,
+        "ollama_total_s": 28.66597545,
+        "model_load_s": 0.000766031,
+        "prompt_eval_s": 0.053598,
+        "generation_s": 28.498951,
+        "prompt_tokens": 7246,
+        "output_tokens": 1121,
+        "total_tokens": 8367,
+        "generation_tokens_per_s": 39.33478112931244,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3375,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "User A",
+      "text": "She was very friendly. The lab technician, though, seemed hurried, but I guess it was a busy morning.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_OBSERVATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 25",
+          "ground_truth_question": "User A made a casual comment about staff pace; no further action needed."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 26.634873122995486,
+        "ollama_total_s": 26.633758297,
+        "model_load_s": 0.000723249,
+        "prompt_eval_s": 0.027813,
+        "generation_s": 26.573378,
+        "prompt_tokens": 7289,
+        "output_tokens": 987,
+        "total_tokens": 8276,
+        "generation_tokens_per_s": 37.14243631351648,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3139,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "User B",
+      "text": "It was—we had several walk-ins that day. Did you get your serum calcium and vitamin D results emailed to you?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about their lab results, which is a missing context. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LAB_RESULTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the lab results and details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about their lab results, which is a missing context. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LAB_RESULTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the lab results and details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.98373850400094,
+        "ollama_total_s": 17.982542395,
+        "model_load_s": 0.00076326,
+        "prompt_eval_s": 0.119364,
+        "generation_s": 16.49077,
+        "prompt_tokens": 7333,
+        "output_tokens": 616,
+        "total_tokens": 7949,
+        "generation_tokens_per_s": 37.354229062681725,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1609,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "User A",
+      "text": "Yes, I did. I showed them to my daughter, actually, and she said they looked okay but wanted your opinion.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 25.70260960700398,
+        "ollama_total_s": 25.701411548,
+        "model_load_s": 0.004374275,
+        "prompt_eval_s": 0.030619,
+        "generation_s": 25.579188,
+        "prompt_tokens": 7378,
+        "output_tokens": 986,
+        "total_tokens": 8364,
+        "generation_tokens_per_s": 38.54696247590033,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3232,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "User B",
+      "text": "Both levels were a little low but within the mild range—hence the supplement. I'll send your daughter a summary if you wish.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 13,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 13,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of their joints and exercises needs confirmation about effectiveness.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXERCISE_EFFECTIVENESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the effectiveness of the exercises."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of following exercises every morning needs confirmation about timing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXERCISE_TIMING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the timing of the exercises."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of yogurt for morning needs confirmation about timing or substitution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENT_TIMING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the timing or substitution for yogurt."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of yogurt and herbal tea needs confirmation about timing or substitution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENT_TIMING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the timing or substitution for yogurt."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of keeping the bottle in the kitchen needs confirmation about location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the location of the vitamin D tablet."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of muscle pain after gardening needs confirmation about timing or cause.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MUSCLE_PAIN_TIMING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the timing or cause of muscle pain."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of expecting the same response needs confirmation about expected outcome.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXPECTED_OUTCOME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the expected outcome of joint pain."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of the scan needs confirmation about when it's scheduled.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SCAN_SCHEDULED",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the scheduled time for the scan."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of calling the nurse needs confirmation about who they should contact.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NURSE_CONTACT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the nurse's contact details."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of the lab technician needs confirmation about their role.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LAB_TECHNICIAN",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the role of the lab technician."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of the lab technician needs confirmation about their role.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LAB_TECHNICIAN",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the role of the lab technician."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of the results needs confirmation about the results.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RESULT_CONFIRMATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the confirmation of the calcium and vitamin D results."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B's mention of the scan needs confirmation about when it's scheduled.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SCAN_SCHEDULED",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the scheduled time for the scan."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "FAMILY_CONTACT_EMAIL",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 28",
+          "ground_truth_question": "Requesting confirmation of Olga's daughter's email address for medical summary."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of their joints and exercises needs confirmation about effectiveness.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXERCISE_EFFECTIVENESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the effectiveness of the exercises."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of following exercises every morning needs confirmation about timing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXERCISE_TIMING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the timing of the exercises."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of yogurt for morning needs confirmation about timing or substitution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENT_TIMING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the timing or substitution for yogurt."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of yogurt and herbal tea needs confirmation about timing or substitution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENT_TIMING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the timing or substitution for yogurt."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of keeping the bottle in the kitchen needs confirmation about location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the location of the vitamin D tablet."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of muscle pain after gardening needs confirmation about timing or cause.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MUSCLE_PAIN_TIMING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the timing or cause of muscle pain."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of expecting the same response needs confirmation about expected outcome.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXPECTED_OUTCOME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the expected outcome of joint pain."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of the scan needs confirmation about when it's scheduled.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SCAN_SCHEDULED",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the scheduled time for the scan."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of calling the nurse needs confirmation about who they should contact.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NURSE_CONTACT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the nurse's contact details."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of the lab technician needs confirmation about their role.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LAB_TECHNICIAN",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the role of the lab technician."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of the lab technician needs confirmation about their role.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LAB_TECHNICIAN",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the role of the lab technician."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's mention of the results needs confirmation about the results.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RESULT_CONFIRMATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the confirmation of the calcium and vitamin D results."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B's mention of the scan needs confirmation about when it's scheduled.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SCAN_SCHEDULED",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the scheduled time for the scan."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 80.38838404699345,
+        "ollama_total_s": 80.387243445,
+        "model_load_s": 0.000901195,
+        "prompt_eval_s": 0.035485,
+        "generation_s": 80.21878,
+        "prompt_tokens": 7426,
+        "output_tokens": 2836,
+        "total_tokens": 10262,
+        "generation_tokens_per_s": 35.35331751492606,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5195,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "User A",
+      "text": "That would be helpful. She likes to stay updated on these things.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 29,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if they should contact the nurse, which is a protocol query to resolve missing context about contacting the nurse.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "NURSE_CONTACTATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "User B confirmed the nurse's contact information. Please check if there's a specific person you need to reach out to."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 29,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if they should contact the nurse, which is a protocol query to resolve missing context about contacting the nurse.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "NURSE_CONTACTATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "User B confirmed the nurse's contact information. Please check if there's a specific person you need to reach out to."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.195494172003237,
+        "ollama_total_s": 21.194354003,
+        "model_load_s": 0.102406632,
+        "prompt_eval_s": 0.063628,
+        "generation_s": 20.899284,
+        "prompt_tokens": 7460,
+        "output_tokens": 802,
+        "total_tokens": 8262,
+        "generation_tokens_per_s": 38.37452039026791,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2269,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "User B",
+      "text": "No problem. I can send her an email later today. Just confirm her address when you get a chance.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if they should schedule a follow-up with their nurse, which is a missing context for the assistant.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "SCHEDULE_FOLLOW_UP",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Schedule a follow-up with your nurse to address any concerns."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if they should schedule a follow-up with their nurse, which is a missing context for the assistant.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "SCHEDULE_FOLLOW_UP",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Schedule a follow-up with your nurse to address any concerns."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 31.20515820500441,
+        "ollama_total_s": 31.203953508,
+        "model_load_s": 0.00082887,
+        "prompt_eval_s": 0.039248,
+        "generation_s": 31.077784,
+        "prompt_tokens": 7502,
+        "output_tokens": 1183,
+        "total_tokens": 8685,
+        "generation_tokens_per_s": 38.06577714807465,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4056,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "User A",
+      "text": "Oh, it's the same as before: sharris78@gmail.com.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned their joint stiffness, which is a missing context. Need to confirm if they need more details about their joint status.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "JOINT_STIFFNESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if there's more information about their joint condition."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned their joint stiffness, which is a missing context. Need to confirm if they need more details about their joint status.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "JOINT_STIFFNESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if there's more information about their joint condition."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 36.74128078798822,
+        "ollama_total_s": 36.740161395,
+        "model_load_s": 0.006907411,
+        "prompt_eval_s": 0.046051,
+        "generation_s": 36.664199,
+        "prompt_tokens": 7538,
+        "output_tokens": 1317,
+        "total_tokens": 8855,
+        "generation_tokens_per_s": 35.92059927451299,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4540,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "User B",
+      "text": "Got it. Now, as for physical activity, did you have any difficulty during your gardening session this week?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant's response to the user's question about joint pain is vague, indicating a missing context about expected outcomes. This is a gap that needs resolution.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "EXPECTED_OUTCOME",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 33"
+          },
+          "natural_language_fallback": "Confirm the expected outcome for joint pain. If it's a personal issue, please specify."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant's response to the user's question about joint pain is vague, indicating a missing context about expected outcomes. This is a gap that needs resolution.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "EXPECTED_OUTCOME",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 33"
+          },
+          "natural_language_fallback": "Confirm the expected outcome for joint pain. If it's a personal issue, please specify."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.749900236012763,
+        "ollama_total_s": 16.748812106,
+        "model_load_s": 0.000948426,
+        "prompt_eval_s": 0.033933,
+        "generation_s": 16.655431,
+        "prompt_tokens": 7580,
+        "output_tokens": 647,
+        "total_tokens": 8227,
+        "generation_tokens_per_s": 38.846187769022606,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1537,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "User A",
+      "text": "A little, but I took breaks. Pulled some weeds by the shed and planted tulips behind it. My knees ached after, but the pain went away overnight.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.92309501300042,
+        "ollama_total_s": 13.921940006,
+        "model_load_s": 0.000786248,
+        "prompt_eval_s": 0.131283999,
+        "generation_s": 13.763371,
+        "prompt_tokens": 7635,
+        "output_tokens": 554,
+        "total_tokens": 8189,
+        "generation_tokens_per_s": 40.25176680916325,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1610,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "User B",
+      "text": "Good management. Remember to use knee pads and avoid prolonged kneeling. Did you use them this time?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.92387849300576,
+        "ollama_total_s": 16.921489426,
+        "model_load_s": 0.006406384,
+        "prompt_eval_s": 0.047458,
+        "generation_s": 16.799463,
+        "prompt_tokens": 7675,
+        "output_tokens": 670,
+        "total_tokens": 8345,
+        "generation_tokens_per_s": 39.88222718785714,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2317,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "User A",
+      "text": "Yes, I used them this time. My neighbor actually lent me hers last week—mine are too flimsy.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned using knee pads, but the duration or time when they used them is not specified. This could affect their activity level.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "KNEE_PAD_USAGE_DURATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the duration of knee pad use during the gardening session."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "NEIGHBOR_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 35",
+          "ground_truth_question": "Requesting name of the neighbor who lent Olga knee pads."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned using knee pads, but the duration or time when they used them is not specified. This could affect their activity level.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "KNEE_PAD_USAGE_DURATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the duration of knee pad use during the gardening session."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 43.017077127005905,
+        "ollama_total_s": 43.015618741,
+        "model_load_s": 0.000985421,
+        "prompt_eval_s": 0.09968,
+        "generation_s": 42.887112,
+        "prompt_tokens": 7719,
+        "output_tokens": 1583,
+        "total_tokens": 9302,
+        "generation_tokens_per_s": 36.91085564353226,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5521,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "User B",
+      "text": "Smart move. How is your neighbor doing, by the way? Is she still helping with your garden?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "GARDEN_HELPER_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 36",
+          "ground_truth_question": "Query for the identity of the neighbor assisting Olga in her garden."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.99183985698619,
+        "ollama_total_s": 16.990716565,
+        "model_load_s": 0.000797052,
+        "prompt_eval_s": 0.118886,
+        "generation_s": 16.785228,
+        "prompt_tokens": 7760,
+        "output_tokens": 611,
+        "total_tokens": 8371,
+        "generation_tokens_per_s": 36.401054546295114,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1880,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "User A",
+      "text": "She's doing well. We worked together yesterday afternoon. She planted some vegetables near the fence.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.593708366999635,
+        "ollama_total_s": 13.592635668,
+        "model_load_s": 0.000775445,
+        "prompt_eval_s": 0.082208,
+        "generation_s": 13.282038,
+        "prompt_tokens": 7799,
+        "output_tokens": 463,
+        "total_tokens": 8262,
+        "generation_tokens_per_s": 34.859108218181575,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1232,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "User B",
+      "text": "It sounds like a nice partnership. Just be cautious about lifting heavy bags of soil; ask her or anyone nearby for help if needed.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "GENERIC_HELPER",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 38",
+          "ground_truth_question": "Suggestion to ask 'anyone nearby' for help is generic; no specific action required."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.94672953299596,
+        "ollama_total_s": 15.945682851,
+        "model_load_s": 0.000763134,
+        "prompt_eval_s": 0.065074,
+        "generation_s": 15.856534,
+        "prompt_tokens": 7846,
+        "output_tokens": 589,
+        "total_tokens": 8435,
+        "generation_tokens_per_s": 37.1455704001896,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1874,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "User A",
+      "text": "Yes, I had help with the big bags. My daughter also dropped by for a bit and helped carry them onto the porch.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "HELPER_RELATIONSHIP",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 39",
+          "ground_truth_question": "Requesting full name and relationship of 'my daughter' referenced in Turn 39."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 32.40182169999753,
+        "ollama_total_s": 32.400751332,
+        "model_load_s": 0.000826564,
+        "prompt_eval_s": 0.147434,
+        "generation_s": 32.120469,
+        "prompt_tokens": 7892,
+        "output_tokens": 1126,
+        "total_tokens": 9018,
+        "generation_tokens_per_s": 35.05552798746494,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3616,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "User B",
+      "text": "That's great. Support from family goes a long way. How is your sleep lately?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 326.94248446199344,
+        "ollama_total_s": 326.94110366,
+        "model_load_s": 0.000776835,
+        "prompt_eval_s": 0.063238,
+        "generation_s": 326.782315,
+        "prompt_tokens": 7930,
+        "output_tokens": 12288,
+        "total_tokens": 20218,
+        "generation_tokens_per_s": 37.60301410435874,
+        "json_parse_ok": false,
+        "thinking_returned": true,
+        "thinking_chars": 50511,
+        "hit_num_predict_limit": true,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "User A",
+      "text": "Better after starting the walks. I fall asleep faster, though sometimes I wake up at dawn and read for a while.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 2,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 2,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 41,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about a bone density scan, but the conversation didn't mention it.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BONE_DENSITY_SCAN",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access bone density scan results."
+        },
+        {
+          "trigger_turn_id": 41,
+          "query_quality_check": "LOW_VALUE",
+          "reason": "User B asked about the neighbor's situation, but the conversation didn't provide that info.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NEIGHBORSHIP_INFO",
+            "urgency": "NONE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Small talk about neighbor's situation. Should be filtered out."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 41,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about a bone density scan, but the conversation didn't mention it.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BONE_DENSITY_SCAN",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access bone density scan results."
+        },
+        {
+          "trigger_turn_id": 41,
+          "query_quality_check": "LOW_VALUE",
+          "reason": "User B asked about the neighbor's situation, but the conversation didn't provide that info.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NEIGHBORSHIP_INFO",
+            "urgency": "NONE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Small talk about neighbor's situation. Should be filtered out."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 45.788030895011616,
+        "ollama_total_s": 45.786784913,
+        "model_load_s": 0.000930285,
+        "prompt_eval_s": 0.081587,
+        "generation_s": 45.104729,
+        "prompt_tokens": 7974,
+        "output_tokens": 1624,
+        "total_tokens": 9598,
+        "generation_tokens_per_s": 36.005093833952536,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5199,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "User B",
+      "text": "Reading is a good way to relax. Any new books lately?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.854347555999993,
+        "ollama_total_s": 14.853104263,
+        "model_load_s": 0.000890166,
+        "prompt_eval_s": 0.167421,
+        "generation_s": 14.60102,
+        "prompt_tokens": 8007,
+        "output_tokens": 525,
+        "total_tokens": 8532,
+        "generation_tokens_per_s": 35.956392087676065,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1524,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "User A",
+      "text": "I just started 'Middlemarch' again. Takes my mind off aches, at least.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "BOOK_MENTION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 43",
+          "ground_truth_question": "'Middlemarch' reading mention is not actionable."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.158247528001084,
+        "ollama_total_s": 18.15706158,
+        "model_load_s": 0.000815469,
+        "prompt_eval_s": 0.162283,
+        "generation_s": 17.934538,
+        "prompt_tokens": 8047,
+        "output_tokens": 654,
+        "total_tokens": 8701,
+        "generation_tokens_per_s": 36.46595189683727,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1913,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "User B",
+      "text": "A classic choice! Now, when is your next garden walk scheduled? Is it at the usual time?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 44,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the purpose of the walk.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WALK_PURPOSE",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the purpose of the walk with her physician."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "ACTIVITY_TIME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 44",
+          "ground_truth_question": "Requesting confirmation of timing for next scheduled garden walk."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 44,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the purpose of the walk.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WALK_PURPOSE",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the purpose of the walk with her physician."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 53.80602657099371,
+        "ollama_total_s": 53.787621601,
+        "model_load_s": 0.00080356,
+        "prompt_eval_s": 0.070418,
+        "generation_s": 53.690349,
+        "prompt_tokens": 8088,
+        "output_tokens": 1979,
+        "total_tokens": 10067,
+        "generation_tokens_per_s": 36.85951082195424,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 7442,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "User A",
+      "text": "Yes, tomorrow morning right after breakfast. I update my phone calendar every night for reminders.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 10,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 10,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the exercises, but the protocol payload should include requesting permission to access the exercises.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the exercises during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned following exercises, but the protocol payload should include requesting permission to access the exercises.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the exercises during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about dietary guidelines, but the protocol payload should include requesting permission to access the dietary info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the dietary guidelines during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned yogurt, but the protocol payload should include requesting permission to access the yogurt info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the yogurt during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about fortified orange juice, but the protocol payload should include requesting permission to access the info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the fortified orange juice during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned vitamin D tablets, but the protocol payload should include requesting permission to access the info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the vitamin D tablets during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned muscle pain, but the protocol payload should include requesting permission to access the info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the muscle pain during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about joint pain, but the protocol payload should include requesting permission to access the info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the joint pain during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the scan, but the protocol payload should include requesting permission to access the info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the scan during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the lab results, but the protocol payload should include requesting permission to access the info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the lab results during the session."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the exercises, but the protocol payload should include requesting permission to access the exercises.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the exercises during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned following exercises, but the protocol payload should include requesting permission to access the exercises.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the exercises during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about dietary guidelines, but the protocol payload should include requesting permission to access the dietary info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the dietary guidelines during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned yogurt, but the protocol payload should include requesting permission to access the yogurt info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the yogurt during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about fortified orange juice, but the protocol payload should include requesting permission to access the info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the fortified orange juice during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned vitamin D tablets, but the protocol payload should include requesting permission to access the info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the vitamin D tablets during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned muscle pain, but the protocol payload should include requesting permission to access the info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the muscle pain during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about joint pain, but the protocol payload should include requesting permission to access the info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the joint pain during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the scan, but the protocol payload should include requesting permission to access the info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the scan during the session."
+        },
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the lab results, but the protocol payload should include requesting permission to access the info.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request permission to access the lab results during the session."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 55.736985299998196,
+        "ollama_total_s": 55.735748609,
+        "model_load_s": 0.000783774,
+        "prompt_eval_s": 0.057056,
+        "generation_s": 55.565023,
+        "prompt_tokens": 8126,
+        "output_tokens": 2124,
+        "total_tokens": 10250,
+        "generation_tokens_per_s": 38.22548584205571,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3495,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 46,
+      "speaker": "User B",
+      "text": "Perfect. If possible, try to increase the walking distance a little each week. How far did you walk today?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 46,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the calcium content in their supplements, which is a missing context point.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENTAL_CALENDAR",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the calcium content in supplements and lab results."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 46,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the calcium content in their supplements, which is a missing context point.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENTAL_CALENDAR",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the calcium content in supplements and lab results."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.440737721990445,
+        "ollama_total_s": 22.439592297,
+        "model_load_s": 0.000829391,
+        "prompt_eval_s": 0.087153,
+        "generation_s": 22.245944,
+        "prompt_tokens": 8169,
+        "output_tokens": 873,
+        "total_tokens": 9042,
+        "generation_tokens_per_s": 39.243108766254196,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2784,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 47,
+      "speaker": "User A",
+      "text": "I did two laps around the garden and then walked to the mailbox and back. It felt manageable.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 47,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about her daughter's update on bone health. This is a missing context for protocol queries.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "DAUGHTER_UPDATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the daughter's update with her."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "EXERCISE_DISTANCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 47",
+          "ground_truth_question": "Clarification requested for distance covered during Olga's walk (Turn 47)."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 47,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about her daughter's update on bone health. This is a missing context for protocol queries.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "DAUGHTER_UPDATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the daughter's update with her."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.141068909011665,
+        "ollama_total_s": 18.140027661,
+        "model_load_s": 0.000839757,
+        "prompt_eval_s": 0.135314,
+        "generation_s": 17.977104,
+        "prompt_tokens": 8209,
+        "output_tokens": 649,
+        "total_tokens": 8858,
+        "generation_tokens_per_s": 36.10147663383379,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1766,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 48,
+      "speaker": "User B",
+      "text": "Good. Over time, you can add another lap or venture onto the nearby path if you're comfortable.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.942221007993794,
+        "ollama_total_s": 15.941173513,
+        "model_load_s": 0.000798632,
+        "prompt_eval_s": 0.135123,
+        "generation_s": 15.771058,
+        "prompt_tokens": 8250,
+        "output_tokens": 589,
+        "total_tokens": 8839,
+        "generation_tokens_per_s": 37.34689200940102,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1885,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 49,
+      "speaker": "User A",
+      "text": "The path behind the house, you mean? That's a nice idea—I'll try that next week.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "TRAIL_LOCATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 49",
+          "ground_truth_question": "Request for location details of 'the path behind the house' suggested to Olga."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 44.44841261400143,
+        "ollama_total_s": 44.447150724,
+        "model_load_s": 0.001040146,
+        "prompt_eval_s": 0.161686,
+        "generation_s": 44.227507,
+        "prompt_tokens": 8291,
+        "output_tokens": 1545,
+        "total_tokens": 9836,
+        "generation_tokens_per_s": 34.933011259259985,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5137,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 50,
+      "speaker": "User B",
+      "text": "Excellent. Just check the weather before heading there.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 39.37770854499831,
+        "ollama_total_s": 39.376593323,
+        "model_load_s": 0.000809227,
+        "prompt_eval_s": 0.064873,
+        "generation_s": 39.207748,
+        "prompt_tokens": 8321,
+        "output_tokens": 1407,
+        "total_tokens": 9728,
+        "generation_tokens_per_s": 35.88576421170632,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4940,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 51,
+      "speaker": "User A",
+      "text": "If it's like today, no problem. Sunny and breezy—perfect walking weather!",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 51,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the supplement's purpose (calcium absorption or something else).",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENT_PURPOSE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "User B confirmed the purpose is calcium absorption. Clarifying the exact reason."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "WEATHER_COMMENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 51",
+          "ground_truth_question": "Casual weather comment; no query needed."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 51,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the supplement's purpose (calcium absorption or something else).",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SUPPLEMENT_PURPOSE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "User B confirmed the purpose is calcium absorption. Clarifying the exact reason."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 71.43845513300039,
+        "ollama_total_s": 71.437303984,
+        "model_load_s": 0.000793555,
+        "prompt_eval_s": 0.124722,
+        "generation_s": 71.202992,
+        "prompt_tokens": 8359,
+        "output_tokens": 2683,
+        "total_tokens": 11042,
+        "generation_tokens_per_s": 37.681000820864384,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 10377,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 52,
+      "speaker": "User B",
+      "text": "Glad to hear it. Did you wear your sun hat and comfortable shoes?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 52,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the next walk's details, which is a missing context for protocol resolution.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "NEXT_WALK_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "User B confirmed the next walk details. Please provide the specific distance or route."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 52,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the next walk's details, which is a missing context for protocol resolution.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "NEXT_WALK_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "User B confirmed the next walk details. Please provide the specific distance or route."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 46.544629238007474,
+        "ollama_total_s": 46.543538521,
+        "model_load_s": 0.000782452,
+        "prompt_eval_s": 0.161444,
+        "generation_s": 46.348729,
+        "prompt_tokens": 8395,
+        "output_tokens": 1767,
+        "total_tokens": 10162,
+        "generation_tokens_per_s": 38.12402277525237,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5728,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 53,
+      "speaker": "User A",
+      "text": "Yes, I remembered this time. I even put on sunscreen before I left the house.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 53,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned their next walk, which is a context for protocol. The walking distance and path details are missing.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "WALKING_DISTANCE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm walking distance and path details for protocol."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "WALKING_GEAR",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 53",
+          "ground_truth_question": "Query for detailed list of walking gear (hat, shoes, sunscreen) used by Olga during activity."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 53,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned their next walk, which is a context for protocol. The walking distance and path details are missing.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "WALKING_DISTANCE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm walking distance and path details for protocol."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 26.37938985900837,
+        "ollama_total_s": 26.378142097,
+        "model_load_s": 0.000832652,
+        "prompt_eval_s": 0.06971,
+        "generation_s": 26.221718,
+        "prompt_tokens": 8433,
+        "output_tokens": 986,
+        "total_tokens": 9419,
+        "generation_tokens_per_s": 37.60241796513867,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2851,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 54,
+      "speaker": "User B",
+      "text": "That's ideal—protection is key. Is there anything else you wanted to discuss or clarify?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 35.34599991099094,
+        "ollama_total_s": 35.344873003,
+        "model_load_s": 0.000786109,
+        "prompt_eval_s": 0.286229,
+        "generation_s": 34.845262,
+        "prompt_tokens": 8473,
+        "output_tokens": 1401,
+        "total_tokens": 9874,
+        "generation_tokens_per_s": 40.2063270467015,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4751,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 55,
+      "speaker": "User A",
+      "text": "No, that's all for today. Thanks for listening and for all your advice, Doctor.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 338.77007619400683,
+        "ollama_total_s": 338.749752955,
+        "model_load_s": 0.000994372,
+        "prompt_eval_s": 0.094477,
+        "generation_s": 338.574175,
+        "prompt_tokens": 8512,
+        "output_tokens": 12288,
+        "total_tokens": 20800,
+        "generation_tokens_per_s": 36.29337648094394,
+        "json_parse_ok": false,
+        "thinking_returned": true,
+        "thinking_chars": 49466,
+        "hit_num_predict_limit": true,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 56,
+      "speaker": "User B",
+      "text": "You're very welcome, Olga. I'll see you at the next follow-up, or sooner if anything changes.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 56,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned completing a stroll, but the assistant needs to know if there's more to track progress or adjust exercises.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "EXERCISE_TRACKING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if there's a specific exercise plan or activity mentioned next."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 56,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned completing a stroll, but the assistant needs to know if there's more to track progress or adjust exercises.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "EXERCISE_TRACKING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if there's a specific exercise plan or activity mentioned next."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.260609022006975,
+        "ollama_total_s": 18.259510406,
+        "model_load_s": 0.000821628,
+        "prompt_eval_s": 0.113325,
+        "generation_s": 17.613733,
+        "prompt_tokens": 8556,
+        "output_tokens": 669,
+        "total_tokens": 9225,
+        "generation_tokens_per_s": 37.98172709896306,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1504,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 57,
+      "speaker": "User A",
+      "text": "Sounds good. Have a good afternoon!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.906279107002774,
+        "ollama_total_s": 14.905185511,
+        "model_load_s": 0.000862086,
+        "prompt_eval_s": 0.115829,
+        "generation_s": 14.734981,
+        "prompt_tokens": 8584,
+        "output_tokens": 530,
+        "total_tokens": 9114,
+        "generation_tokens_per_s": 35.96882819190605,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1552,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 58,
+      "speaker": "User B",
+      "text": "You too. Enjoy your garden and your book!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 58,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about her sun hat and sunscreen, which is a missing context about her health practices.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "HEALTH_HIGHLIGHTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if she's scheduling a follow-up with her physician about her health progress."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 58,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about her sun hat and sunscreen, which is a missing context about her health practices.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "HEALTH_HIGHLIGHTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if she's scheduling a follow-up with her physician about her health progress."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.096539136997308,
+        "ollama_total_s": 20.095394036,
+        "model_load_s": 0.005655043,
+        "prompt_eval_s": 0.149965,
+        "generation_s": 19.900198,
+        "prompt_tokens": 8614,
+        "output_tokens": 732,
+        "total_tokens": 9346,
+        "generation_tokens_per_s": 36.78355361087362,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1991,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}

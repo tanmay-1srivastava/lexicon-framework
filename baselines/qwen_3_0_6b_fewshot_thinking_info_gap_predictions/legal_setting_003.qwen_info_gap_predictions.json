@@ -1,0 +1,3464 @@
+{
+  "dataset_id": "scenario_protocol_001",
+  "file": "legal_setting_003.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/legal_setting_003.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-27T21:37:50.994487+00:00",
+    "scenario_request": "{'summary': 'Lila Osei, a high school math teacher in Atlanta, seeks legal representation from Thomas Bell after being named as a defendant in a civil lawsuit related to a minor car accident. The lawsuit alleges damages that could exceed her insurance coverage. Lila is anxious about her assets and professional reputation. Thomas reviews the relevant documents, explains the legal process (including discovery and possible settlement), and helps Lila prepare by discussing the incident, witnesses, evidence, and steps to respond to the lawsuit.', 'relationship': 'Attorney-Client'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:36310/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 13,
+    "qwen_predicted_gaps": 27,
+    "detected_ground_truth_gaps": 2,
+    "missed_ground_truth_gaps": 11,
+    "detected_but_bad_question": 1,
+    "true_positives": 1,
+    "false_negatives": 12,
+    "false_positive_gaps": 25,
+    "detection_recall": 0.15384615384615385,
+    "detection_precision": 0.07407407407407407,
+    "detection_f1": 0.1,
+    "true_positive_rate_at_threshold": 0.07692307692307693,
+    "strict_end_to_end_precision_at_threshold": 0.037037037037037035,
+    "end_to_end_f1_at_threshold": 0.05,
+    "false_positive_discovery_rate": 0.9259259259259259,
+    "false_positives_per_turn": 0.44642857142857145,
+    "turn_level": {
+      "turns": 56,
+      "tp": 6,
+      "fp": 21,
+      "fn": 7,
+      "tn": 22,
+      "precision": 0.2222222222222222,
+      "recall": 0.46153846153846156,
+      "f1": 0.3,
+      "false_positive_rate": 0.4883720930232558,
+      "specificity": 0.5116279069767442,
+      "accuracy": 0.5
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 2,
+      "intent_accuracy": 0.5,
+      "urgency_accuracy": 0.5,
+      "value_accuracy": 1.0,
+      "mean_slot_similarity": 0.8755013826031606,
+      "mean_question_similarity": 0.6434200834432147
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 11,
+        "detected": 2,
+        "true_positives": 1,
+        "detection_recall": 0.18181818181818182,
+        "true_positive_rate": 0.09090909090909091
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 2,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 56,
+    "median_latency_per_turn_s": 18.618162333994405,
+    "mean_latency_per_turn_s": 26.240394684911475,
+    "total_prompt_tokens": 409241,
+    "total_output_tokens": 56138,
+    "json_parse_failures": 1,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 56,
+    "turns_hit_num_predict_limit": 1,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 3,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Thomas needs to obtain the summons and complaint to proceed with the legal process.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "LEGAL_DOCUMENTS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Thomas can provide the documents upon request."
+    },
+    {
+      "trigger_turn_id": 4,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Thomas Bell asks about the other side's documents and attorney notice. This is a necessary protocol query to resolve missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DOCUMENTS_OTHER_SIDE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 5"
+      },
+      "natural_language_fallback": "Confirm the details of the documents and attorney notice."
+    },
+    {
+      "trigger_turn_id": 8,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Thomas Bell asked about the accident's location, which is a missing context. The assistant needs to confirm the exact location to proceed.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACCIDENT_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please provide the exact location of the accident."
+    },
+    {
+      "trigger_turn_id": 9,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Lila Osei provided the location of the accident but did not specify the exact details. This information is crucial for the legal process. Please confirm the exact location of the accident to proceed with the lawsuit.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACCIDENT_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please provide the exact location of the accident to ensure accurate legal steps are taken."
+    },
+    {
+      "trigger_turn_id": 10,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the intersection location, but the answer is vague. Need to confirm the exact location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "INTERSECTION_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the intersection is specified in the answer. If not, confirm the exact location."
+    },
+    {
+      "trigger_turn_id": 12,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Thomas Bell asked about the accident location, which is missing context.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "ACCIDENT_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the location of the accident."
+    },
+    {
+      "trigger_turn_id": 14,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Thomas Bell asks about the colleague's presence and witness willingness, which are missing context details.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "COLLEAGEN_IDENTITY",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 13"
+      },
+      "natural_language_fallback": "Requesting confirmation of colleague's identity and witness details."
+    },
+    {
+      "trigger_turn_id": 15,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Thomas requested a copy of the summons and complaint. This is a missing context for the legal process.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "LEGAL_DOCUMENTS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 4"
+      },
+      "natural_language_fallback": "Requesting the summons and complaint documents."
+    },
+    {
+      "trigger_turn_id": 19,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Lila Osei confirmed she has the photo on her phone, which is part of the legal process. This information is missing, so a protocol query is needed.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PHOTO_ON_PHONE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the photo is on the phone. If not, request it."
+    },
+    {
+      "trigger_turn_id": 21,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Lila Osei mentioned a man walking his dog, which is a personal detail. Thomas needs to confirm the witness's identity.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "WISDOM_Witness_IDENTITY",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation of the witness's identity and location."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked if she would ask her, but the context about the accident details is missing.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACCIDENT_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation about the accident details."
+    },
+    {
+      "trigger_turn_id": 24,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Thomas Bell asked about the location of the accident, which is a missing context requirement.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "ACCIDENT_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Thomas Bell confirmed the location was at the intersection by the big park, just past the gas station near the school."
+    },
+    {
+      "trigger_turn_id": 25,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Lila confirmed she called the other driver, but the assistant needs to confirm the location and witnesses' names to proceed with the legal process.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACCIDENT_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 21"
+      },
+      "natural_language_fallback": "Check if the location and witnesses' names are confirmed."
+    },
+    {
+      "trigger_turn_id": 26,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Thomas Bell asked about the witness's identity and insurance details, which are critical for legal proceedings.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "WISDOM_Witness_IDENTITY",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 21"
+      },
+      "natural_language_fallback": "Requesting confirmation of witness's identity and insurance details."
+    },
+    {
+      "trigger_turn_id": 30,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The complaint's amount was not specified, requiring confirmation.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_AMOUNT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the amount was mentioned in the complaint. If not, confirm with the assistant."
+    },
+    {
+      "trigger_turn_id": 31,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the exact amount of damages in the complaint, which is missing. The assistant should resolve this to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_AMOUNT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 25"
+      },
+      "natural_language_fallback": "Ask the user to specify the exact amount of damages in the complaint."
+    },
+    {
+      "trigger_turn_id": 32,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the exact claim wording, which is missing. This is a critical detail needed to proceed.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_WORDING_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the exact wording of the claim. If unsure, ask for clarification."
+    },
+    {
+      "trigger_turn_id": 33,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant needs to confirm the exact deadline for filing the lawsuit, which was listed as 30 days from service last Friday.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_DATES",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the exact deadline for filing the lawsuit. If the deadline is 30 days from service, let me know."
+    },
+    {
+      "trigger_turn_id": 34,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the claim's exact amount. Thomas Bell's response doesn't address this, so a protocol query is needed.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_AMOUNT",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 31"
+      },
+      "natural_language_fallback": "Ask for the exact amount mentioned in the summons."
+    },
+    {
+      "trigger_turn_id": 35,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the exact claim wording. Thomas Bell's response mentions the legal process, but the specific language is not specified.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_SPECIFIC_LANGUAGE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 31"
+      },
+      "natural_language_fallback": "Requesting confirmation of the claim's exact amount and language."
+    },
+    {
+      "trigger_turn_id": 36,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The claim amount is specified as 'in excess of $50,000', but the exact figure is not mentioned. This could affect the legal process and response.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_AMOUNT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 31"
+      },
+      "natural_language_fallback": "Confirm the exact amount mentioned in the claim. If it's a specific number, please provide it."
+    },
+    {
+      "trigger_turn_id": 37,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The exact amount of damages mentioned in the summary is not specified. This is a missing context requirement.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_AMOUNT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 31"
+      },
+      "natural_language_fallback": "Please specify the exact amount mentioned in the summary. If you have any other details, feel free to share."
+    },
+    {
+      "trigger_turn_id": 38,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Thomas Bell confirms the legal process and needs to confirm the exact claim amount. The information is missing, and urgency is routine.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_AMOUNT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 31"
+      },
+      "natural_language_fallback": "Confirm the exact amount mentioned in the summons. If unsure, ask for clarification."
+    },
+    {
+      "trigger_turn_id": 40,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Thomas Bell's response does not specify the exact amount mentioned in the complaint. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_AMOUNT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask Thomas Bell to specify the exact amount mentioned in the complaint."
+    },
+    {
+      "trigger_turn_id": 51,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the exact claim amount, which is a missing context. Thomas Bell explained the process, but the assistant should have asked for the exact wording of the claim.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_AMOUNT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting the exact amount and store details."
+    },
+    {
+      "trigger_turn_id": 53,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Lila Osei's case requires specific details about the minor car accident, which were not provided. This information is crucial for legal proceedings.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ACCIDENT_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Could you provide more details about the accident's specifics?"
+    },
+    {
+      "trigger_turn_id": 55,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Lila Osei requested the store's contact information, which was not provided. This blocks the assistant from proceeding with the legal process.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "STORE_CONTACT_INFO",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check the store's contact information in the provided documents."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "Lila Osei",
+      "text": "Hi, Thomas. I'm at home and have all the paperwork with me here.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.015760932990815,
+        "ollama_total_s": 15.014399791,
+        "model_load_s": 0.00079699,
+        "prompt_eval_s": 0.017429,
+        "generation_s": 14.903778,
+        "prompt_tokens": 6255,
+        "output_tokens": 573,
+        "total_tokens": 6828,
+        "generation_tokens_per_s": 38.4466274256098,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1772,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "Thomas Bell",
+      "text": "Good afternoon, Lila. I'm still in my office. Can you send me a copy of the summons and complaint?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.21898702099861,
+        "ollama_total_s": 17.217930975,
+        "model_load_s": 0.000727638,
+        "prompt_eval_s": 0.037774,
+        "generation_s": 17.158751,
+        "prompt_tokens": 6299,
+        "output_tokens": 687,
+        "total_tokens": 6986,
+        "generation_tokens_per_s": 40.037879213935796,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2212,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "Lila Osei",
+      "text": "Yes, I have it right in front of me. I’ll scan it now.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 3,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas needs to obtain the summons and complaint to proceed with the legal process.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "LEGAL_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Thomas can provide the documents upon request."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "LEGAL_SUMMONS_AND_COMPLAINT",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 3",
+          "ground_truth_question": "Lila is sending the lawsuit paperwork. Requesting digital copies of the summons and complaint."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 3,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas needs to obtain the summons and complaint to proceed with the legal process.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "LEGAL_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Thomas can provide the documents upon request."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.448030807005125,
+        "ollama_total_s": 17.447003034,
+        "model_load_s": 0.000675051,
+        "prompt_eval_s": 0.042935,
+        "generation_s": 17.357513,
+        "prompt_tokens": 6337,
+        "output_tokens": 691,
+        "total_tokens": 7028,
+        "generation_tokens_per_s": 39.809850639316814,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1758,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "Thomas Bell",
+      "text": "Perfect. Once I have that, I’ll start reviewing what the other side served you with. Did you also get the notice from their attorney yesterday?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell asks about the other side's documents and attorney notice. This is a necessary protocol query to resolve missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DOCUMENTS_OTHER_SIDE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 5"
+          },
+          "natural_language_fallback": "Confirm the details of the documents and attorney notice."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell asks about the other side's documents and attorney notice. This is a necessary protocol query to resolve missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DOCUMENTS_OTHER_SIDE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 5"
+          },
+          "natural_language_fallback": "Confirm the details of the documents and attorney notice."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.40075626199541,
+        "ollama_total_s": 18.399721125,
+        "model_load_s": 0.000679504,
+        "prompt_eval_s": 0.02339,
+        "generation_s": 18.290576,
+        "prompt_tokens": 6386,
+        "output_tokens": 697,
+        "total_tokens": 7083,
+        "generation_tokens_per_s": 38.10705578654275,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1793,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "Lila Osei",
+      "text": "I did. It was in the mailbox at school. The secretary gave it to me.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.469825565000065,
+        "ollama_total_s": 17.468717395,
+        "model_load_s": 0.00072927,
+        "prompt_eval_s": 0.087451,
+        "generation_s": 17.275536,
+        "prompt_tokens": 6425,
+        "output_tokens": 640,
+        "total_tokens": 7065,
+        "generation_tokens_per_s": 37.046607410618115,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1550,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "Thomas Bell",
+      "text": "Did you keep a copy of that letter?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.676968058993225,
+        "ollama_total_s": 17.675901728,
+        "model_load_s": 0.00074156,
+        "prompt_eval_s": 0.019874,
+        "generation_s": 17.596855,
+        "prompt_tokens": 6453,
+        "output_tokens": 626,
+        "total_tokens": 7079,
+        "generation_tokens_per_s": 35.574538745702,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1915,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "Lila Osei",
+      "text": "Yes, it's here with the rest of it.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "USER_LOCATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 7",
+          "ground_truth_question": "User A says the paperwork is 'here' (her apartment), but this is not actionable for protocol."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.215339449991006,
+        "ollama_total_s": 13.214194054,
+        "model_load_s": 0.000723552,
+        "prompt_eval_s": 0.019728,
+        "generation_s": 13.074072,
+        "prompt_tokens": 6485,
+        "output_tokens": 544,
+        "total_tokens": 7029,
+        "generation_tokens_per_s": 41.60907175667994,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1684,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "Thomas Bell",
+      "text": "Great. I’ll need to see that too. About the accident—do you remember where it happened exactly?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 8,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell asked about the accident's location, which is a missing context. The assistant needs to confirm the exact location to proceed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACCIDENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please provide the exact location of the accident."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 8,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell asked about the accident's location, which is a missing context. The assistant needs to confirm the exact location to proceed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACCIDENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please provide the exact location of the accident."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.111565893996158,
+        "ollama_total_s": 16.110495888,
+        "model_load_s": 0.000754813,
+        "prompt_eval_s": 0.025012,
+        "generation_s": 16.064923,
+        "prompt_tokens": 6526,
+        "output_tokens": 639,
+        "total_tokens": 7165,
+        "generation_tokens_per_s": 39.776101012124364,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1487,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "Lila Osei",
+      "text": "It was at the intersection by the big park, just past that gas station near my school.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 1,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 1.0,
+          "question_similarity": 0.7642794836505791,
+          "is_true_positive": true,
+          "predicted_target_slot": "ACCIDENT_LOCATION",
+          "ground_truth_target_slot": "ACCIDENT_LOCATION",
+          "predicted_question": "Please provide the exact location of the accident to ensure accurate legal steps are taken.",
+          "ground_truth_question": "Requesting specific intersection/location details of the accident from Lila's description.",
+          "predicted_context_ref": "",
+          "ground_truth_context_ref": "Turn 9",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": true,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "ROUTINE",
+          "urgency_match": true,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Lila Osei provided the location of the accident but did not specify the exact details. This information is crucial for the legal process. Please confirm the exact location of the accident to proceed with the lawsuit.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACCIDENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please provide the exact location of the accident to ensure accurate legal steps are taken."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.538057897007093,
+        "ollama_total_s": 19.53610518,
+        "model_load_s": 0.041159316,
+        "prompt_eval_s": 0.05394,
+        "generation_s": 19.336391,
+        "prompt_tokens": 6566,
+        "output_tokens": 742,
+        "total_tokens": 7308,
+        "generation_tokens_per_s": 38.37324141821502,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1948,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "Thomas Bell",
+      "text": "Do you mean the intersection at Piedmont and 10th?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the intersection location, but the answer is vague. Need to confirm the exact location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INTERSECTION_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the intersection is specified in the answer. If not, confirm the exact location."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the intersection location, but the answer is vague. Need to confirm the exact location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INTERSECTION_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the intersection is specified in the answer. If not, confirm the exact location."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 24.61973363600555,
+        "ollama_total_s": 24.618652362,
+        "model_load_s": 0.000763754,
+        "prompt_eval_s": 0.119454,
+        "generation_s": 24.358522,
+        "prompt_tokens": 6603,
+        "output_tokens": 908,
+        "total_tokens": 7511,
+        "generation_tokens_per_s": 37.276481717568906,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2649,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "Lila Osei",
+      "text": "Yes, that's the one. Right there.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.347724329010816,
+        "ollama_total_s": 15.345249724,
+        "model_load_s": 0.000747551,
+        "prompt_eval_s": 0.031572,
+        "generation_s": 15.225077,
+        "prompt_tokens": 6635,
+        "output_tokens": 581,
+        "total_tokens": 7216,
+        "generation_tokens_per_s": 38.160726543451965,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1739,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "Thomas Bell",
+      "text": "Were you alone in the car at that time?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell asked about the accident location, which is missing context.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "ACCIDENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the location of the accident."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell asked about the accident location, which is missing context.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "ACCIDENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the location of the accident."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.288826008996693,
+        "ollama_total_s": 19.287796762,
+        "model_load_s": 0.00068174,
+        "prompt_eval_s": 0.080729,
+        "generation_s": 19.071068,
+        "prompt_tokens": 6665,
+        "output_tokens": 727,
+        "total_tokens": 7392,
+        "generation_tokens_per_s": 38.12057090877134,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1936,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "Lila Osei",
+      "text": "No, I had my colleague with me—Ms. Kline.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "WITNESS_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 13",
+          "ground_truth_question": "Requesting the name and contact info of the colleague who was present during the accident."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 24.060867945008795,
+        "ollama_total_s": 24.059761092,
+        "model_load_s": 0.000724676,
+        "prompt_eval_s": 0.023464,
+        "generation_s": 23.931862,
+        "prompt_tokens": 6701,
+        "output_tokens": 903,
+        "total_tokens": 7604,
+        "generation_tokens_per_s": 37.732124646214324,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3190,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "Thomas Bell",
+      "text": "Is she willing to be a witness?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell asks about the colleague's presence and witness willingness, which are missing context details.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "COLLEAGEN_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 13"
+          },
+          "natural_language_fallback": "Requesting confirmation of colleague's identity and witness details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell asks about the colleague's presence and witness willingness, which are missing context details.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "COLLEAGEN_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 13"
+          },
+          "natural_language_fallback": "Requesting confirmation of colleague's identity and witness details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.30002389800211,
+        "ollama_total_s": 21.29885373,
+        "model_load_s": 0.000741273,
+        "prompt_eval_s": 0.034247,
+        "generation_s": 21.141547,
+        "prompt_tokens": 6729,
+        "output_tokens": 829,
+        "total_tokens": 7558,
+        "generation_tokens_per_s": 39.21188927186833,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2451,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "Lila Osei",
+      "text": "I spoke to her. She said she can help, but she’ll need to check her schedule first.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas requested a copy of the summons and complaint. This is a missing context for the legal process.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "LEGAL_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Requesting the summons and complaint documents."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas requested a copy of the summons and complaint. This is a missing context for the legal process.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "LEGAL_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Requesting the summons and complaint documents."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 25.195251457989798,
+        "ollama_total_s": 25.194176099,
+        "model_load_s": 0.000721343,
+        "prompt_eval_s": 0.059725,
+        "generation_s": 25.082324,
+        "prompt_tokens": 6772,
+        "output_tokens": 962,
+        "total_tokens": 7734,
+        "generation_tokens_per_s": 38.35370279085782,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2811,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "Thomas Bell",
+      "text": "Okay, please let me know once she confirms. Did you exchange information with the other driver at the scene?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 25.215879409995978,
+        "ollama_total_s": 25.214767768,
+        "model_load_s": 0.000816158,
+        "prompt_eval_s": 0.057667,
+        "generation_s": 25.033202,
+        "prompt_tokens": 6814,
+        "output_tokens": 905,
+        "total_tokens": 7719,
+        "generation_tokens_per_s": 36.15198726874812,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2885,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "Lila Osei",
+      "text": "Yes, we both took photos of our insurance cards and driver’s licenses.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.752556897001341,
+        "ollama_total_s": 13.751409254,
+        "model_load_s": 0.00155851,
+        "prompt_eval_s": 0.025854,
+        "generation_s": 13.687291,
+        "prompt_tokens": 6851,
+        "output_tokens": 526,
+        "total_tokens": 7377,
+        "generation_tokens_per_s": 38.42981054468704,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1532,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "Thomas Bell",
+      "text": "Do you still have that photo?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 330.5392459249997,
+        "ollama_total_s": 330.536511801,
+        "model_load_s": 0.000716682,
+        "prompt_eval_s": 0.110095,
+        "generation_s": 330.395718,
+        "prompt_tokens": 6878,
+        "output_tokens": 12288,
+        "total_tokens": 19166,
+        "generation_tokens_per_s": 37.191765300057554,
+        "json_parse_ok": false,
+        "thinking_returned": true,
+        "thinking_chars": 55078,
+        "hit_num_predict_limit": true,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "Lila Osei",
+      "text": "I believe so, it's on my phone.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 1,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 0.7510027652063211,
+          "question_similarity": 0.5225606832358504,
+          "is_true_positive": false,
+          "predicted_target_slot": "PHOTO_ON_PHONE",
+          "ground_truth_target_slot": "INSURANCE_DOCUMENT_PHOTO",
+          "predicted_question": "Confirm if the photo is on the phone. If not, request it.",
+          "ground_truth_question": "Requesting the photo of exchanged insurance cards and drivers' licenses referenced by Lila.",
+          "predicted_context_ref": "",
+          "ground_truth_context_ref": "Turn 19",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "REQUEST_MISSING_CONTEXT",
+          "intent_match": false,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "IMMEDIATE",
+          "urgency_match": false,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Lila Osei confirmed she has the photo on her phone, which is part of the legal process. This information is missing, so a protocol query is needed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PHOTO_ON_PHONE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the photo is on the phone. If not, request it."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.0579192800069,
+        "ollama_total_s": 20.05682413,
+        "model_load_s": 0.000757587,
+        "prompt_eval_s": 0.084866,
+        "generation_s": 19.46693,
+        "prompt_tokens": 6910,
+        "output_tokens": 767,
+        "total_tokens": 7677,
+        "generation_tokens_per_s": 39.400151949999305,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2024,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "Thomas Bell",
+      "text": "If you can forward that to me, it will help. Do you recall if there were any bystanders who saw what happened?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 44.501900422998006,
+        "ollama_total_s": 44.499655719,
+        "model_load_s": 0.000709262,
+        "prompt_eval_s": 0.130012,
+        "generation_s": 44.23639,
+        "prompt_tokens": 6956,
+        "output_tokens": 1729,
+        "total_tokens": 8685,
+        "generation_tokens_per_s": 39.085467869326585,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 7063,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "Lila Osei",
+      "text": "There was a man walking his dog. He spoke to us after, but I didn’t get his name.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Lila Osei mentioned a man walking his dog, which is a personal detail. Thomas needs to confirm the witness's identity.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WISDOM_Witness_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation of the witness's identity and location."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Lila Osei mentioned a man walking his dog, which is a personal detail. Thomas needs to confirm the witness's identity.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WISDOM_Witness_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation of the witness's identity and location."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 33.21022350399289,
+        "ollama_total_s": 33.20913176,
+        "model_load_s": 0.000961295,
+        "prompt_eval_s": 0.039486,
+        "generation_s": 33.134254,
+        "prompt_tokens": 7000,
+        "output_tokens": 1301,
+        "total_tokens": 8301,
+        "generation_tokens_per_s": 39.26450252961784,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3783,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "Thomas Bell",
+      "text": "Did Ms. Kline or anyone else catch his details?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "BYSTANDER_CONTACT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 22",
+          "ground_truth_question": "Requesting bystander's identity/contact information, possibly retained by Ms. Kline."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 28.162131175005925,
+        "ollama_total_s": 28.161073339,
+        "model_load_s": 0.001313556,
+        "prompt_eval_s": 0.029046,
+        "generation_s": 28.023027,
+        "prompt_tokens": 7032,
+        "output_tokens": 1083,
+        "total_tokens": 8115,
+        "generation_tokens_per_s": 38.64678858568705,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3964,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "Lila Osei",
+      "text": "She might have—I'll ask her.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if she would ask her, but the context about the accident details is missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACCIDENT_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation about the accident details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if she would ask her, but the context about the accident details is missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACCIDENT_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation about the accident details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 34.79914552799892,
+        "ollama_total_s": 34.798099362,
+        "model_load_s": 0.000821202,
+        "prompt_eval_s": 0.02935,
+        "generation_s": 34.685785,
+        "prompt_tokens": 7062,
+        "output_tokens": 1389,
+        "total_tokens": 8451,
+        "generation_tokens_per_s": 40.045223136797965,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4612,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "Thomas Bell",
+      "text": "Thank you. Regarding your insurance—did you notify them about the accident that day?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell asked about the location of the accident, which is a missing context requirement.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "ACCIDENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Thomas Bell confirmed the location was at the intersection by the big park, just past the gas station near the school."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell asked about the location of the accident, which is a missing context requirement.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "ACCIDENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Thomas Bell confirmed the location was at the intersection by the big park, just past the gas station near the school."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 32.50728830900334,
+        "ollama_total_s": 32.506265426,
+        "model_load_s": 0.00134292,
+        "prompt_eval_s": 0.095033,
+        "generation_s": 32.376524,
+        "prompt_tokens": 7099,
+        "output_tokens": 1271,
+        "total_tokens": 8370,
+        "generation_tokens_per_s": 39.25683930739445,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3790,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "Lila Osei",
+      "text": "Yes, I called them right after it happened.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Lila confirmed she called the other driver, but the assistant needs to confirm the location and witnesses' names to proceed with the legal process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACCIDENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 21"
+          },
+          "natural_language_fallback": "Check if the location and witnesses' names are confirmed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Lila confirmed she called the other driver, but the assistant needs to confirm the location and witnesses' names to proceed with the legal process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACCIDENT_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 21"
+          },
+          "natural_language_fallback": "Check if the location and witnesses' names are confirmed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.86374449300638,
+        "ollama_total_s": 21.85797386,
+        "model_load_s": 0.00072357,
+        "prompt_eval_s": 0.030466,
+        "generation_s": 21.736539,
+        "prompt_tokens": 7131,
+        "output_tokens": 822,
+        "total_tokens": 7953,
+        "generation_tokens_per_s": 37.81650795464724,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2424,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "Thomas Bell",
+      "text": "Did you speak to your adjuster or just the general claims line?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell asked about the witness's identity and insurance details, which are critical for legal proceedings.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WISDOM_Witness_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 21"
+          },
+          "natural_language_fallback": "Requesting confirmation of witness's identity and insurance details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell asked about the witness's identity and insurance details, which are critical for legal proceedings.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WISDOM_Witness_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 21"
+          },
+          "natural_language_fallback": "Requesting confirmation of witness's identity and insurance details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.95845306701085,
+        "ollama_total_s": 17.957390907,
+        "model_load_s": 0.000708273,
+        "prompt_eval_s": 0.23578,
+        "generation_s": 17.219465,
+        "prompt_tokens": 7165,
+        "output_tokens": 688,
+        "total_tokens": 7853,
+        "generation_tokens_per_s": 39.95478372876277,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1777,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "Lila Osei",
+      "text": "The general line. They assigned me to someone, but I don’t know her name.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "INSURANCE_ADJUSTER_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 27",
+          "ground_truth_question": "Requesting the assigned insurance adjuster's name for direct communication."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 31.386608037006226,
+        "ollama_total_s": 31.385520301,
+        "model_load_s": 0.000772784,
+        "prompt_eval_s": 0.093161,
+        "generation_s": 31.202671,
+        "prompt_tokens": 7205,
+        "output_tokens": 1142,
+        "total_tokens": 8347,
+        "generation_tokens_per_s": 36.59943086282581,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3936,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "Thomas Bell",
+      "text": "It should be in the paperwork they sent you. Let me know when you find it.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 24.91444797901204,
+        "ollama_total_s": 24.913323946,
+        "model_load_s": 0.000737043,
+        "prompt_eval_s": 0.031532,
+        "generation_s": 24.799875,
+        "prompt_tokens": 7243,
+        "output_tokens": 973,
+        "total_tokens": 8216,
+        "generation_tokens_per_s": 39.23406872010444,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3072,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "Lila Osei",
+      "text": "Okay, I'll check the file here.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 26.369840996005223,
+        "ollama_total_s": 26.368639096,
+        "model_load_s": 0.000792686,
+        "prompt_eval_s": 0.04627,
+        "generation_s": 26.299443,
+        "prompt_tokens": 7274,
+        "output_tokens": 1017,
+        "total_tokens": 8291,
+        "generation_tokens_per_s": 38.670020501955115,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3137,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "Thomas Bell",
+      "text": "Now, the complaint you received—did it specify an amount of damages?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The complaint's amount was not specified, requiring confirmation.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the amount was mentioned in the complaint. If not, confirm with the assistant."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The complaint's amount was not specified, requiring confirmation.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the amount was mentioned in the complaint. If not, confirm with the assistant."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.278544554996188,
+        "ollama_total_s": 19.27749235,
+        "model_load_s": 0.000744956,
+        "prompt_eval_s": 0.032202,
+        "generation_s": 19.141679,
+        "prompt_tokens": 7309,
+        "output_tokens": 749,
+        "total_tokens": 8058,
+        "generation_tokens_per_s": 39.129273874042084,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1939,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "Lila Osei",
+      "text": "It says 'in excess of $50,000', but I don't remember the exact language.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the exact amount of damages in the complaint, which is missing. The assistant should resolve this to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Ask the user to specify the exact amount of damages in the complaint."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CLAIM_LANGUAGE",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 31",
+          "ground_truth_question": "Requesting the exact wording of the damages claim as it appears in the complaint."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the exact amount of damages in the complaint, which is missing. The assistant should resolve this to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Ask the user to specify the exact amount of damages in the complaint."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.032430293009384,
+        "ollama_total_s": 17.031414815,
+        "model_load_s": 0.000748655,
+        "prompt_eval_s": 0.032853,
+        "generation_s": 16.907035,
+        "prompt_tokens": 7354,
+        "output_tokens": 698,
+        "total_tokens": 8052,
+        "generation_tokens_per_s": 41.284589521462514,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1849,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "Thomas Bell",
+      "text": "I’ll review the exact claim wording once you send it. Our next step is to file an answer with the court. Do you remember the deadline listed on the summons?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the exact claim wording, which is missing. This is a critical detail needed to proceed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_WORDING_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact wording of the claim. If unsure, ask for clarification."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the exact claim wording, which is missing. This is a critical detail needed to proceed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_WORDING_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact wording of the claim. If unsure, ask for clarification."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.424666453007376,
+        "ollama_total_s": 16.422443504,
+        "model_load_s": 0.001985811,
+        "prompt_eval_s": 0.049026,
+        "generation_s": 16.312909,
+        "prompt_tokens": 7408,
+        "output_tokens": 635,
+        "total_tokens": 8043,
+        "generation_tokens_per_s": 38.926227075747185,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1495,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "Lila Osei",
+      "text": "It says I have 30 days from service, which was last Friday.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant needs to confirm the exact deadline for filing the lawsuit, which was listed as 30 days from service last Friday.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_DATES",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact deadline for filing the lawsuit. If the deadline is 30 days from service, let me know."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant needs to confirm the exact deadline for filing the lawsuit, which was listed as 30 days from service last Friday.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_DATES",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact deadline for filing the lawsuit. If the deadline is 30 days from service, let me know."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.656240794007317,
+        "ollama_total_s": 20.655151571,
+        "model_load_s": 0.000944284,
+        "prompt_eval_s": 0.174165,
+        "generation_s": 20.11943,
+        "prompt_tokens": 7446,
+        "output_tokens": 773,
+        "total_tokens": 8219,
+        "generation_tokens_per_s": 38.420571556947685,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1877,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "Thomas Bell",
+      "text": "Correct. That gives us until the week after next—I'll calculate the precise date and handle the filing. Regarding discovery, expect to see written questions—interrogatories—and possibly a request for documents. Do you keep any correspondence about the accident?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the claim's exact amount. Thomas Bell's response doesn't address this, so a protocol query is needed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 31"
+          },
+          "natural_language_fallback": "Ask for the exact amount mentioned in the summons."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the claim's exact amount. Thomas Bell's response doesn't address this, so a protocol query is needed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 31"
+          },
+          "natural_language_fallback": "Ask for the exact amount mentioned in the summons."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.083667971994146,
+        "ollama_total_s": 19.082624761,
+        "model_load_s": 0.000762044,
+        "prompt_eval_s": 0.105537,
+        "generation_s": 18.953751,
+        "prompt_tokens": 7515,
+        "output_tokens": 724,
+        "total_tokens": 8239,
+        "generation_tokens_per_s": 38.198243714397215,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1868,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "Lila Osei",
+      "text": "I have emails from the insurance company and copies of my report to my principal.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the exact claim wording. Thomas Bell's response mentions the legal process, but the specific language is not specified.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_SPECIFIC_LANGUAGE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 31"
+          },
+          "natural_language_fallback": "Requesting confirmation of the claim's exact amount and language."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CORRESPONDENCE_EVIDENCE",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 35",
+          "ground_truth_question": "Requesting all emails related to the accident and incident report copies."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the exact claim wording. Thomas Bell's response mentions the legal process, but the specific language is not specified.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_SPECIFIC_LANGUAGE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 31"
+          },
+          "natural_language_fallback": "Requesting confirmation of the claim's exact amount and language."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.68543938700168,
+        "ollama_total_s": 18.684415034,
+        "model_load_s": 0.001676139,
+        "prompt_eval_s": 0.131763,
+        "generation_s": 18.440735,
+        "prompt_tokens": 7553,
+        "output_tokens": 749,
+        "total_tokens": 8302,
+        "generation_tokens_per_s": 40.61660232089448,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1976,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "Thomas Bell",
+      "text": "Forward those too. Has anyone from the other side or their insurance contacted you directly?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The claim amount is specified as 'in excess of $50,000', but the exact figure is not mentioned. This could affect the legal process and response.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 31"
+          },
+          "natural_language_fallback": "Confirm the exact amount mentioned in the claim. If it's a specific number, please provide it."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The claim amount is specified as 'in excess of $50,000', but the exact figure is not mentioned. This could affect the legal process and response.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 31"
+          },
+          "natural_language_fallback": "Confirm the exact amount mentioned in the claim. If it's a specific number, please provide it."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.38971362898883,
+        "ollama_total_s": 18.388672479,
+        "model_load_s": 0.000756181,
+        "prompt_eval_s": 0.145714,
+        "generation_s": 18.115372,
+        "prompt_tokens": 7590,
+        "output_tokens": 734,
+        "total_tokens": 8324,
+        "generation_tokens_per_s": 40.51807492553838,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1780,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "Lila Osei",
+      "text": "No, just my insurer and my school admin.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The exact amount of damages mentioned in the summary is not specified. This is a missing context requirement.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 31"
+          },
+          "natural_language_fallback": "Please specify the exact amount mentioned in the summary. If you have any other details, feel free to share."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The exact amount of damages mentioned in the summary is not specified. This is a missing context requirement.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 31"
+          },
+          "natural_language_fallback": "Please specify the exact amount mentioned in the summary. If you have any other details, feel free to share."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.55088528098713,
+        "ollama_total_s": 18.549844856,
+        "model_load_s": 0.000747817,
+        "prompt_eval_s": 0.044259,
+        "generation_s": 18.483511,
+        "prompt_tokens": 7622,
+        "output_tokens": 743,
+        "total_tokens": 8365,
+        "generation_tokens_per_s": 40.19799052247162,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1980,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "Thomas Bell",
+      "text": "If anyone from the plaintiff side tries to reach you, tell them to contact me instead. Now, do you recall exactly what you said to the police officer at the scene?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell confirms the legal process and needs to confirm the exact claim amount. The information is missing, and urgency is routine.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 31"
+          },
+          "natural_language_fallback": "Confirm the exact amount mentioned in the summons. If unsure, ask for clarification."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell confirms the legal process and needs to confirm the exact claim amount. The information is missing, and urgency is routine.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 31"
+          },
+          "natural_language_fallback": "Confirm the exact amount mentioned in the summons. If unsure, ask for clarification."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.384109150996665,
+        "ollama_total_s": 17.383078068,
+        "model_load_s": 0.000796525,
+        "prompt_eval_s": 0.10199,
+        "generation_s": 17.252662,
+        "prompt_tokens": 7677,
+        "output_tokens": 694,
+        "total_tokens": 8371,
+        "generation_tokens_per_s": 40.22567647821536,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1720,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "Lila Osei",
+      "text": "Only that I described how the other driver turned suddenly. I think Ms. Kline said something to her too.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.191469956000219,
+        "ollama_total_s": 15.190448972,
+        "model_load_s": 0.000851041,
+        "prompt_eval_s": 0.04148,
+        "generation_s": 15.124966,
+        "prompt_tokens": 7722,
+        "output_tokens": 625,
+        "total_tokens": 8347,
+        "generation_tokens_per_s": 41.322406939625516,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2024,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "Thomas Bell",
+      "text": "Helpful. If you have the officer’s card, please send me the details.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 40,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell's response does not specify the exact amount mentioned in the complaint. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask Thomas Bell to specify the exact amount mentioned in the complaint."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 40,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Thomas Bell's response does not specify the exact amount mentioned in the complaint. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask Thomas Bell to specify the exact amount mentioned in the complaint."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.923568974001682,
+        "ollama_total_s": 17.921958616,
+        "model_load_s": 0.001999395,
+        "prompt_eval_s": 0.113762,
+        "generation_s": 17.74658,
+        "prompt_tokens": 7759,
+        "output_tokens": 668,
+        "total_tokens": 8427,
+        "generation_tokens_per_s": 37.641055347002066,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1597,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "Lila Osei",
+      "text": "Let me check my purse—I think I have it here.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "POLICE_OFFICER_CONTACT",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 41",
+          "ground_truth_question": "Requesting the police officer's name/card details for case file."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.075409821001813,
+        "ollama_total_s": 16.074380467,
+        "model_load_s": 0.000751002,
+        "prompt_eval_s": 0.132381,
+        "generation_s": 15.918026,
+        "prompt_tokens": 7793,
+        "output_tokens": 595,
+        "total_tokens": 8388,
+        "generation_tokens_per_s": 37.37900666828915,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1865,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "Thomas Bell",
+      "text": "Thanks. Just to reassure you, everything you tell me is confidential. No one at your school needs to know except whoever you choose to tell.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.86856668800465,
+        "ollama_total_s": 18.86597126,
+        "model_load_s": 0.00435424,
+        "prompt_eval_s": 0.116348,
+        "generation_s": 18.614516,
+        "prompt_tokens": 7842,
+        "output_tokens": 723,
+        "total_tokens": 8565,
+        "generation_tokens_per_s": 38.840655325123684,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2430,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "Lila Osei",
+      "text": "That's a relief. I’m really worried about what people might hear.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.639715608005645,
+        "ollama_total_s": 17.637464439,
+        "model_load_s": 0.000754365,
+        "prompt_eval_s": 0.132713,
+        "generation_s": 17.480462,
+        "prompt_tokens": 7879,
+        "output_tokens": 722,
+        "total_tokens": 8601,
+        "generation_tokens_per_s": 41.30325617251993,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2494,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "Thomas Bell",
+      "text": "We’ll keep things discreet. Regarding mediation—would you consider settling if the other side makes a reasonable offer?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 39.04281148400332,
+        "ollama_total_s": 39.041593474,
+        "model_load_s": 0.021148305,
+        "prompt_eval_s": 0.138367,
+        "generation_s": 38.810164,
+        "prompt_tokens": 7921,
+        "output_tokens": 1464,
+        "total_tokens": 9385,
+        "generation_tokens_per_s": 37.722077134227,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 6099,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "Lila Osei",
+      "text": "Maybe, if it means avoiding a trial and keeping my name out of things.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "USER_OPINION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 45",
+          "ground_truth_question": "User A shares concerns about publicity; not actionable for protocol."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.186089203998563,
+        "ollama_total_s": 16.184833307,
+        "model_load_s": 0.001404847,
+        "prompt_eval_s": 0.047636,
+        "generation_s": 16.052059,
+        "prompt_tokens": 7959,
+        "output_tokens": 628,
+        "total_tokens": 8587,
+        "generation_tokens_per_s": 39.122706937471385,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1938,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 46,
+      "speaker": "Thomas Bell",
+      "text": "Mediation can often resolve these quietly. But I'll only recommend it if it's in your best interests. By the way, are there any dashcam or security cameras that might have captured the accident?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.593619610008318,
+        "ollama_total_s": 15.59254911,
+        "model_load_s": 0.001177873,
+        "prompt_eval_s": 0.267911999,
+        "generation_s": 15.258339,
+        "prompt_tokens": 8020,
+        "output_tokens": 619,
+        "total_tokens": 8639,
+        "generation_tokens_per_s": 40.567980564594876,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1913,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 47,
+      "speaker": "Lila Osei",
+      "text": "Not in my car, but there’s a store across from the intersection. They might have something.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "STORE_NAME_SURVEILLANCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 47",
+          "ground_truth_question": "Requesting verification of the store's name and location for follow-up on potential video evidence."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.13816634300747,
+        "ollama_total_s": 18.137120215,
+        "model_load_s": 0.002043709,
+        "prompt_eval_s": 0.117896,
+        "generation_s": 17.917093,
+        "prompt_tokens": 8062,
+        "output_tokens": 713,
+        "total_tokens": 8775,
+        "generation_tokens_per_s": 39.79440191553395,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2258,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 48,
+      "speaker": "Thomas Bell",
+      "text": "Good thought. Do you know the name of that store?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.130626440004562,
+        "ollama_total_s": 14.129529155,
+        "model_load_s": 0.000790843,
+        "prompt_eval_s": 0.195877,
+        "generation_s": 13.848225,
+        "prompt_tokens": 8094,
+        "output_tokens": 489,
+        "total_tokens": 8583,
+        "generation_tokens_per_s": 35.311384672042806,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1315,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 49,
+      "speaker": "Lila Osei",
+      "text": "I think it's called 'City Market' or something like that.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.778409980994184,
+        "ollama_total_s": 15.777311306,
+        "model_load_s": 0.002122985,
+        "prompt_eval_s": 0.126631,
+        "generation_s": 15.6059,
+        "prompt_tokens": 8130,
+        "output_tokens": 637,
+        "total_tokens": 8767,
+        "generation_tokens_per_s": 40.81789579582081,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2068,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 50,
+      "speaker": "Thomas Bell",
+      "text": "I’ll check for their contact information. Before we end, is there anyone else who knows about the incident except Ms. Kline and the admin?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.650869909994071,
+        "ollama_total_s": 13.649806026,
+        "model_load_s": 0.00079459,
+        "prompt_eval_s": 0.161361,
+        "generation_s": 13.450487,
+        "prompt_tokens": 8180,
+        "output_tokens": 514,
+        "total_tokens": 8694,
+        "generation_tokens_per_s": 38.2142297152512,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1371,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 51,
+      "speaker": "Lila Osei",
+      "text": "No, I’ve tried to keep it to myself.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 51,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the exact claim amount, which is a missing context. Thomas Bell explained the process, but the assistant should have asked for the exact wording of the claim.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting the exact amount and store details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 51,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the exact claim amount, which is a missing context. Thomas Bell explained the process, but the assistant should have asked for the exact wording of the claim.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting the exact amount and store details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 24.32040277600754,
+        "ollama_total_s": 24.318144955,
+        "model_load_s": 0.004352792,
+        "prompt_eval_s": 0.14193,
+        "generation_s": 24.084562,
+        "prompt_tokens": 8213,
+        "output_tokens": 881,
+        "total_tokens": 9094,
+        "generation_tokens_per_s": 36.5794486941469,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2608,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 52,
+      "speaker": "Thomas Bell",
+      "text": "That's wise. If you remember anyone else, just let me know. Next time we meet, bring all the documents and any notes you’ve kept about the day of the accident.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.978159571997821,
+        "ollama_total_s": 14.97709197,
+        "model_load_s": 0.000777564,
+        "prompt_eval_s": 0.135993,
+        "generation_s": 14.766289,
+        "prompt_tokens": 8270,
+        "output_tokens": 570,
+        "total_tokens": 8840,
+        "generation_tokens_per_s": 38.60143872302648,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1705,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 53,
+      "speaker": "Lila Osei",
+      "text": "Will do. Should I bring the envelope too?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 53,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Lila Osei's case requires specific details about the minor car accident, which were not provided. This information is crucial for legal proceedings.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACCIDENT_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Could you provide more details about the accident's specifics?"
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "ORIGINAL_ENVELOPE",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 53",
+          "ground_truth_question": "Requesting Lila to bring the original mailing envelope from the lawsuit for record verification."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 53,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Lila Osei's case requires specific details about the minor car accident, which were not provided. This information is crucial for legal proceedings.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ACCIDENT_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Could you provide more details about the accident's specifics?"
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.048288228994352,
+        "ollama_total_s": 17.047275213,
+        "model_load_s": 0.000778712,
+        "prompt_eval_s": 0.121099,
+        "generation_s": 16.874703,
+        "prompt_tokens": 8302,
+        "output_tokens": 707,
+        "total_tokens": 9009,
+        "generation_tokens_per_s": 41.89703368408914,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1919,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 54,
+      "speaker": "Thomas Bell",
+      "text": "Yes, everything you received. And your insurance policy booklet, if you have it. That covers it for now. Call me if anything else comes up.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.84264954799437,
+        "ollama_total_s": 20.841611233,
+        "model_load_s": 0.000750145,
+        "prompt_eval_s": 0.14849,
+        "generation_s": 20.55481,
+        "prompt_tokens": 8353,
+        "output_tokens": 824,
+        "total_tokens": 9177,
+        "generation_tokens_per_s": 40.08794048692253,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3049,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 55,
+      "speaker": "Lila Osei",
+      "text": "Thank you, Thomas. I feel a bit better now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 55,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Lila Osei requested the store's contact information, which was not provided. This blocks the assistant from proceeding with the legal process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "STORE_CONTACT_INFO",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the store's contact information in the provided documents."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 55,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Lila Osei requested the store's contact information, which was not provided. This blocks the assistant from proceeding with the legal process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "STORE_CONTACT_INFO",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the store's contact information in the provided documents."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.93383817099675,
+        "ollama_total_s": 20.932777613,
+        "model_load_s": 0.000768048,
+        "prompt_eval_s": 0.062277,
+        "generation_s": 20.796015,
+        "prompt_tokens": 8387,
+        "output_tokens": 843,
+        "total_tokens": 9230,
+        "generation_tokens_per_s": 40.53661242310125,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2617,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 56,
+      "speaker": "Thomas Bell",
+      "text": "You're welcome, Lila. We'll handle this one step at a time.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.486638339003548,
+        "ollama_total_s": 20.485603039,
+        "model_load_s": 0.000789109,
+        "prompt_eval_s": 0.354809,
+        "generation_s": 20.040206,
+        "prompt_tokens": 8424,
+        "output_tokens": 767,
+        "total_tokens": 9191,
+        "generation_tokens_per_s": 38.273059668149116,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2697,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}

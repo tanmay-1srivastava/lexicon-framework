@@ -1,0 +1,3014 @@
+{
+  "dataset_id": "scenario_protocol_001",
+  "file": "legal_setting_007.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/legal_setting_007.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-27T21:58:20.701695+00:00",
+    "scenario_request": "{'summary': \"Rachel Evans, a 38-year-old marketing executive in Miami, consults attorney Victor Alvarez after receiving a settlement offer following a dissolved business partnership. With Victor's expertise in transactional law, the pair review the draft, focusing on the mutual release, confidentiality clauses, and the implications for Rachel's reputation and future opportunities. Victor carefully explains each section, suggests negotiation strategies, and keeps client confidentiality paramount.\", 'relationship': 'Attorney-Client'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:36310/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 12,
+    "qwen_predicted_gaps": 27,
+    "detected_ground_truth_gaps": 1,
+    "missed_ground_truth_gaps": 11,
+    "detected_but_bad_question": 0,
+    "true_positives": 1,
+    "false_negatives": 11,
+    "false_positive_gaps": 26,
+    "detection_recall": 0.08333333333333333,
+    "detection_precision": 0.037037037037037035,
+    "detection_f1": 0.05128205128205128,
+    "true_positive_rate_at_threshold": 0.08333333333333333,
+    "strict_end_to_end_precision_at_threshold": 0.037037037037037035,
+    "end_to_end_f1_at_threshold": 0.05128205128205128,
+    "false_positive_discovery_rate": 0.9629629629629629,
+    "false_positives_per_turn": 0.5777777777777777,
+    "turn_level": {
+      "turns": 45,
+      "tp": 7,
+      "fp": 20,
+      "fn": 4,
+      "tn": 14,
+      "precision": 0.25925925925925924,
+      "recall": 0.6363636363636364,
+      "f1": 0.368421052631579,
+      "false_positive_rate": 0.5882352941176471,
+      "specificity": 0.4117647058823529,
+      "accuracy": 0.4666666666666667
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 1,
+      "intent_accuracy": 1.0,
+      "urgency_accuracy": 0.0,
+      "value_accuracy": 1.0,
+      "mean_slot_similarity": 1.0,
+      "mean_question_similarity": 0.7037580955280947
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 9,
+        "detected": 1,
+        "true_positives": 1,
+        "detection_recall": 0.1111111111111111,
+        "true_positive_rate": 0.1111111111111111
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 3,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 45,
+    "median_latency_per_turn_s": 17.63374293000379,
+    "mean_latency_per_turn_s": 24.62564610555613,
+    "total_prompt_tokens": 334169,
+    "total_output_tokens": 41409,
+    "json_parse_failures": 1,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 45,
+    "turns_hit_num_predict_limit": 1,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 3,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned they're still at their place downtown, but the exact location is not specified. This could block the assistant from knowing the context for the conversation.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 1"
+      },
+      "natural_language_fallback": "Please specify the location of the user's current place."
+    },
+    {
+      "trigger_turn_id": 4,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B identified a vague language in the draft, indicating a missing entity. The assistant should resolve this by transferring the release clause to the user.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "RELEASE_CLAUSE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 4"
+      },
+      "natural_language_fallback": "Confirm the release clause is included in the draft. If not, request clarification."
+    },
+    {
+      "trigger_turn_id": 5,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A identified ambiguity in the mutual release clause. Requesting clarification on the meaning of 'any and all claims' to ensure accuracy.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAUSE_DEFINITION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the definition of 'any and all claims' to resolve ambiguity."
+    },
+    {
+      "trigger_turn_id": 6,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about clarifying mutual release exceptions, which is a critical missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EXCEPTIONS_IN_RELEASE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the specific exceptions in the mutual release clause."
+    },
+    {
+      "trigger_turn_id": 7,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The draft mentions 'the parties hereby release each other from any and all claims arising from the partnership,' but does not clarify the implications of this release. This could be a missing context for the assistant to resolve.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "IMPLICATIONS_OF_RELEASE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the implications of the release are clear to the assistant."
+    },
+    {
+      "trigger_turn_id": 8,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The draft does not specify the time frame for claims, which could affect future actions. Resolving this gap to clarify 'existing as of' the signing date is necessary.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "CLAIMS_EXISTING_AS_OF_DATE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the time frame in the release clause to ensure clarity."
+    },
+    {
+      "trigger_turn_id": 9,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A requested clarification on the release clause's scope, which is currently vague. This is a critical information gap to ensure accuracy.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "RELEASE_SCOPE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 8"
+      },
+      "natural_language_fallback": "Requesting the release clause's scope clarification."
+    },
+    {
+      "trigger_turn_id": 10,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed that they've reviewed the draft, but the language terms are vague. The protocol should resolve this gap to ensure clarity.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "LANGUAGE_TERMS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Request clarification on the language terms for the mutual release clause."
+    },
+    {
+      "trigger_turn_id": 11,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The draft's mutual release clause is vague, and the user wants to clarify exceptions like fraud or undisclosed liabilities. Transfer the context to resolve the missing information.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EXCEPTIONS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Clarify the exceptions in the release clause to ensure it covers all relevant aspects."
+    },
+    {
+      "trigger_turn_id": 14,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The current language in the release clause is too broad, and the user wants to specify exceptions for objective or factual disclosures or legal purposes. The protocol payload should resolve this gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EXCEPTIONS_SPECIFICATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the exceptions are set. If not, suggest a way to propose them."
+    },
+    {
+      "trigger_turn_id": 15,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The confidentiality clause is broad and needs to specify scope and exceptions. The non-disparader paragraph is not addressed, and privacy concerns about private comments are missing.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CONFIDENTIAL_CLAUSE_SCOPE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 14"
+      },
+      "natural_language_fallback": "Check if the confidentiality clause includes exceptions for privacy concerns and the non-disparader paragraph."
+    },
+    {
+      "trigger_turn_id": 16,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The mutual release clause's scope is not specified, blocking the assistant from knowing the exact terms.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SCOPE_OF_MUTUAL_RELEASE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 15"
+      },
+      "natural_language_fallback": "Clarify the mutual release's scope and context. Please provide details."
+    },
+    {
+      "trigger_turn_id": 17,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the indemnification clause's meaning, which is a specific part of the draft. The assistant needs to resolve this gap to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "INDENMINATION_CLAUSE_DEFINITION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the user to define the indemnification clause to proceed."
+    },
+    {
+      "trigger_turn_id": 19,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the confidentiality clause's reference to 'the other party's successors and assigns.'",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CONFIDENTIAL_CLAUSE_REFERENCE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 16"
+      },
+      "natural_language_fallback": "Confirm if the confidentiality clause includes 'the other party's successors and assigns.'"
+    },
+    {
+      "trigger_turn_id": 20,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about indemnification terms and payment amount. Need to resolve these gaps.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "INDENMINATION_TERM",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation on indemnification terms and payment details."
+    },
+    {
+      "trigger_turn_id": 21,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the amount increased from $50,000 to $65,000. The protocol query should resolve this missing information about the settlement amount.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SETTLEMENT_AMOUNT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 22"
+      },
+      "natural_language_fallback": "Requesting confirmation of the exact amount for the settlement."
+    },
+    {
+      "trigger_turn_id": 22,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The mutual release clause's scope is not specified, blocking the assistant from proceeding accurately. The confidentiality clause's wording is broad, requiring clarification.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "RELEASE_SCOPE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 16"
+      },
+      "natural_language_fallback": "Clarify the release's scope and confidentiality terms to ensure accuracy."
+    },
+    {
+      "trigger_turn_id": 23,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The mutual release clause should specify claims up to the effective date, not just the other party's successors and assigns.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "RELEASE_CLAUSE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 2"
+      },
+      "natural_language_fallback": "Check the draft for the release clause details."
+    },
+    {
+      "trigger_turn_id": 24,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the implications of the draft, which is a missing information gap. The draft does not specify exactly what those implications are. The assistant should resolve this by clarifying the terms of the implications.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "IMPLICATIONS_TERMS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 25"
+      },
+      "natural_language_fallback": "Please specify the exact terms of the implications in the draft. If there's a need to clarify, we can suggest a protocol query."
+    },
+    {
+      "trigger_turn_id": 25,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A requested clarification on the language terms and confidentiality implications. The draft may lack specific wording for these aspects.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "LANGUAGE_TERM_SPECIFICATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 26"
+      },
+      "natural_language_fallback": "Check the draft for specific language terms and confidentiality clauses. If needed, suggest a protocol query."
+    },
+    {
+      "trigger_turn_id": 26,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the payment amount in the draft. The current language doesn't specify an amount, so a protocol query is needed to resolve this gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PAYMENT_AMOUNT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 21"
+      },
+      "natural_language_fallback": "Requesting the exact amount from the draft. Please specify the new payment figure."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about preserving specific issues beyond fraud and liabilities in the release clause. This is a critical gap to resolve.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SPECIFIC_ISSUE_TO_PRESERVE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 29"
+      },
+      "natural_language_fallback": "Confirm the exact issue to preserve. If unsure, suggest a follow-up question."
+    },
+    {
+      "trigger_turn_id": 32,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about tax reporting obligations in the settlement. The assistant provided a protocol query to resolve this.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "TAX_REPORTING_OBLIGATIONS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check with the accountant to confirm the settlement details."
+    },
+    {
+      "trigger_turn_id": 35,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned a specific issue or transaction that needs to be preserved, but the draft doesn't include it. This is a critical gap in the protocol queries.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SPECIFIC_TRANSACTION_IMPLICATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 36"
+      },
+      "natural_language_fallback": "Please specify the specific transaction or issue that needs to be preserved. If it's a new one, provide details."
+    },
+    {
+      "trigger_turn_id": 38,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about preserving issues beyond fraud and undisclosed liabilities.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SPECIFIC_ISSUE_TO_PRESERVE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting clarification on the specific issues to preserve beyond fraud and undisclosed liabilities."
+    },
+    {
+      "trigger_turn_id": 39,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the NDA with TechVista and the new settlement's implications. This is a critical context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "NDA_DOCUMENT_REFERENCE",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 38"
+      },
+      "natural_language_fallback": "Confirming the NDA document reference and settlement implications."
+    },
+    {
+      "trigger_turn_id": 40,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the NDA risk with TechVista, which could conflict with the previous NDA. Resolving this gap is necessary to ensure clarity and prevent potential issues.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "NDA_CONFLICT_RISK",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 39"
+      },
+      "natural_language_fallback": "Check the NDA with TechVista to confirm if there are any overlaps. If there are, we'll adjust accordingly."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "User A",
+      "text": "Hi Victor, I just got out of my last meeting and I'm finally here.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.933954275998985,
+        "ollama_total_s": 12.932750976,
+        "model_load_s": 0.001989912,
+        "prompt_eval_s": 0.22345,
+        "generation_s": 12.468803,
+        "prompt_tokens": 6238,
+        "output_tokens": 485,
+        "total_tokens": 6723,
+        "generation_tokens_per_s": 38.8970777708173,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1367,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "User B",
+      "text": "Welcome, Rachel. Are you calling in from the office or did you manage to get home early?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 36.88803850399563,
+        "ollama_total_s": 36.886945903,
+        "model_load_s": 0.000693086,
+        "prompt_eval_s": 0.018163,
+        "generation_s": 36.763308,
+        "prompt_tokens": 6277,
+        "output_tokens": 1390,
+        "total_tokens": 7667,
+        "generation_tokens_per_s": 37.80943760556041,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5552,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "User A",
+      "text": "No, I'm still at my place downtown. It’s quieter here, so I figured it would be better for this conversation.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 3,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned they're still at their place downtown, but the exact location is not specified. This could block the assistant from knowing the context for the conversation.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 1"
+          },
+          "natural_language_fallback": "Please specify the location of the user's current place."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 3,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned they're still at their place downtown, but the exact location is not specified. This could block the assistant from knowing the context for the conversation.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 1"
+          },
+          "natural_language_fallback": "Please specify the location of the user's current place."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.20991781599878,
+        "ollama_total_s": 17.208740783,
+        "model_load_s": 0.000726216,
+        "prompt_eval_s": 0.015088,
+        "generation_s": 17.091796999,
+        "prompt_tokens": 6322,
+        "output_tokens": 687,
+        "total_tokens": 7009,
+        "generation_tokens_per_s": 40.19472031174924,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1760,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "User B",
+      "text": "Perfect. I’ve reviewed that draft you forwarded. There are a few places where the language is a bit vague, especially where it says 'The parties hereby release each other from any and all claims arising from the partnership.' Did you get a chance to look at that section?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B identified a vague language in the draft, indicating a missing entity. The assistant should resolve this by transferring the release clause to the user.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_CLAUSE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Confirm the release clause is included in the draft. If not, request clarification."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B identified a vague language in the draft, indicating a missing entity. The assistant should resolve this by transferring the release clause to the user.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_CLAUSE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Confirm the release clause is included in the draft. If not, request clarification."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.709513446010533,
+        "ollama_total_s": 16.708424897,
+        "model_load_s": 0.000695595,
+        "prompt_eval_s": 0.061055,
+        "generation_s": 16.558904999,
+        "prompt_tokens": 6396,
+        "output_tokens": 651,
+        "total_tokens": 7047,
+        "generation_tokens_per_s": 39.31419378511527,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1659,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "User A",
+      "text": "Yes, I saw it. That’s the part that worries me. Do you think 'any and all claims' means I couldn’t bring something up if more information comes out later?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 5,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A identified ambiguity in the mutual release clause. Requesting clarification on the meaning of 'any and all claims' to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAUSE_DEFINITION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the definition of 'any and all claims' to resolve ambiguity."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 5,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A identified ambiguity in the mutual release clause. Requesting clarification on the meaning of 'any and all claims' to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAUSE_DEFINITION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the definition of 'any and all claims' to resolve ambiguity."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.776113843006897,
+        "ollama_total_s": 17.775047085,
+        "model_load_s": 0.000783905,
+        "prompt_eval_s": 0.074438,
+        "generation_s": 17.639468,
+        "prompt_tokens": 6452,
+        "output_tokens": 637,
+        "total_tokens": 7089,
+        "generation_tokens_per_s": 36.11220020921266,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1650,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "User B",
+      "text": "That’s a critical point. As it stands now, it would probably bar any future action related to the partnership, even if you discovered something later. That’s why I usually recommend clarifying exceptions in these releases. Did you want to carve out anything specific, like fraud or undisclosed liabilities?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 6,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about clarifying mutual release exceptions, which is a critical missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXCEPTIONS_IN_RELEASE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the specific exceptions in the mutual release clause."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 6,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about clarifying mutual release exceptions, which is a critical missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXCEPTIONS_IN_RELEASE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the specific exceptions in the mutual release clause."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.63374293000379,
+        "ollama_total_s": 17.632649916,
+        "model_load_s": 0.002063701,
+        "prompt_eval_s": 0.018027,
+        "generation_s": 17.588301,
+        "prompt_tokens": 6529,
+        "output_tokens": 687,
+        "total_tokens": 7216,
+        "generation_tokens_per_s": 39.060054748892455,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1821,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "User A",
+      "text": "I hadn’t thought of fraud, but yes, that makes sense. I’d like protection in case something like that comes up. But what about things that happened after last month? The draft seems to lump everything together.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The draft mentions 'the parties hereby release each other from any and all claims arising from the partnership,' but does not clarify the implications of this release. This could be a missing context for the assistant to resolve.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "IMPLICATIONS_OF_RELEASE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the implications of the release are clear to the assistant."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The draft mentions 'the parties hereby release each other from any and all claims arising from the partnership,' but does not clarify the implications of this release. This could be a missing context for the assistant to resolve.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "IMPLICATIONS_OF_RELEASE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the implications of the release are clear to the assistant."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.29014453900163,
+        "ollama_total_s": 21.289124916,
+        "model_load_s": 0.000731398,
+        "prompt_eval_s": 0.061395,
+        "generation_s": 21.160662,
+        "prompt_tokens": 6592,
+        "output_tokens": 786,
+        "total_tokens": 7378,
+        "generation_tokens_per_s": 37.14439557703819,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2325,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "User B",
+      "text": "Exactly. The release should specify it only covers claims up to the effective date—otherwise it could shut you out from anything that happens after. Do you want me to suggest language to narrow it down to claims 'existing as of' the signing date?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 8,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The draft does not specify the time frame for claims, which could affect future actions. Resolving this gap to clarify 'existing as of' the signing date is necessary.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "CLAIMS_EXISTING_AS_OF_DATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the time frame in the release clause to ensure clarity."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 8,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The draft does not specify the time frame for claims, which could affect future actions. Resolving this gap to clarify 'existing as of' the signing date is necessary.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "CLAIMS_EXISTING_AS_OF_DATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the time frame in the release clause to ensure clarity."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.583636430994375,
+        "ollama_total_s": 18.582608486,
+        "model_load_s": 0.001087383,
+        "prompt_eval_s": 0.140296,
+        "generation_s": 18.318467,
+        "prompt_tokens": 6661,
+        "output_tokens": 674,
+        "total_tokens": 7335,
+        "generation_tokens_per_s": 36.79347185547787,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1704,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "User A",
+      "text": "Yes, I’d feel a lot safer with that. Could you send that version over to them, or do you want me to handle it?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested clarification on the release clause's scope, which is currently vague. This is a critical information gap to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_SCOPE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 8"
+          },
+          "natural_language_fallback": "Requesting the release clause's scope clarification."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested clarification on the release clause's scope, which is currently vague. This is a critical information gap to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_SCOPE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 8"
+          },
+          "natural_language_fallback": "Requesting the release clause's scope clarification."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.980091279998305,
+        "ollama_total_s": 16.979016102,
+        "model_load_s": 0.000722864,
+        "prompt_eval_s": 0.020244,
+        "generation_s": 16.891998,
+        "prompt_tokens": 6709,
+        "output_tokens": 712,
+        "total_tokens": 7421,
+        "generation_tokens_per_s": 42.150135229710536,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1783,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "User B",
+      "text": "I’m happy to take care of it. I’ll draft the revision and send it directly to their counsel. Who have you been corresponding with on their side—was it still Ms. Chen?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed that they've reviewed the draft, but the language terms are vague. The protocol should resolve this gap to ensure clarity.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LANGUAGE_TERMS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request clarification on the language terms for the mutual release clause."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed that they've reviewed the draft, but the language terms are vague. The protocol should resolve this gap to ensure clarity.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LANGUAGE_TERMS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Request clarification on the language terms for the mutual release clause."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.04470909999509,
+        "ollama_total_s": 16.043596125,
+        "model_load_s": 0.000723729,
+        "prompt_eval_s": 0.025821,
+        "generation_s": 15.922118,
+        "prompt_tokens": 6771,
+        "output_tokens": 631,
+        "total_tokens": 7402,
+        "generation_tokens_per_s": 39.630405954785665,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1464,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "User A",
+      "text": "Actually, it’s been her associate, the new guy. I forget his name—he took over last week.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 11,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The draft's mutual release clause is vague, and the user wants to clarify exceptions like fraud or undisclosed liabilities. Transfer the context to resolve the missing information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXCEPTIONS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Clarify the exceptions in the release clause to ensure it covers all relevant aspects."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "OPPOSING_COUNSEL_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 11",
+          "ground_truth_question": "User A mentioned an associate at opposing counsel but did not specify the name. Requesting identity for 'the new guy' in Turn 11."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 11,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The draft's mutual release clause is vague, and the user wants to clarify exceptions like fraud or undisclosed liabilities. Transfer the context to resolve the missing information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXCEPTIONS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Clarify the exceptions in the release clause to ensure it covers all relevant aspects."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.34292941298918,
+        "ollama_total_s": 19.34185865,
+        "model_load_s": 0.000759455,
+        "prompt_eval_s": 0.053475,
+        "generation_s": 19.178846,
+        "prompt_tokens": 6813,
+        "output_tokens": 798,
+        "total_tokens": 7611,
+        "generation_tokens_per_s": 41.60834285858492,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2274,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "User B",
+      "text": "No problem. I’ll check the last email you forwarded to me from them. Moving on—the confidentiality clause is pretty standard, but there’s a non-disparagement paragraph as well. Did you notice that?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.991933394005173,
+        "ollama_total_s": 12.990893781,
+        "model_load_s": 0.000711453,
+        "prompt_eval_s": 0.029679,
+        "generation_s": 12.916677,
+        "prompt_tokens": 6875,
+        "output_tokens": 500,
+        "total_tokens": 7375,
+        "generation_tokens_per_s": 38.709646451637674,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1477,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "User A",
+      "text": "Yes, I did. That’s important to me. I don’t want them making comments that could hurt me with potential clients. But I also don’t want to be muzzled about what happened if someone asks privately.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.47506560200418,
+        "ollama_total_s": 20.474071826,
+        "model_load_s": 0.000708985,
+        "prompt_eval_s": 0.157136,
+        "generation_s": 20.224558,
+        "prompt_tokens": 6940,
+        "output_tokens": 776,
+        "total_tokens": 7716,
+        "generation_tokens_per_s": 38.36919452083947,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2929,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "User B",
+      "text": "The current language says neither party will make statements that could 'reasonably be viewed as negative or disparaging.' It’s broad. We can propose an exception for objective, factual disclosures or for legal or regulatory purposes. Does that fit your needs?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The current language in the release clause is too broad, and the user wants to specify exceptions for objective or factual disclosures or legal purposes. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXCEPTIONS_SPECIFICATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the exceptions are set. If not, suggest a way to propose them."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The current language in the release clause is too broad, and the user wants to specify exceptions for objective or factual disclosures or legal purposes. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXCEPTIONS_SPECIFICATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the exceptions are set. If not, suggest a way to propose them."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.588551363005536,
+        "ollama_total_s": 15.567461229,
+        "model_load_s": 0.000711881,
+        "prompt_eval_s": 0.024818,
+        "generation_s": 15.456269,
+        "prompt_tokens": 7009,
+        "output_tokens": 605,
+        "total_tokens": 7614,
+        "generation_tokens_per_s": 39.14269349220048,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1369,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "User A",
+      "text": "Yes, I think that would cover it. Just as long as I can explain the situation honestly if I’m asked by, say, a future employer or an investigator.",
+      "counts": {
+        "ground_truth_gaps": 2,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 2,
+        "false_positives": 1,
+        "missed_gt_gaps": 2,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The confidentiality clause is broad and needs to specify scope and exceptions. The non-disparader paragraph is not addressed, and privacy concerns about private comments are missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_CLAUSE_SCOPE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 14"
+          },
+          "natural_language_fallback": "Check if the confidentiality clause includes exceptions for privacy concerns and the non-disparader paragraph."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "AUTHORIZED_DISCLOSURE_RECIPIENTS",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 15",
+          "ground_truth_question": "User A wants clarity on who she can make disclosures to under the revised agreement (Turn 15)."
+        },
+        {
+          "target_slot": "POTENTIAL_FUTURE_INQUIRER",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 15",
+          "ground_truth_question": "User A wonders about a hypothetical inquirer. Low-value, as this is not actionable."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The confidentiality clause is broad and needs to specify scope and exceptions. The non-disparader paragraph is not addressed, and privacy concerns about private comments are missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_CLAUSE_SCOPE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 14"
+          },
+          "natural_language_fallback": "Check if the confidentiality clause includes exceptions for privacy concerns and the non-disparader paragraph."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.865462087007472,
+        "ollama_total_s": 18.851267458,
+        "model_load_s": 0.000755436,
+        "prompt_eval_s": 0.100681,
+        "generation_s": 18.715234,
+        "prompt_tokens": 7063,
+        "output_tokens": 720,
+        "total_tokens": 7783,
+        "generation_tokens_per_s": 38.47133303275824,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2074,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "User B",
+      "text": "Exactly. I’ll revise the clause to carve out disclosures to potential employers in confidence and as required by law. Now, one more thing—I saw an indemnification section referencing 'the other party’s successors and assigns.' Did you intend for that to be included?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The mutual release clause's scope is not specified, blocking the assistant from knowing the exact terms.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SCOPE_OF_MUTUAL_RELEASE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Clarify the mutual release's scope and context. Please provide details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The mutual release clause's scope is not specified, blocking the assistant from knowing the exact terms.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SCOPE_OF_MUTUAL_RELEASE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Clarify the mutual release's scope and context. Please provide details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.568903715000488,
+        "ollama_total_s": 18.567781703,
+        "model_load_s": 0.000731623,
+        "prompt_eval_s": 0.128512,
+        "generation_s": 18.274312,
+        "prompt_tokens": 7135,
+        "output_tokens": 665,
+        "total_tokens": 7800,
+        "generation_tokens_per_s": 36.38987886383904,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1701,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "User A",
+      "text": "I didn’t notice that. What exactly does it mean for me?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the indemnification clause's meaning, which is a specific part of the draft. The assistant needs to resolve this gap to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INDENMINATION_CLAUSE_DEFINITION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to define the indemnification clause to proceed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the indemnification clause's meaning, which is a specific part of the draft. The assistant needs to resolve this gap to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INDENMINATION_CLAUSE_DEFINITION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to define the indemnification clause to proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.730617469002027,
+        "ollama_total_s": 17.728311271,
+        "model_load_s": 0.000737161,
+        "prompt_eval_s": 0.027568,
+        "generation_s": 17.664684,
+        "prompt_tokens": 7169,
+        "output_tokens": 688,
+        "total_tokens": 7857,
+        "generation_tokens_per_s": 38.94776719470328,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1794,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "User B",
+      "text": "It means you could be on the hook if someone who buys their company down the line brings a claim related to the partnership. It’s safer to strike that or, at least, specify you aren’t liable for things beyond your control. Do you want me to flag it for deletion?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.93611427799624,
+        "ollama_total_s": 17.935055729,
+        "model_load_s": 0.000744867,
+        "prompt_eval_s": 0.168297,
+        "generation_s": 17.643955,
+        "prompt_tokens": 7246,
+        "output_tokens": 693,
+        "total_tokens": 7939,
+        "generation_tokens_per_s": 39.27690815352907,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2482,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "User A",
+      "text": "Yes, please. I really don’t want to get dragged into something years from now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the confidentiality clause's reference to 'the other party's successors and assigns.'",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_CLAUSE_REFERENCE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 16"
+          },
+          "natural_language_fallback": "Confirm if the confidentiality clause includes 'the other party's successors and assigns.'"
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the confidentiality clause's reference to 'the other party's successors and assigns.'",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_CLAUSE_REFERENCE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 16"
+          },
+          "natural_language_fallback": "Confirm if the confidentiality clause includes 'the other party's successors and assigns.'"
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.05448496999452,
+        "ollama_total_s": 19.053455557,
+        "model_load_s": 0.000781471,
+        "prompt_eval_s": 0.02633,
+        "generation_s": 18.929084,
+        "prompt_tokens": 7284,
+        "output_tokens": 764,
+        "total_tokens": 8048,
+        "generation_tokens_per_s": 40.361171200888535,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2058,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "User B",
+      "text": "Will do. Regarding payment, the document references 'the agreed sum' but doesn’t specify an amount. Is that still the number you mentioned last week, or did they suggest something else?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about indemnification terms and payment amount. Need to resolve these gaps.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INDENMINATION_TERM",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation on indemnification terms and payment details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about indemnification terms and payment amount. Need to resolve these gaps.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INDENMINATION_TERM",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation on indemnification terms and payment details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.54393787299341,
+        "ollama_total_s": 19.542889073,
+        "model_load_s": 0.000754493,
+        "prompt_eval_s": 0.028274,
+        "generation_s": 19.473979,
+        "prompt_tokens": 7342,
+        "output_tokens": 757,
+        "total_tokens": 8099,
+        "generation_tokens_per_s": 38.8723845291196,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2114,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "User A",
+      "text": "They increased it a bit after our last call. It’s now $65,000, plus reimbursement for expenses.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 1,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 1.0,
+          "question_similarity": 0.7037580955280947,
+          "is_true_positive": true,
+          "predicted_target_slot": "SETTLEMENT_AMOUNT",
+          "ground_truth_target_slot": "SETTLEMENT_AMOUNT",
+          "predicted_question": "Requesting confirmation of the exact amount for the settlement.",
+          "ground_truth_question": "User A referenced a new settlement amount. Please provide the specific sum from Turn 21.",
+          "predicted_context_ref": "Turn 22",
+          "ground_truth_context_ref": "Turn 21",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": true,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "IMMEDIATE",
+          "urgency_match": false,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the amount increased from $50,000 to $65,000. The protocol query should resolve this missing information about the settlement amount.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SETTLEMENT_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 22"
+          },
+          "natural_language_fallback": "Requesting confirmation of the exact amount for the settlement."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.983401170000434,
+        "ollama_total_s": 16.982296224,
+        "model_load_s": 0.007647658,
+        "prompt_eval_s": 0.029464,
+        "generation_s": 16.780419999,
+        "prompt_tokens": 7388,
+        "output_tokens": 701,
+        "total_tokens": 8089,
+        "generation_tokens_per_s": 41.77487810446788,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1786,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "User B",
+      "text": "Understood. I’ll make sure that’s clear in the revisions. As for expenses, does the draft list them, or is it just a lump sum?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The mutual release clause's scope is not specified, blocking the assistant from proceeding accurately. The confidentiality clause's wording is broad, requiring clarification.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_SCOPE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 16"
+          },
+          "natural_language_fallback": "Clarify the release's scope and confidentiality terms to ensure accuracy."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The mutual release clause's scope is not specified, blocking the assistant from proceeding accurately. The confidentiality clause's wording is broad, requiring clarification.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_SCOPE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 16"
+          },
+          "natural_language_fallback": "Clarify the release's scope and confidentiality terms to ensure accuracy."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.13712609099457,
+        "ollama_total_s": 21.136089358,
+        "model_load_s": 0.002674248,
+        "prompt_eval_s": 0.173503,
+        "generation_s": 20.924342,
+        "prompt_tokens": 7440,
+        "output_tokens": 805,
+        "total_tokens": 8245,
+        "generation_tokens_per_s": 38.4719385680085,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2466,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "User A",
+      "text": "Let me check... It just says 'reasonable documented expenses.' I have receipts for everything.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The mutual release clause should specify claims up to the effective date, not just the other party's successors and assigns.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_CLAUSE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 2"
+          },
+          "natural_language_fallback": "Check the draft for the release clause details."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "EXPENSE_RECEIPTS",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 23",
+          "ground_truth_question": "User A says receipts exist for expenses. Requesting expense documentation to attach to the agreement."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 23,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The mutual release clause should specify claims up to the effective date, not just the other party's successors and assigns.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RELEASE_CLAUSE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 2"
+          },
+          "natural_language_fallback": "Check the draft for the release clause details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.982169231006992,
+        "ollama_total_s": 19.97741908,
+        "model_load_s": 0.000827107,
+        "prompt_eval_s": 0.105727,
+        "generation_s": 19.740613,
+        "prompt_tokens": 7478,
+        "output_tokens": 792,
+        "total_tokens": 8270,
+        "generation_tokens_per_s": 40.120334662353194,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2543,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "User B",
+      "text": "Perfect. I recommend we attach a schedule of expenses as Exhibit B to the agreement. That makes it easier to enforce if there’s ever a dispute.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the implications of the draft, which is a missing information gap. The draft does not specify exactly what those implications are. The assistant should resolve this by clarifying the terms of the implications.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "IMPLICATIONS_TERMS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Please specify the exact terms of the implications in the draft. If there's a need to clarify, we can suggest a protocol query."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the implications of the draft, which is a missing information gap. The draft does not specify exactly what those implications are. The assistant should resolve this by clarifying the terms of the implications.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "IMPLICATIONS_TERMS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Please specify the exact terms of the implications in the draft. If there's a need to clarify, we can suggest a protocol query."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.5857574440015,
+        "ollama_total_s": 19.584604323,
+        "model_load_s": 0.000759109,
+        "prompt_eval_s": 0.053106,
+        "generation_s": 19.41296,
+        "prompt_tokens": 7528,
+        "output_tokens": 745,
+        "total_tokens": 8273,
+        "generation_tokens_per_s": 38.37642482135645,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2006,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "User A",
+      "text": "That’s a good idea. I’ll send you the PDFs of the receipts after this.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested clarification on the language terms and confidentiality implications. The draft may lack specific wording for these aspects.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LANGUAGE_TERM_SPECIFICATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 26"
+          },
+          "natural_language_fallback": "Check the draft for specific language terms and confidentiality clauses. If needed, suggest a protocol query."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "EXPENSE_RECEIPT_PDFS",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 25",
+          "ground_truth_question": "User A will send PDFs; no missing entity—this is normal file transfer, filter out."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested clarification on the language terms and confidentiality implications. The draft may lack specific wording for these aspects.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LANGUAGE_TERM_SPECIFICATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 26"
+          },
+          "natural_language_fallback": "Check the draft for specific language terms and confidentiality clauses. If needed, suggest a protocol query."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.62557397900673,
+        "ollama_total_s": 18.624341976,
+        "model_load_s": 0.000895295,
+        "prompt_eval_s": 0.036123,
+        "generation_s": 18.520779,
+        "prompt_tokens": 7567,
+        "output_tokens": 727,
+        "total_tokens": 8294,
+        "generation_tokens_per_s": 39.25320851784906,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2105,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "User B",
+      "text": "Great. Now, have you had any direct conversations with Mr. Patel about this, or has everything gone through their lawyers?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the payment amount in the draft. The current language doesn't specify an amount, so a protocol query is needed to resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PAYMENT_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 21"
+          },
+          "natural_language_fallback": "Requesting the exact amount from the draft. Please specify the new payment figure."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the payment amount in the draft. The current language doesn't specify an amount, so a protocol query is needed to resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PAYMENT_AMOUNT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 21"
+          },
+          "natural_language_fallback": "Requesting the exact amount from the draft. Please specify the new payment figure."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.826943124993704,
+        "ollama_total_s": 16.825838059,
+        "model_load_s": 0.002059993,
+        "prompt_eval_s": 0.097282,
+        "generation_s": 16.558559,
+        "prompt_tokens": 7612,
+        "output_tokens": 629,
+        "total_tokens": 8241,
+        "generation_tokens_per_s": 37.986397246282124,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1486,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "User A",
+      "text": "No, I haven’t spoken to him directly since last month’s meeting. He’s left it all to his team.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "LAST_MEETING_DATE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 27",
+          "ground_truth_question": "User A referenced a last meeting with Mr. Patel. Querying for the exact date from Turn 27."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.981000448999112,
+        "ollama_total_s": 15.979950811,
+        "model_load_s": 0.000760804,
+        "prompt_eval_s": 0.03762,
+        "generation_s": 15.879836,
+        "prompt_tokens": 7656,
+        "output_tokens": 606,
+        "total_tokens": 8262,
+        "generation_tokens_per_s": 38.161603180284736,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2032,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "User B",
+      "text": "Makes sense. Sometimes it’s better that way. Circling back to the release: Is there any specific issue or transaction you want explicitly preserved, besides fraud and undisclosed liabilities?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about preserving specific issues beyond fraud and liabilities in the release clause. This is a critical gap to resolve.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SPECIFIC_ISSUE_TO_PRESERVE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 29"
+          },
+          "natural_language_fallback": "Confirm the exact issue to preserve. If unsure, suggest a follow-up question."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about preserving specific issues beyond fraud and liabilities in the release clause. This is a critical gap to resolve.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SPECIFIC_ISSUE_TO_PRESERVE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 29"
+          },
+          "natural_language_fallback": "Confirm the exact issue to preserve. If unsure, suggest a follow-up question."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.481105903993011,
+        "ollama_total_s": 15.480007499,
+        "model_load_s": 0.000795551,
+        "prompt_eval_s": 0.050796,
+        "generation_s": 15.324233,
+        "prompt_tokens": 7711,
+        "output_tokens": 619,
+        "total_tokens": 8330,
+        "generation_tokens_per_s": 40.393538782658815,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1444,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "User A",
+      "text": "Honestly, just those. Everything else feels resolved.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 338.8729898640013,
+        "ollama_total_s": 338.871528864,
+        "model_load_s": 0.000816014,
+        "prompt_eval_s": 0.103601,
+        "generation_s": 338.742555,
+        "prompt_tokens": 7741,
+        "output_tokens": 12288,
+        "total_tokens": 20029,
+        "generation_tokens_per_s": 36.27533599963548,
+        "json_parse_ok": false,
+        "thinking_returned": true,
+        "thinking_chars": 60319,
+        "hit_num_predict_limit": true,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "User B",
+      "text": "Alright, I’ll structure the carve-outs accordingly. One last thing: There’s a brief mention of 'complying with all applicable tax reporting obligations.' Have you spoken with your accountant about the settlement?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.063427372006117,
+        "ollama_total_s": 13.062319322,
+        "model_load_s": 0.000778154,
+        "prompt_eval_s": 0.038771,
+        "generation_s": 12.243079,
+        "prompt_tokens": 7802,
+        "output_tokens": 437,
+        "total_tokens": 8239,
+        "generation_tokens_per_s": 35.693635563406886,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1133,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "User A",
+      "text": "Not yet. I’ll forward them the draft once we’ve finalized it. Should I be worried about anything in particular?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "ACCOUNTANT_CONTACT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 31",
+          "ground_truth_question": "User A refers to 'them' (her accountant). Requesting entity and contact details from Turn 31."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.834385248002945,
+        "ollama_total_s": 13.833081812,
+        "model_load_s": 0.001703745,
+        "prompt_eval_s": 0.079272,
+        "generation_s": 13.676264,
+        "prompt_tokens": 7846,
+        "output_tokens": 548,
+        "total_tokens": 8394,
+        "generation_tokens_per_s": 40.069422468007346,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1694,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "User B",
+      "text": "Probably not, but the IRS sometimes treats settlements differently depending on whether they’re for lost income, damages, or something else. I’ll add language clarifying the characterization, but your accountant should have the final say.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about tax reporting obligations in the settlement. The assistant provided a protocol query to resolve this.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TAX_REPORTING_OBLIGATIONS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check with the accountant to confirm the settlement details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about tax reporting obligations in the settlement. The assistant provided a protocol query to resolve this.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TAX_REPORTING_OBLIGATIONS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check with the accountant to confirm the settlement details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.33817046500917,
+        "ollama_total_s": 18.336219084,
+        "model_load_s": 0.002678793,
+        "prompt_eval_s": 0.094711,
+        "generation_s": 18.202892,
+        "prompt_tokens": 7909,
+        "output_tokens": 699,
+        "total_tokens": 8608,
+        "generation_tokens_per_s": 38.40049152629154,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1824,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "User A",
+      "text": "Sounds good. Once you send the revisions, I’ll set up a call with her.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "ACCOUNTANT_IDENTITY",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 33",
+          "ground_truth_question": "User A refers to 'her' when planning to call. Query: full identity of accountant in Turn 33."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.529751417998341,
+        "ollama_total_s": 14.528668815,
+        "model_load_s": 0.000771167,
+        "prompt_eval_s": 0.041247,
+        "generation_s": 14.414337,
+        "prompt_tokens": 7947,
+        "output_tokens": 558,
+        "total_tokens": 8505,
+        "generation_tokens_per_s": 38.71145790472361,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1726,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "User B",
+      "text": "Perfect. I’ll aim to get you a draft by tomorrow morning. Do you want me to call or just email when it’s ready?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.28372098300315,
+        "ollama_total_s": 16.270409679,
+        "model_load_s": 0.000754103,
+        "prompt_eval_s": 0.117625,
+        "generation_s": 16.070915,
+        "prompt_tokens": 7995,
+        "output_tokens": 547,
+        "total_tokens": 8542,
+        "generation_tokens_per_s": 34.036643215398755,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1542,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "User A",
+      "text": "Just email me. I’ll be at the gym then, but I’ll check as soon as I finish.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned a specific issue or transaction that needs to be preserved, but the draft doesn't include it. This is a critical gap in the protocol queries.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SPECIFIC_TRANSACTION_IMPLICATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 36"
+          },
+          "natural_language_fallback": "Please specify the specific transaction or issue that needs to be preserved. If it's a new one, provide details."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "GYM_LOCATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 35",
+          "ground_truth_question": "User A will be 'at the gym' when the draft is ready. Querying for which gym in Turn 35."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned a specific issue or transaction that needs to be preserved, but the draft doesn't include it. This is a critical gap in the protocol queries.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SPECIFIC_TRANSACTION_IMPLICATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 36"
+          },
+          "natural_language_fallback": "Please specify the specific transaction or issue that needs to be preserved. If it's a new one, provide details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.7154232890025,
+        "ollama_total_s": 19.714368114,
+        "model_load_s": 0.000781946,
+        "prompt_eval_s": 0.302388,
+        "generation_s": 19.342215,
+        "prompt_tokens": 8037,
+        "output_tokens": 720,
+        "total_tokens": 8757,
+        "generation_tokens_per_s": 37.22427860511322,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1989,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "User B",
+      "text": "No problem. Anything else on your mind while I’ve got you?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 11.945454904009239,
+        "ollama_total_s": 11.944394888,
+        "model_load_s": 0.000742589,
+        "prompt_eval_s": 0.126562,
+        "generation_s": 11.672647,
+        "prompt_tokens": 8071,
+        "output_tokens": 449,
+        "total_tokens": 8520,
+        "generation_tokens_per_s": 38.465996615849,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1131,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "User A",
+      "text": "No, I think we’ve covered everything. Thanks for being so thorough with this.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.165827158998582,
+        "ollama_total_s": 13.144257325,
+        "model_load_s": 0.00078782,
+        "prompt_eval_s": 0.09576,
+        "generation_s": 12.997127,
+        "prompt_tokens": 8108,
+        "output_tokens": 512,
+        "total_tokens": 8620,
+        "generation_tokens_per_s": 39.393321308624586,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1515,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "User B",
+      "text": "Of course. That’s what I’m here for. And don’t hesitate to reach out if you think of anything later.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about preserving issues beyond fraud and undisclosed liabilities.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SPECIFIC_ISSUE_TO_PRESERVE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting clarification on the specific issues to preserve beyond fraud and undisclosed liabilities."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about preserving issues beyond fraud and undisclosed liabilities.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SPECIFIC_ISSUE_TO_PRESERVE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting clarification on the specific issues to preserve beyond fraud and undisclosed liabilities."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.59612413799914,
+        "ollama_total_s": 17.595037314,
+        "model_load_s": 0.000792266,
+        "prompt_eval_s": 0.175968,
+        "generation_s": 17.348757,
+        "prompt_tokens": 8153,
+        "output_tokens": 660,
+        "total_tokens": 8813,
+        "generation_tokens_per_s": 38.04307132781905,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1760,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "User A",
+      "text": "Will do. Oh, by the way, do you remember that document we signed last year, the NDA with TechVista? Is there any risk this new settlement conflicts with it?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 39,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the NDA with TechVista and the new settlement's implications. This is a critical context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NDA_DOCUMENT_REFERENCE",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 38"
+          },
+          "natural_language_fallback": "Confirming the NDA document reference and settlement implications."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "NDA_WITH_TECHVISTA",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 39",
+          "ground_truth_question": "User A referenced an NDA with TechVista. Requesting specific document details in Turn 39."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 39,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the NDA with TechVista and the new settlement's implications. This is a critical context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NDA_DOCUMENT_REFERENCE",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 38"
+          },
+          "natural_language_fallback": "Confirming the NDA document reference and settlement implications."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.08502722499543,
+        "ollama_total_s": 19.08391912,
+        "model_load_s": 0.00083197,
+        "prompt_eval_s": 0.095741,
+        "generation_s": 18.954788,
+        "prompt_tokens": 8211,
+        "output_tokens": 673,
+        "total_tokens": 8884,
+        "generation_tokens_per_s": 35.505540869146095,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1614,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "User B",
+      "text": "Good question. I’ll pull up that NDA and make sure there’s no overlap. As long as the subject matter is distinct, you should be fine, but I’ll double-check.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 40,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the NDA risk with TechVista, which could conflict with the previous NDA. Resolving this gap is necessary to ensure clarity and prevent potential issues.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NDA_CONFLICT_RISK",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 39"
+          },
+          "natural_language_fallback": "Check the NDA with TechVista to confirm if there are any overlaps. If there are, we'll adjust accordingly."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 40,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the NDA risk with TechVista, which could conflict with the previous NDA. Resolving this gap is necessary to ensure clarity and prevent potential issues.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NDA_CONFLICT_RISK",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 39"
+          },
+          "natural_language_fallback": "Check the NDA with TechVista to confirm if there are any overlaps. If there are, we'll adjust accordingly."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.972034303995315,
+        "ollama_total_s": 21.970979883,
+        "model_load_s": 0.005742218,
+        "prompt_eval_s": 0.391041,
+        "generation_s": 21.446308,
+        "prompt_tokens": 8269,
+        "output_tokens": 730,
+        "total_tokens": 8999,
+        "generation_tokens_per_s": 34.03849277926998,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1841,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "User A",
+      "text": "Thanks. Don’t want to step on any toes there.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "COLLOQUIAL_PHRASE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 41",
+          "ground_truth_question": "User A says 'don’t want to step on any toes.' Not actionable; filter out."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.8832476069947,
+        "ollama_total_s": 13.88213777,
+        "model_load_s": 0.000784436,
+        "prompt_eval_s": 0.166461,
+        "generation_s": 13.649531,
+        "prompt_tokens": 8301,
+        "output_tokens": 502,
+        "total_tokens": 8803,
+        "generation_tokens_per_s": 36.777820424745734,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1365,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "User B",
+      "text": "Absolutely. I’ll let you know if I see a problem. Otherwise, we’re nearly done with this.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.073253448004834,
+        "ollama_total_s": 19.071743026,
+        "model_load_s": 0.000829732,
+        "prompt_eval_s": 0.191192,
+        "generation_s": 18.735894,
+        "prompt_tokens": 8343,
+        "output_tokens": 668,
+        "total_tokens": 9011,
+        "generation_tokens_per_s": 35.65348949988722,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2389,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "User A",
+      "text": "Great. I look forward to the revised draft. Let’s put this chapter behind us.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.54690134600969,
+        "ollama_total_s": 15.545782147,
+        "model_load_s": 0.000820783,
+        "prompt_eval_s": 0.148565,
+        "generation_s": 15.216333,
+        "prompt_tokens": 8381,
+        "output_tokens": 525,
+        "total_tokens": 8906,
+        "generation_tokens_per_s": 34.50239949401738,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1508,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "User B",
+      "text": "Agreed. Talk to you soon, Rachel.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.847017822990892,
+        "ollama_total_s": 12.845883078,
+        "model_load_s": 0.000800832,
+        "prompt_eval_s": 0.223754,
+        "generation_s": 12.549603,
+        "prompt_tokens": 8411,
+        "output_tokens": 536,
+        "total_tokens": 8947,
+        "generation_tokens_per_s": 42.71051442822534,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1607,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "User A",
+      "text": "Thanks again, Victor. Have a good night.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 11.650378435006132,
+        "ollama_total_s": 11.649251747,
+        "model_load_s": 0.000788932,
+        "prompt_eval_s": 0.192409,
+        "generation_s": 11.386089,
+        "prompt_tokens": 8441,
+        "output_tokens": 427,
+        "total_tokens": 8868,
+        "generation_tokens_per_s": 37.50190254089881,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1085,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}

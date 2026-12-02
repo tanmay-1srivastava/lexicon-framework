@@ -1,0 +1,4983 @@
+{
+  "dataset_id": "scenario_protocol_001",
+  "file": "legal_settig_001.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/legal_settig_001.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-27T20:22:24.776308+00:00",
+    "scenario_request": "{'summary': \"Sarah Williams, a 34-year-old freelance graphic designer in Seattle, is meeting with her attorney at a small law firm to discuss options following a corporate client's breach of contract and nonpayment for three months of work. Sarah, recently injured and concerned about the financial and reputational impact, receives legal advice on evidence collection, confidentiality, litigation vs. settlement, and mediation strategies.\", 'relationship': 'Client / Attorney'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:36310/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 13,
+    "qwen_predicted_gaps": 48,
+    "detected_ground_truth_gaps": 3,
+    "missed_ground_truth_gaps": 10,
+    "detected_but_bad_question": 2,
+    "true_positives": 1,
+    "false_negatives": 12,
+    "false_positive_gaps": 45,
+    "detection_recall": 0.23076923076923078,
+    "detection_precision": 0.0625,
+    "detection_f1": 0.09836065573770492,
+    "true_positive_rate_at_threshold": 0.07692307692307693,
+    "strict_end_to_end_precision_at_threshold": 0.020833333333333332,
+    "end_to_end_f1_at_threshold": 0.03278688524590164,
+    "false_positive_discovery_rate": 0.9375,
+    "false_positives_per_turn": 0.6081081081081081,
+    "turn_level": {
+      "turns": 74,
+      "tp": 10,
+      "fp": 38,
+      "fn": 3,
+      "tn": 23,
+      "precision": 0.20833333333333334,
+      "recall": 0.7692307692307693,
+      "f1": 0.32786885245901637,
+      "false_positive_rate": 0.6229508196721312,
+      "specificity": 0.3770491803278688,
+      "accuracy": 0.44594594594594594
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 3,
+      "intent_accuracy": 1.0,
+      "urgency_accuracy": 0.3333333333333333,
+      "value_accuracy": 1.0,
+      "mean_slot_similarity": 0.7562513289270063,
+      "mean_question_similarity": 0.7216972142429569
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 10,
+        "detected": 3,
+        "true_positives": 1,
+        "detection_recall": 0.3,
+        "true_positive_rate": 0.1
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 3,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 74,
+    "median_latency_per_turn_s": 17.74466193349508,
+    "mean_latency_per_turn_s": 22.909952184121277,
+    "total_prompt_tokens": 561568,
+    "total_output_tokens": 62377,
+    "json_parse_failures": 1,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 74,
+    "turns_hit_num_predict_limit": 1,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 1,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The user mentioned their ankle, which could be a sensitive topic. The assistant needs to resolve this to ensure accuracy.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ANkle_INFORMATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the user to clarify their ankle issue if it's a sensitive topic."
+    },
+    {
+      "trigger_turn_id": 2,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about the original contract, which is a missing piece of information. The assistant should resolve this by asking for the contract details.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CONTRACT_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please provide the original contract details so we can proceed."
+    },
+    {
+      "trigger_turn_id": 4,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the client's email chain, which was missing. The protocol payload resolves this by asking for confirmation.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_EMAIL_CHAIN",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the client's email chain details."
+    },
+    {
+      "trigger_turn_id": 5,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned sending the contract but did not specify the client's side in the email chain. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_SIDE_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the client's context is needed for the email chain."
+    },
+    {
+      "trigger_turn_id": 7,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the message from last Friday, which is a critical part of the evidence collection process. The assistant needs to confirm if this message is part of the records.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EVIDENCE_COLLECTION_MESSAGE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please confirm if the message from last Friday is included in the records."
+    },
+    {
+      "trigger_turn_id": 9,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A requested to use their phone for the breach and nonpayment details, but no specific information was provided. This is a critical missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "BREACH_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 10"
+      },
+      "natural_language_fallback": "Please provide the breach details and nonpayment specifics for further action."
+    },
+    {
+      "trigger_turn_id": 13,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about client name in the complaint. The assistant needs to resolve this to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_NAME",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 12"
+      },
+      "natural_language_fallback": "Requesting confirmation of client name in the complaint."
+    },
+    {
+      "trigger_turn_id": 14,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about the client's legal entity name in the final request. This is a missing information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_LEGAL_ENTITY_NAME",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the client's legal entity name in the complaint."
+    },
+    {
+      "trigger_turn_id": 15,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the client's legal entity name in the complaint. This is a missing context needed for confidentiality.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_LEGAL_ENTITY",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the client's legal entity name and ensure confidentiality is properly set."
+    },
+    {
+      "trigger_turn_id": 16,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about the client's name in the complaint. This is a critical missing context for legal documents.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_NAME",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the client's name and title in the complaint."
+    },
+    {
+      "trigger_turn_id": 17,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the client's name in the complaint. The assistant needs to resolve this gap by asking for the client's legal entity name.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_LEGAL_ENTITY",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the client's legal entity name in the complaint."
+    },
+    {
+      "trigger_turn_id": 18,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Sarah asked about the client's legal entity name in the complaint. This is a missing context point.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_LEGAL_ENTITY_NAME",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the client's legal entity name and provide details."
+    },
+    {
+      "trigger_turn_id": 19,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the client's name in the complaint. The protocol query should resolve this by asking for the client's name in the complaint. The reason is that the client's name is needed for legal documentation, and urgency is set to routine.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_NAME",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the client's name in the complaint. Please provide the name so we can proceed."
+    },
+    {
+      "trigger_turn_id": 20,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about the client's response, but no entity was mentioned. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_ENTITY_IDENTITY",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the client's identity in the filing. If not provided, request clarification."
+    },
+    {
+      "trigger_turn_id": 21,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about sending emails, which is a protocol query to confirm the next step.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "EMAIL_SENDMENT_CONFIRMATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming email sending process and request for confirmation."
+    },
+    {
+      "trigger_turn_id": 22,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about sending another email to the client. This is a missing context about the email sending process.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EMAIL_SENDING_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 15"
+      },
+      "natural_language_fallback": "Requesting confirmation that the email sending process is set up for the client."
+    },
+    {
+      "trigger_turn_id": 24,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about the client's legal entity name in the initial filing. This is a critical missing information for the protocol query.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_LEGAL_ENTITY",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the client's legal entity name in the initial filing."
+    },
+    {
+      "trigger_turn_id": 25,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the client's legal entity name in the complaint. This is a missing context for resolving the breach of contract and nonpayment issue.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_LEGAL_ENTITY_NAME",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the client's legal entity name and follow-up email details."
+    },
+    {
+      "trigger_turn_id": 26,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the invoice they disputed. This is a missing context for the protocol query.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "INVOICE_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting the invoice details from the user."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about evidence collection and confidentiality details, which are critical for legal procedures.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EVIDENCE_COLLECTION_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation on specific evidence details and confidentiality protocols."
+    },
+    {
+      "trigger_turn_id": 29,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Sarah requested evidence collection, but the invoice was in her email archive. Need to confirm if it's included.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EVIDENCE_INVOICE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 26"
+      },
+      "natural_language_fallback": "Check if the invoice is included in the documents. If not, request it."
+    },
+    {
+      "trigger_turn_id": 31,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the timeline for evidence collection, which is missing. The assistant needs to clarify the exact dates or steps involved.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EVIDENCE_COLLECTION_TIMELINE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 27"
+      },
+      "natural_language_fallback": "Requesting confirmation on the timeline details."
+    },
+    {
+      "trigger_turn_id": 32,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about the availability of Wednesday morning, which is a missing context for the next steps.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "TIME_SLOT_AVAILABILITY",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the availability of Wednesday morning. If there's a conflict, please clarify."
+    },
+    {
+      "trigger_turn_id": 33,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked if they should share their log with someone, which is a missing context. The protocol payload resolves the missing context, and urgency is routine.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "LOG_SHARE_REQUEST",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if sharing is needed."
+    },
+    {
+      "trigger_turn_id": 35,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the meaning of the discovery phase, which is a legal term. This is a missing context for the protocol.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DISCOVERY_PHASE_DEFINITION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Provide a brief definition of the discovery phase in legal terms."
+    },
+    {
+      "trigger_turn_id": 36,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the meaning of the discovery phase for Sarah Williams. This is a missing information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DISCOVERY_PHASE_DESCRIPTION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the purpose of the discovery phase for Sarah Williams."
+    },
+    {
+      "trigger_turn_id": 38,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Sarah's attorney needs to confirm the discovery phase and evidence collection process details. This ensures all legal requirements are met.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EVIDENCE_COLLECTION_PROCESS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 35"
+      },
+      "natural_language_fallback": "Please specify the evidence collection steps and confidentiality measures."
+    },
+    {
+      "trigger_turn_id": 41,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the meaning of 'that' in the discovery phase; the assistant did not specify the context. This is a critical information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DISCOVERY_PHASE_DEFINITION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Clarify the definition of 'that' in the discovery phase. If unsure, ask for clarification."
+    },
+    {
+      "trigger_turn_id": 42,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the client's name and title in the complaint. This is a missing context needed for legal documents.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_NAME",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 43"
+      },
+      "natural_language_fallback": "Confirming the client's name and title in the complaint. Please provide the necessary details."
+    },
+    {
+      "trigger_turn_id": 43,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the company rep's identity, which is a missing context. The assistant needs to resolve this to proceed with the legal process.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "COMPANY_REP_IDENTITY",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 44"
+      },
+      "natural_language_fallback": "Requesting the company rep's name and contact information."
+    },
+    {
+      "trigger_turn_id": 44,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the location and sensitive tracking of Dr. Lee's office. The assistant provided the location but didn't specify the tracking details.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DRIVER_OF_SENSITIVE_TRACKING",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 45"
+      },
+      "natural_language_fallback": "Confirm the location and tracking details once provided."
+    },
+    {
+      "trigger_turn_id": 49,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the 'discovery phase' and 'confidential' documents. The assistant needs clarification on these terms to proceed.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DISCOVERY_PHASE_TYPE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 48"
+      },
+      "natural_language_fallback": "Clarify the definition of 'discovery phase' and 'confidential documents' to proceed."
+    },
+    {
+      "trigger_turn_id": 51,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the 'discovery phase' and 'confidential' documents, which are part of the evidence collection process. However, the conversation transcript does not mention these details, indicating a missing information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DISCOVERY_PHASE_DOCUMENTS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please provide details about the discovery phase and confidential documents to ensure proper handling."
+    },
+    {
+      "trigger_turn_id": 52,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the 'discovery phase' and 'confidential' documents. The assistant's response didn't elaborate further, so a protocol query is needed to ensure accuracy.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DISCOVERY_PHASE_PROCESS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 53"
+      },
+      "natural_language_fallback": "Please clarify the process for handling confidential documents during the discovery phase."
+    },
+    {
+      "trigger_turn_id": 54,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The 'discovery phase' is a missing context for exchanging evidence with the client. The protocol payload should resolve this gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DISCOVERY_PHASE",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 53"
+      },
+      "natural_language_fallback": "Confirm the handling of the discovery phase and confidentiality details."
+    },
+    {
+      "trigger_turn_id": 55,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the discovery phase, which is a missing context for the protocol. The assistant's response didn't address this, so a protocol query is needed.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DISCOVERY_PHASE_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting clarification on the discovery phase's details for the protocol."
+    },
+    {
+      "trigger_turn_id": 56,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User asked about confidentiality of documents. Assistant didn't address it directly.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CONFIDENTIAL_DOCUMENTS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm confidentiality of documents. If not addressed, request clarification."
+    },
+    {
+      "trigger_turn_id": 57,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about mediation fees, which is a missing context. The protocol payload should resolve this by asking about the fees. The natural language fallback can be a question to confirm the fees.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FEES",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Can you clarify the fees involved in mediation?"
+    },
+    {
+      "trigger_turn_id": 60,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the client's name and mediation process. The assistant needs to resolve these gaps to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLIENT_NAME",
+        "urgency": "ROUTINE",
+        "context_ref": "turn 48"
+      },
+      "natural_language_fallback": "Requesting confirmation on the client's name and mediation details."
+    },
+    {
+      "trigger_turn_id": 64,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the timeline for the mediation process. This is a critical missing piece for the assistant to resolve the evidence collection and confidentiality aspects.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "EVIDENCE_COLLECTION_TIMELINE",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 6"
+      },
+      "natural_language_fallback": "Confirm the timeline and details of the evidence collection process."
+    },
+    {
+      "trigger_turn_id": 65,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about confidentiality handling and mediation strategies. Need to confirm the process for those areas.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CONFIDENTIAL_HANDLING_METHOD",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 61"
+      },
+      "natural_language_fallback": "Confirm the confidentiality protocol and mediation steps for the meeting."
+    },
+    {
+      "trigger_turn_id": 66,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Requesting the mediator's name and confirmation of mediation fees to resolve missing information.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MEDIAN_NAME",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the mediator's identity and fees with the provided information."
+    },
+    {
+      "trigger_turn_id": 67,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Sarah's discovery phase request is missing details about evidence exchange process and confidentiality.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "DISCOVERY_EVIDENCE_PROCESS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Could you provide details on how to exchange evidence with the client during the discovery phase?"
+    },
+    {
+      "trigger_turn_id": 68,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned the contract, but no protocol query was made.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CONTRACT_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the contract details with the assistant."
+    },
+    {
+      "trigger_turn_id": 69,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about mediation details, which is a protocol query to confirm the process. The session ends with a wrap-up, so this is a necessary action.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MEDICATION_MEDIATION_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the mediation details with the firm."
+    },
+    {
+      "trigger_turn_id": 72,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Sarah needs to confirm if confidential documents are included in the request.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CONFIDENTIAL_DOCUMENTS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if confidential documents are included in the request. Please specify if they need to be sent or reviewed."
+    },
+    {
+      "trigger_turn_id": 73,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A is in a meeting with their attorney about evidence collection and legal strategies. The protocol query should resolve the missing context on evidence sources and confidentiality details.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EVIDENCE_SOURCE_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the evidence collection steps and confidentiality requirements."
+    },
+    {
+      "trigger_turn_id": 74,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Sarah's attorney is discussing confidentiality and mediation strategies. The assistant needs to resolve any missing information about these topics.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CONFIDENTIAL_DOCUMENTS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 75"
+      },
+      "natural_language_fallback": "Confirming the confidentiality details and mediation strategies."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "User A",
+      "text": "Thanks for meeting me here. I wasn't sure I'd make it with my ankle like this.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 1,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user mentioned their ankle, which could be a sensitive topic. The assistant needs to resolve this to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ANkle_INFORMATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to clarify their ankle issue if it's a sensitive topic."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 1,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user mentioned their ankle, which could be a sensitive topic. The assistant needs to resolve this to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ANkle_INFORMATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to clarify their ankle issue if it's a sensitive topic."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.12049483699957,
+        "ollama_total_s": 17.119321086,
+        "model_load_s": 0.000808756,
+        "prompt_eval_s": 0.031457,
+        "generation_s": 17.03165,
+        "prompt_tokens": 6236,
+        "output_tokens": 631,
+        "total_tokens": 6867,
+        "generation_tokens_per_s": 37.048671150475734,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1562,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "User B",
+      "text": "Of course, Sarah. I'm glad you're able to come in. Let's get started. Did you bring the original contract?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 2,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the original contract, which is a missing piece of information. The assistant should resolve this by asking for the contract details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONTRACT_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please provide the original contract details so we can proceed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 2,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the original contract, which is a missing piece of information. The assistant should resolve this by asking for the contract details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONTRACT_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please provide the original contract details so we can proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.49016895800014,
+        "ollama_total_s": 18.489073681,
+        "model_load_s": 0.000695993,
+        "prompt_eval_s": 0.032534999,
+        "generation_s": 18.403904,
+        "prompt_tokens": 6282,
+        "output_tokens": 628,
+        "total_tokens": 6910,
+        "generation_tokens_per_s": 34.1231947308571,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1460,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "User A",
+      "text": "I have it on my laptop—can I email it to you from here?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 24.680806727003073,
+        "ollama_total_s": 24.672984375,
+        "model_load_s": 0.000761545,
+        "prompt_eval_s": 0.086118,
+        "generation_s": 24.465404,
+        "prompt_tokens": 6317,
+        "output_tokens": 856,
+        "total_tokens": 7173,
+        "generation_tokens_per_s": 34.9881816789128,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2838,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "User B",
+      "text": "Yes, send it to the firm address. Do you also have the chain of emails with the client about payments?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 1,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 0.7820597015850681,
+          "question_similarity": 0.6851175919273591,
+          "is_true_positive": false,
+          "predicted_target_slot": "CLIENT_EMAIL_CHAIN",
+          "ground_truth_target_slot": "EMAIL_CHAIN_RELEVANT_TO_PAYMENT",
+          "predicted_question": "Confirm the client's email chain details.",
+          "ground_truth_question": "User B requested the chain of emails relating to payment. Requesting details of relevant email correspondence.",
+          "predicted_context_ref": "",
+          "ground_truth_context_ref": "Turn 4",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": true,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "IMMEDIATE",
+          "urgency_match": false,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the client's email chain, which was missing. The protocol payload resolves this by asking for confirmation.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_EMAIL_CHAIN",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's email chain details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.266437615005998,
+        "ollama_total_s": 16.965547554,
+        "model_load_s": 0.000840434,
+        "prompt_eval_s": 0.130501,
+        "generation_s": 16.806043,
+        "prompt_tokens": 6359,
+        "output_tokens": 640,
+        "total_tokens": 6999,
+        "generation_tokens_per_s": 38.08154007460293,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1599,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "User A",
+      "text": "Most of it. Some exchanges happened on my phone, but I can forward those tonight.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 5,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned sending the contract but did not specify the client's side in the email chain. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_SIDE_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the client's context is needed for the email chain."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 5,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned sending the contract but did not specify the client's side in the email chain. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_SIDE_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the client's context is needed for the email chain."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.147078661990236,
+        "ollama_total_s": 19.146010189,
+        "model_load_s": 0.004288717,
+        "prompt_eval_s": 0.029229,
+        "generation_s": 19.057475,
+        "prompt_tokens": 6396,
+        "output_tokens": 709,
+        "total_tokens": 7105,
+        "generation_tokens_per_s": 37.203249643512585,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1876,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "User B",
+      "text": "That's fine. We'll need all records, especially those after the breach.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.198583349992987,
+        "ollama_total_s": 15.197482925,
+        "model_load_s": 0.00072845,
+        "prompt_eval_s": 0.018174,
+        "generation_s": 15.093326,
+        "prompt_tokens": 6431,
+        "output_tokens": 588,
+        "total_tokens": 7019,
+        "generation_tokens_per_s": 38.957616101315246,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1934,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "User A",
+      "text": "What about the message that came in last Friday? Should I include that one?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the message from last Friday, which is a critical part of the evidence collection process. The assistant needs to confirm if this message is part of the records.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EVIDENCE_COLLECTION_MESSAGE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please confirm if the message from last Friday is included in the records."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "MESSAGE_DATE_AND_CONTENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 7",
+          "ground_truth_question": "User A referred to a message received last Friday. Requesting the message's timestamp and content."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the message from last Friday, which is a critical part of the evidence collection process. The assistant needs to confirm if this message is part of the records.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EVIDENCE_COLLECTION_MESSAGE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please confirm if the message from last Friday is included in the records."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.178222497997922,
+        "ollama_total_s": 18.177200736,
+        "model_load_s": 0.004917698,
+        "prompt_eval_s": 0.036982,
+        "generation_s": 18.048648,
+        "prompt_tokens": 6466,
+        "output_tokens": 678,
+        "total_tokens": 7144,
+        "generation_tokens_per_s": 37.56514061330245,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1723,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "User B",
+      "text": "Definitely. Everything sent after you noticed the issue, and anything from their side is relevant.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.17518855301023,
+        "ollama_total_s": 20.1741325,
+        "model_load_s": 0.001903892,
+        "prompt_eval_s": 0.10108,
+        "generation_s": 19.95994,
+        "prompt_tokens": 6504,
+        "output_tokens": 764,
+        "total_tokens": 7268,
+        "generation_tokens_per_s": 38.276668166337174,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2687,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "User A",
+      "text": "Understood. Is it okay if I use my phone for that later? I didn't bring it today.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested to use their phone for the breach and nonpayment details, but no specific information was provided. This is a critical missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BREACH_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 10"
+          },
+          "natural_language_fallback": "Please provide the breach details and nonpayment specifics for further action."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested to use their phone for the breach and nonpayment details, but no specific information was provided. This is a critical missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BREACH_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 10"
+          },
+          "natural_language_fallback": "Please provide the breach details and nonpayment specifics for further action."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.990824531996623,
+        "ollama_total_s": 16.989757558,
+        "model_load_s": 0.00077397,
+        "prompt_eval_s": 0.019986,
+        "generation_s": 16.872198,
+        "prompt_tokens": 6545,
+        "output_tokens": 662,
+        "total_tokens": 7207,
+        "generation_tokens_per_s": 39.236144573457466,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1555,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "User B",
+      "text": "Of course. Just send those tonight. Now, this place is secure. We can talk confidentially here.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.634969505001209,
+        "ollama_total_s": 14.633877405,
+        "model_load_s": 0.000832218,
+        "prompt_eval_s": 0.024549,
+        "generation_s": 14.461289,
+        "prompt_tokens": 6590,
+        "output_tokens": 518,
+        "total_tokens": 7108,
+        "generation_tokens_per_s": 35.81976682714798,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1517,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "User A",
+      "text": "Thanks. I'm nervous about sharing too much—I'm worried about my reputation.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.425804589001928,
+        "ollama_total_s": 16.424723275,
+        "model_load_s": 0.004011425,
+        "prompt_eval_s": 0.021329,
+        "generation_s": 16.307101,
+        "prompt_tokens": 6626,
+        "output_tokens": 614,
+        "total_tokens": 7240,
+        "generation_tokens_per_s": 37.652308647625354,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1889,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "User B",
+      "text": "Everything said in this room remains confidential. No details leave here without your permission.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.173736400000053,
+        "ollama_total_s": 16.172634256,
+        "model_load_s": 0.00079216,
+        "prompt_eval_s": 0.022424,
+        "generation_s": 16.034597,
+        "prompt_tokens": 6662,
+        "output_tokens": 581,
+        "total_tokens": 7243,
+        "generation_tokens_per_s": 36.234150443568986,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1814,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "User A",
+      "text": "Okay. So, about the client—do I name them in the complaint, or use their corporate title?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 1,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "question",
+          "slot_similarity": 0.6972932710490017,
+          "question_similarity": 0.8791489621270744,
+          "is_true_positive": true,
+          "predicted_target_slot": "CLIENT_NAME",
+          "ground_truth_target_slot": "CLIENT_LEGAL_ENTITY_NAME",
+          "predicted_question": "Requesting confirmation of client name in the complaint.",
+          "ground_truth_question": "User A seeks clarification on naming the client in the complaint. Requesting client's corporate/legal entity name.",
+          "predicted_context_ref": "Turn 12",
+          "ground_truth_context_ref": "Turn 13",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": true,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "IMMEDIATE",
+          "urgency_match": false,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about client name in the complaint. The assistant needs to resolve this to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 12"
+          },
+          "natural_language_fallback": "Requesting confirmation of client name in the complaint."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.349141001002863,
+        "ollama_total_s": 17.348088347,
+        "model_load_s": 0.001979866,
+        "prompt_eval_s": 0.088379,
+        "generation_s": 17.238142,
+        "prompt_tokens": 6704,
+        "output_tokens": 676,
+        "total_tokens": 7380,
+        "generation_tokens_per_s": 39.21536323346217,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1726,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "User B",
+      "text": "In the initial filing, we need their legal entity name. Later, we can adjust public disclosures as needed.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the client's legal entity name in the final request. This is a missing information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_LEGAL_ENTITY_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's legal entity name in the complaint."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the client's legal entity name in the final request. This is a missing information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_LEGAL_ENTITY_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's legal entity name in the complaint."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.138047827000264,
+        "ollama_total_s": 18.13692786,
+        "model_load_s": 0.000780585,
+        "prompt_eval_s": 0.024499,
+        "generation_s": 18.077499,
+        "prompt_tokens": 6746,
+        "output_tokens": 684,
+        "total_tokens": 7430,
+        "generation_tokens_per_s": 37.8370923986775,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1838,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "User A",
+      "text": "Got it. And if I mention 'them' in other documents, do you need me to clarify every time?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the client's legal entity name in the complaint. This is a missing context needed for confidentiality.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_LEGAL_ENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's legal entity name and ensure confidentiality is properly set."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the client's legal entity name in the complaint. This is a missing context needed for confidentiality.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_LEGAL_ENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's legal entity name and ensure confidentiality is properly set."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.288642821004032,
+        "ollama_total_s": 20.287604483,
+        "model_load_s": 0.000695971,
+        "prompt_eval_s": 0.11328,
+        "generation_s": 20.154123,
+        "prompt_tokens": 6789,
+        "output_tokens": 746,
+        "total_tokens": 7535,
+        "generation_tokens_per_s": 37.01475871711213,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2135,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "User B",
+      "text": "For now, yes. Ambiguity can cause problems in legal papers.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the client's name in the complaint. This is a critical missing context for legal documents.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's name and title in the complaint."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the client's name in the complaint. This is a critical missing context for legal documents.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's name and title in the complaint."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.540237315013655,
+        "ollama_total_s": 18.539030768,
+        "model_load_s": 0.000704702,
+        "prompt_eval_s": 0.04706,
+        "generation_s": 18.470347,
+        "prompt_tokens": 6824,
+        "output_tokens": 665,
+        "total_tokens": 7489,
+        "generation_tokens_per_s": 36.00365493945512,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1689,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "User A",
+      "text": "Understood. 'They' haven't responded since last week. Should I send another follow-up email today?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the client's name in the complaint. The assistant needs to resolve this gap by asking for the client's legal entity name.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_LEGAL_ENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's legal entity name in the complaint."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CLIENT_RESPONDENT_ENTITY",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 17",
+          "ground_truth_question": "User A referenced 'they' not responding. Requesting clarification of organization/contact."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the client's name in the complaint. The assistant needs to resolve this gap by asking for the client's legal entity name.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_LEGAL_ENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's legal entity name in the complaint."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.499005425997893,
+        "ollama_total_s": 16.491291963,
+        "model_load_s": 0.013409355,
+        "prompt_eval_s": 0.027481,
+        "generation_s": 16.427802,
+        "prompt_tokens": 6866,
+        "output_tokens": 618,
+        "total_tokens": 7484,
+        "generation_tokens_per_s": 37.619153189209364,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1490,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "User B",
+      "text": "Yes, document every attempt. Forward a copy to me as well.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Sarah asked about the client's legal entity name in the complaint. This is a missing context point.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_LEGAL_ENTITY_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's legal entity name and provide details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Sarah asked about the client's legal entity name in the complaint. This is a missing context point.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_LEGAL_ENTITY_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's legal entity name and provide details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.757552228998975,
+        "ollama_total_s": 17.756452287,
+        "model_load_s": 0.000719531,
+        "prompt_eval_s": 0.026588,
+        "generation_s": 17.603918,
+        "prompt_tokens": 6900,
+        "output_tokens": 633,
+        "total_tokens": 7533,
+        "generation_tokens_per_s": 35.95790437106103,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1601,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "User A",
+      "text": "Will do. If they reach out this afternoon, should I call you right away?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the client's name in the complaint. The protocol query should resolve this by asking for the client's name in the complaint. The reason is that the client's name is needed for legal documentation, and urgency is set to routine.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's name in the complaint. Please provide the name so we can proceed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the client's name in the complaint. The protocol query should resolve this by asking for the client's name in the complaint. The reason is that the client's name is needed for legal documentation, and urgency is set to routine.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's name in the complaint. Please provide the name so we can proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.837455622997368,
+        "ollama_total_s": 17.836295966,
+        "model_load_s": 0.004484172,
+        "prompt_eval_s": 0.07946,
+        "generation_s": 17.689101,
+        "prompt_tokens": 6937,
+        "output_tokens": 637,
+        "total_tokens": 7574,
+        "generation_tokens_per_s": 36.01087471884524,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1414,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "User B",
+      "text": "If it's urgent or seems like an offer, yes. Otherwise, keep a record and update me at our next meeting.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the client's response, but no entity was mentioned. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_ENTITY_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's identity in the filing. If not provided, request clarification."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the client's response, but no entity was mentioned. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_ENTITY_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's identity in the filing. If not provided, request clarification."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.950266989995725,
+        "ollama_total_s": 20.915379359,
+        "model_load_s": 0.002077005,
+        "prompt_eval_s": 0.040532,
+        "generation_s": 20.782417,
+        "prompt_tokens": 6982,
+        "output_tokens": 719,
+        "total_tokens": 7701,
+        "generation_tokens_per_s": 34.596553423021014,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1971,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "User A",
+      "text": "Okay. You said 'next meeting'—should I book one now, or after I send the documents?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about sending emails, which is a protocol query to confirm the next step.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "EMAIL_SENDMENT_CONFIRMATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming email sending process and request for confirmation."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about sending emails, which is a protocol query to confirm the next step.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "EMAIL_SENDMENT_CONFIRMATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming email sending process and request for confirmation."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.323728721996304,
+        "ollama_total_s": 17.322549369,
+        "model_load_s": 0.000702192,
+        "prompt_eval_s": 0.028989,
+        "generation_s": 17.23886,
+        "prompt_tokens": 7024,
+        "output_tokens": 634,
+        "total_tokens": 7658,
+        "generation_tokens_per_s": 36.77737390987571,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1414,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "User B",
+      "text": "Book after sending the documents. We'll review together then.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about sending another email to the client. This is a missing context about the email sending process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EMAIL_SENDING_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Requesting confirmation that the email sending process is set up for the client."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about sending another email to the client. This is a missing context about the email sending process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EMAIL_SENDING_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Requesting confirmation that the email sending process is set up for the client."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.789272302004974,
+        "ollama_total_s": 17.788128832,
+        "model_load_s": 0.000780591,
+        "prompt_eval_s": 0.155531,
+        "generation_s": 17.611506,
+        "prompt_tokens": 7056,
+        "output_tokens": 671,
+        "total_tokens": 7727,
+        "generation_tokens_per_s": 38.100092064812635,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1765,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "User A",
+      "text": "Alright. Today was a squeeze, but next week should be better. Is Wednesday morning open?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.0292355799902,
+        "ollama_total_s": 15.028192077,
+        "model_load_s": 0.000810622,
+        "prompt_eval_s": 0.026929,
+        "generation_s": 14.932365,
+        "prompt_tokens": 7095,
+        "output_tokens": 592,
+        "total_tokens": 7687,
+        "generation_tokens_per_s": 39.6454279010726,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1878,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "User B",
+      "text": "Let me check. Yes—10:00 AM Wednesday is available in this same room.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the client's legal entity name in the initial filing. This is a critical missing information for the protocol query.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_LEGAL_ENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's legal entity name in the initial filing."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the client's legal entity name in the initial filing. This is a critical missing information for the protocol query.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_LEGAL_ENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's legal entity name in the initial filing."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 14.748633379000239,
+        "ollama_total_s": 14.74756877,
+        "model_load_s": 0.000743299,
+        "prompt_eval_s": 0.040763,
+        "generation_s": 14.658495,
+        "prompt_tokens": 7135,
+        "output_tokens": 591,
+        "total_tokens": 7726,
+        "generation_tokens_per_s": 40.31791804001707,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1376,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "User A",
+      "text": "Perfect. I'll send the request after I get home.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the client's legal entity name in the complaint. This is a missing context for resolving the breach of contract and nonpayment issue.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_LEGAL_ENTITY_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's legal entity name and follow-up email details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the client's legal entity name in the complaint. This is a missing context for resolving the breach of contract and nonpayment issue.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_LEGAL_ENTITY_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the client's legal entity name and follow-up email details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.238518900994677,
+        "ollama_total_s": 17.237430542,
+        "model_load_s": 0.000753222,
+        "prompt_eval_s": 0.028328,
+        "generation_s": 17.149283,
+        "prompt_tokens": 7167,
+        "output_tokens": 677,
+        "total_tokens": 7844,
+        "generation_tokens_per_s": 39.47686909126171,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1744,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "User B",
+      "text": "Great. Now, regarding evidence, do you have that invoice they disputed?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the invoice they disputed. This is a missing context for the protocol query.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INVOICE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting the invoice details from the user."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the invoice they disputed. This is a missing context for the protocol query.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INVOICE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting the invoice details from the user."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 23.128211841991288,
+        "ollama_total_s": 23.127110542,
+        "model_load_s": 0.000715656,
+        "prompt_eval_s": 0.128326,
+        "generation_s": 22.976218,
+        "prompt_tokens": 7202,
+        "output_tokens": 881,
+        "total_tokens": 8083,
+        "generation_tokens_per_s": 38.343995517452,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2608,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "User A",
+      "text": "Yes, it's in my email archive—I'll include it with the rest.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.252141528995708,
+        "ollama_total_s": 15.25107979,
+        "model_load_s": 0.000753613,
+        "prompt_eval_s": 0.028166,
+        "generation_s": 15.200322,
+        "prompt_tokens": 7238,
+        "output_tokens": 611,
+        "total_tokens": 7849,
+        "generation_tokens_per_s": 40.196516889576415,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1992,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "User B",
+      "text": "Any related attachments, like delivery confirmations or project files?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about evidence collection and confidentiality details, which are critical for legal procedures.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EVIDENCE_COLLECTION_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation on specific evidence details and confidentiality protocols."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about evidence collection and confidentiality details, which are critical for legal procedures.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EVIDENCE_COLLECTION_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation on specific evidence details and confidentiality protocols."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.492028252003365,
+        "ollama_total_s": 17.490890357,
+        "model_load_s": 0.000728421,
+        "prompt_eval_s": 0.11508,
+        "generation_s": 17.273168,
+        "prompt_tokens": 7270,
+        "output_tokens": 614,
+        "total_tokens": 7884,
+        "generation_tokens_per_s": 35.54646142502638,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1555,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "User A",
+      "text": "I've got those on my phone—'it' has most of my files.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 29,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Sarah requested evidence collection, but the invoice was in her email archive. Need to confirm if it's included.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EVIDENCE_INVOICE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 26"
+          },
+          "natural_language_fallback": "Check if the invoice is included in the documents. If not, request it."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "DEVICE_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 29",
+          "ground_truth_question": "User A referred to 'it' (her phone) for files. Not actionable information."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 29,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Sarah requested evidence collection, but the invoice was in her email archive. Need to confirm if it's included.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EVIDENCE_INVOICE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 26"
+          },
+          "natural_language_fallback": "Check if the invoice is included in the documents. If not, request it."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.36882283500745,
+        "ollama_total_s": 17.367699837,
+        "model_load_s": 0.002011411,
+        "prompt_eval_s": 0.087833,
+        "generation_s": 17.255794,
+        "prompt_tokens": 7307,
+        "output_tokens": 688,
+        "total_tokens": 7995,
+        "generation_tokens_per_s": 39.87066604990764,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1781,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "User B",
+      "text": "Excellent. Forward anything you think could support your claim.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 36.69046143999731,
+        "ollama_total_s": 36.689384891,
+        "model_load_s": 0.00073552,
+        "prompt_eval_s": 0.058123,
+        "generation_s": 36.498624,
+        "prompt_tokens": 7338,
+        "output_tokens": 1414,
+        "total_tokens": 8752,
+        "generation_tokens_per_s": 38.741186517058836,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5890,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "User A",
+      "text": "Will do. About the timeline—do you need exact dates for every step or just the main events?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline for evidence collection, which is missing. The assistant needs to clarify the exact dates or steps involved.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EVIDENCE_COLLECTION_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 27"
+          },
+          "natural_language_fallback": "Requesting confirmation on the timeline details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline for evidence collection, which is missing. The assistant needs to clarify the exact dates or steps involved.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EVIDENCE_COLLECTION_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 27"
+          },
+          "natural_language_fallback": "Requesting confirmation on the timeline details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.258493596003973,
+        "ollama_total_s": 18.242266126,
+        "model_load_s": 0.000842438,
+        "prompt_eval_s": 0.031754,
+        "generation_s": 18.127726,
+        "prompt_tokens": 7379,
+        "output_tokens": 684,
+        "total_tokens": 8063,
+        "generation_tokens_per_s": 37.73225610316484,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1786,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "User B",
+      "text": "Main events are fine, but more detail helps if this goes to mediation or court.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the availability of Wednesday morning, which is a missing context for the next steps.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "TIME_SLOT_AVAILABILITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the availability of Wednesday morning. If there's a conflict, please clarify."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the availability of Wednesday morning, which is a missing context for the next steps.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "TIME_SLOT_AVAILABILITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the availability of Wednesday morning. If there's a conflict, please clarify."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.007434819999617,
+        "ollama_total_s": 17.006327691,
+        "model_load_s": 0.004343697,
+        "prompt_eval_s": 0.11398,
+        "generation_s": 16.861545999,
+        "prompt_tokens": 7416,
+        "output_tokens": 683,
+        "total_tokens": 8099,
+        "generation_tokens_per_s": 40.50636875411699,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1709,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "User A",
+      "text": "Alright. I kept a log in my calendar app—should I share that?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if they should share their log with someone, which is a missing context. The protocol payload resolves the missing context, and urgency is routine.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LOG_SHARE_REQUEST",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if sharing is needed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if they should share their log with someone, which is a missing context. The protocol payload resolves the missing context, and urgency is routine.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LOG_SHARE_REQUEST",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if sharing is needed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 15.95568453001033,
+        "ollama_total_s": 15.951531018,
+        "model_load_s": 0.000795636,
+        "prompt_eval_s": 0.038848,
+        "generation_s": 15.813503,
+        "prompt_tokens": 7452,
+        "output_tokens": 643,
+        "total_tokens": 8095,
+        "generation_tokens_per_s": 40.66145243087505,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1508,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "User B",
+      "text": "Yes, export your calendar for the contract period and send it securely.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.718038148988853,
+        "ollama_total_s": 12.681927206,
+        "model_load_s": 0.001087523,
+        "prompt_eval_s": 0.172607,
+        "generation_s": 12.208275,
+        "prompt_tokens": 7486,
+        "output_tokens": 449,
+        "total_tokens": 7935,
+        "generation_tokens_per_s": 36.77833272923488,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1170,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "User A",
+      "text": "Can do. By the way, the 'discovery phase'—what does that mean for me?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the meaning of the discovery phase, which is a legal term. This is a missing context for the protocol.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_DEFINITION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Provide a brief definition of the discovery phase in legal terms."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the meaning of the discovery phase, which is a legal term. This is a missing context for the protocol.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_DEFINITION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Provide a brief definition of the discovery phase in legal terms."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.769223889990826,
+        "ollama_total_s": 17.764052246,
+        "model_load_s": 0.00084078,
+        "prompt_eval_s": 0.10694,
+        "generation_s": 17.533129,
+        "prompt_tokens": 7527,
+        "output_tokens": 695,
+        "total_tokens": 8222,
+        "generation_tokens_per_s": 39.639245225424396,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1780,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "User B",
+      "text": "That's when we exchange evidence with them. You'll need to gather all communications and related documents.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the meaning of the discovery phase for Sarah Williams. This is a missing information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_DESCRIPTION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the purpose of the discovery phase for Sarah Williams."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the meaning of the discovery phase for Sarah Williams. This is a missing information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_DESCRIPTION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the purpose of the discovery phase for Sarah Williams."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.938121568004135,
+        "ollama_total_s": 19.93323075,
+        "model_load_s": 0.018438741,
+        "prompt_eval_s": 0.035554,
+        "generation_s": 19.750887,
+        "prompt_tokens": 7567,
+        "output_tokens": 741,
+        "total_tokens": 8308,
+        "generation_tokens_per_s": 37.51730238748265,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2009,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "User A",
+      "text": "Sounds exhausting. Will everything I send be shared with them directly?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.63035151999793,
+        "ollama_total_s": 13.629299311,
+        "model_load_s": 0.000805617,
+        "prompt_eval_s": 0.053128,
+        "generation_s": 13.499317,
+        "prompt_tokens": 7600,
+        "output_tokens": 500,
+        "total_tokens": 8100,
+        "generation_tokens_per_s": 37.03891093156787,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1483,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "User B",
+      "text": "Not immediately. We review and select what's necessary first.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Sarah's attorney needs to confirm the discovery phase and evidence collection process details. This ensures all legal requirements are met.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EVIDENCE_COLLECTION_PROCESS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "Please specify the evidence collection steps and confidentiality measures."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Sarah's attorney needs to confirm the discovery phase and evidence collection process details. This ensures all legal requirements are met.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EVIDENCE_COLLECTION_PROCESS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 35"
+          },
+          "natural_language_fallback": "Please specify the evidence collection steps and confidentiality measures."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.02370184501342,
+        "ollama_total_s": 17.022354676,
+        "model_load_s": 0.000768376,
+        "prompt_eval_s": 0.041652,
+        "generation_s": 16.883383,
+        "prompt_tokens": 7632,
+        "output_tokens": 641,
+        "total_tokens": 8273,
+        "generation_tokens_per_s": 37.966324640032155,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1743,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "User A",
+      "text": "Alright. About mediation—you mentioned it's less formal. Where would 'that' happen?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "MEDIATION_LOCATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 39",
+          "ground_truth_question": "User A requested information on the mediation location. Please clarify where mediation will occur."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.49710526599665,
+        "ollama_total_s": 19.495964976,
+        "model_load_s": 0.000760747,
+        "prompt_eval_s": 0.073765,
+        "generation_s": 19.394481,
+        "prompt_tokens": 7670,
+        "output_tokens": 742,
+        "total_tokens": 8412,
+        "generation_tokens_per_s": 38.25830657701024,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2634,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "User B",
+      "text": "Usually, it's at a neutral office downtown or sometimes virtually.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.421656803999213,
+        "ollama_total_s": 18.420484976,
+        "model_load_s": 0.010059399,
+        "prompt_eval_s": 0.092984,
+        "generation_s": 18.222813,
+        "prompt_tokens": 7703,
+        "output_tokens": 714,
+        "total_tokens": 8417,
+        "generation_tokens_per_s": 39.181656531294045,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2547,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "User A",
+      "text": "I'd prefer virtual—travel's difficult right now. Is that possible?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 41,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the meaning of 'that' in the discovery phase; the assistant did not specify the context. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_DEFINITION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Clarify the definition of 'that' in the discovery phase. If unsure, ask for clarification."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 41,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the meaning of 'that' in the discovery phase; the assistant did not specify the context. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_DEFINITION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Clarify the definition of 'that' in the discovery phase. If unsure, ask for clarification."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.19493522599805,
+        "ollama_total_s": 17.188901532,
+        "model_load_s": 0.000845293,
+        "prompt_eval_s": 0.124468,
+        "generation_s": 16.960848,
+        "prompt_tokens": 7738,
+        "output_tokens": 709,
+        "total_tokens": 8447,
+        "generation_tokens_per_s": 41.80215517526011,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1900,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "User B",
+      "text": "Absolutely. We can request a remote session.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 42,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the client's name and title in the complaint. This is a missing context needed for legal documents.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 43"
+          },
+          "natural_language_fallback": "Confirming the client's name and title in the complaint. Please provide the necessary details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 42,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the client's name and title in the complaint. This is a missing context needed for legal documents.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 43"
+          },
+          "natural_language_fallback": "Confirming the client's name and title in the complaint. Please provide the necessary details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.682555285995477,
+        "ollama_total_s": 18.668606261,
+        "model_load_s": 0.004002875,
+        "prompt_eval_s": 0.129232,
+        "generation_s": 18.066259,
+        "prompt_tokens": 7767,
+        "output_tokens": 700,
+        "total_tokens": 8467,
+        "generation_tokens_per_s": 38.746261746828715,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1772,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "User A",
+      "text": "Good. If 'he'—the company rep—contacts me, should I reply or wait for you?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 1,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 0.7894010141469492,
+          "question_similarity": 0.600825088674437,
+          "is_true_positive": false,
+          "predicted_target_slot": "COMPANY_REP_IDENTITY",
+          "ground_truth_target_slot": "COMPANY_REPRESENTATIVE_NAME",
+          "predicted_question": "Requesting the company rep's name and contact information.",
+          "ground_truth_question": "User A used pronoun 'he' for a representative. Requesting full name and role.",
+          "predicted_context_ref": "Turn 44",
+          "ground_truth_context_ref": "Turn 43",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": true,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "ROUTINE",
+          "urgency_match": true,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 43,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the company rep's identity, which is a missing context. The assistant needs to resolve this to proceed with the legal process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "COMPANY_REP_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 44"
+          },
+          "natural_language_fallback": "Requesting the company rep's name and contact information."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.999486991000595,
+        "ollama_total_s": 19.998379785,
+        "model_load_s": 0.000820292,
+        "prompt_eval_s": 0.048941,
+        "generation_s": 19.877965,
+        "prompt_tokens": 7809,
+        "output_tokens": 766,
+        "total_tokens": 8575,
+        "generation_tokens_per_s": 38.535131740095125,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2137,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "User B",
+      "text": "If it's about settlement, inform me first. Otherwise, keep any correspondence.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 44,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the location and sensitive tracking of Dr. Lee's office. The assistant provided the location but didn't specify the tracking details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DRIVER_OF_SENSITIVE_TRACKING",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 45"
+          },
+          "natural_language_fallback": "Confirm the location and tracking details once provided."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 44,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the location and sensitive tracking of Dr. Lee's office. The assistant provided the location but didn't specify the tracking details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DRIVER_OF_SENSITIVE_TRACKING",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 45"
+          },
+          "natural_language_fallback": "Confirm the location and tracking details once provided."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.391175413999008,
+        "ollama_total_s": 19.389430398,
+        "model_load_s": 0.000754189,
+        "prompt_eval_s": 0.171874,
+        "generation_s": 19.017324,
+        "prompt_tokens": 7845,
+        "output_tokens": 711,
+        "total_tokens": 8556,
+        "generation_tokens_per_s": 37.386963591723,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1885,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "User A",
+      "text": "Will do. 'He' tends to call outside work hours, so I'll try not to miss it.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.27759280600003,
+        "ollama_total_s": 13.276458687,
+        "model_load_s": 0.00485891,
+        "prompt_eval_s": 0.078202,
+        "generation_s": 13.093604,
+        "prompt_tokens": 7887,
+        "output_tokens": 491,
+        "total_tokens": 8378,
+        "generation_tokens_per_s": 37.49922481235877,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1429,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 46,
+      "speaker": "User B",
+      "text": "Record the time and summarize the conversation if it happens.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.73561040200002,
+        "ollama_total_s": 15.734460562,
+        "model_load_s": 0.000982803,
+        "prompt_eval_s": 0.066778,
+        "generation_s": 15.584737,
+        "prompt_tokens": 7918,
+        "output_tokens": 569,
+        "total_tokens": 8487,
+        "generation_tokens_per_s": 36.51008034335132,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1796,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 47,
+      "speaker": "User A",
+      "text": "Should I note his name, or just 'company representative'?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.307208494996303,
+        "ollama_total_s": 14.305962614,
+        "model_load_s": 0.006101165,
+        "prompt_eval_s": 0.104544,
+        "generation_s": 14.059854,
+        "prompt_tokens": 7951,
+        "output_tokens": 567,
+        "total_tokens": 8518,
+        "generation_tokens_per_s": 40.327588038965416,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1740,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 48,
+      "speaker": "User B",
+      "text": "Use his full name. It's important for records.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.634138968001935,
+        "ollama_total_s": 17.632757909,
+        "model_load_s": 0.001094328,
+        "prompt_eval_s": 0.121443,
+        "generation_s": 17.429912,
+        "prompt_tokens": 7982,
+        "output_tokens": 650,
+        "total_tokens": 8632,
+        "generation_tokens_per_s": 37.29221352351061,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2260,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 49,
+      "speaker": "User A",
+      "text": "Alright. What about documents labeled 'confidential'—can I share those?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 49,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the 'discovery phase' and 'confidential' documents. The assistant needs clarification on these terms to proceed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_TYPE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 48"
+          },
+          "natural_language_fallback": "Clarify the definition of 'discovery phase' and 'confidential documents' to proceed."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "",
+          "ground_truth_question": "User A wants to share confidential documents. Requesting privacy status and sharing permissions."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 49,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the 'discovery phase' and 'confidential' documents. The assistant needs clarification on these terms to proceed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_TYPE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 48"
+          },
+          "natural_language_fallback": "Clarify the definition of 'discovery phase' and 'confidential documents' to proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.546436504999292,
+        "ollama_total_s": 21.545156323,
+        "model_load_s": 0.001092278,
+        "prompt_eval_s": 0.132729,
+        "generation_s": 21.339949,
+        "prompt_tokens": 8018,
+        "output_tokens": 774,
+        "total_tokens": 8792,
+        "generation_tokens_per_s": 36.2700023322455,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2205,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 50,
+      "speaker": "User B",
+      "text": "Let me review them first. Some may be protected.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 21.124644883995643,
+        "ollama_total_s": 21.106684816,
+        "model_load_s": 0.000834004,
+        "prompt_eval_s": 0.352298,
+        "generation_s": 20.65458,
+        "prompt_tokens": 8049,
+        "output_tokens": 767,
+        "total_tokens": 8816,
+        "generation_tokens_per_s": 37.13462098963039,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2919,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 51,
+      "speaker": "User A",
+      "text": "Understood. Also, my friend helped edit the invoice—do you need her details?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 51,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the 'discovery phase' and 'confidential' documents, which are part of the evidence collection process. However, the conversation transcript does not mention these details, indicating a missing information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please provide details about the discovery phase and confidential documents to ensure proper handling."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 51,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the 'discovery phase' and 'confidential' documents, which are part of the evidence collection process. However, the conversation transcript does not mention these details, indicating a missing information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please provide details about the discovery phase and confidential documents to ensure proper handling."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 25.950965188007103,
+        "ollama_total_s": 25.949738735,
+        "model_load_s": 0.001008507,
+        "prompt_eval_s": 0.112479,
+        "generation_s": 25.798525,
+        "prompt_tokens": 8087,
+        "output_tokens": 904,
+        "total_tokens": 8991,
+        "generation_tokens_per_s": 35.04076298935695,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2756,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 52,
+      "speaker": "User B",
+      "text": "Yes, if she's an involved party. Just her name and contact info for now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 52,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the 'discovery phase' and 'confidential' documents. The assistant's response didn't elaborate further, so a protocol query is needed to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_PROCESS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 53"
+          },
+          "natural_language_fallback": "Please clarify the process for handling confidential documents during the discovery phase."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 52,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the 'discovery phase' and 'confidential' documents. The assistant's response didn't elaborate further, so a protocol query is needed to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_PROCESS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 53"
+          },
+          "natural_language_fallback": "Please clarify the process for handling confidential documents during the discovery phase."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.107297923008446,
+        "ollama_total_s": 21.106062492,
+        "model_load_s": 0.01525663,
+        "prompt_eval_s": 0.255586,
+        "generation_s": 20.790973,
+        "prompt_tokens": 8125,
+        "output_tokens": 729,
+        "total_tokens": 8854,
+        "generation_tokens_per_s": 35.063294055549974,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1952,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 53,
+      "speaker": "User A",
+      "text": "No problem. Should I send that in the same batch?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "THIRD_PARTY_CONTACT_INFORMATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 53",
+          "ground_truth_question": "User A mentioned a friend helping with invoice edits. Requesting name and contact info for records."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.128889400992193,
+        "ollama_total_s": 15.127555561,
+        "model_load_s": 0.000847349,
+        "prompt_eval_s": 0.310891,
+        "generation_s": 14.786536,
+        "prompt_tokens": 8157,
+        "output_tokens": 570,
+        "total_tokens": 8727,
+        "generation_tokens_per_s": 38.54858230487519,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1882,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 54,
+      "speaker": "User B",
+      "text": "Yes, that works.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 54,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The 'discovery phase' is a missing context for exchanging evidence with the client. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 53"
+          },
+          "natural_language_fallback": "Confirm the handling of the discovery phase and confidentiality details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 54,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The 'discovery phase' is a missing context for exchanging evidence with the client. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 53"
+          },
+          "natural_language_fallback": "Confirm the handling of the discovery phase and confidentiality details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 23.196828835003544,
+        "ollama_total_s": 23.194653338,
+        "model_load_s": 0.004242564,
+        "prompt_eval_s": 0.233477,
+        "generation_s": 22.789463,
+        "prompt_tokens": 8182,
+        "output_tokens": 851,
+        "total_tokens": 9033,
+        "generation_tokens_per_s": 37.34181889235389,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2568,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 55,
+      "speaker": "User A",
+      "text": "Thanks. About costs—do I pay for mediation upfront or later?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 55,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the discovery phase, which is a missing context for the protocol. The assistant's response didn't address this, so a protocol query is needed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting clarification on the discovery phase's details for the protocol."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "MEDIATION_PAYMENT_SCHEDULE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 55",
+          "ground_truth_question": "User A seeks clarification on when mediation payments are due. Requesting payment schedule."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 55,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the discovery phase, which is a missing context for the protocol. The assistant's response didn't address this, so a protocol query is needed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DISCOVERY_PHASE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting clarification on the discovery phase's details for the protocol."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.50278690599953,
+        "ollama_total_s": 19.501496812,
+        "model_load_s": 0.000860432,
+        "prompt_eval_s": 0.062469,
+        "generation_s": 19.257936,
+        "prompt_tokens": 8216,
+        "output_tokens": 703,
+        "total_tokens": 8919,
+        "generation_tokens_per_s": 36.50443121215067,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1981,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 56,
+      "speaker": "User B",
+      "text": "Usually upfront, but sometimes the other party shares fees.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 56,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User asked about confidentiality of documents. Assistant didn't address it directly.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm confidentiality of documents. If not addressed, request clarification."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 56,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User asked about confidentiality of documents. Assistant didn't address it directly.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm confidentiality of documents. If not addressed, request clarification."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.84674008798902,
+        "ollama_total_s": 18.845600566,
+        "model_load_s": 0.00080669,
+        "prompt_eval_s": 0.340003,
+        "generation_s": 18.430714,
+        "prompt_tokens": 8247,
+        "output_tokens": 640,
+        "total_tokens": 8887,
+        "generation_tokens_per_s": 34.724644959495336,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1656,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 57,
+      "speaker": "User A",
+      "text": "Okay. Can you clarify 'fees'? Does that include everything or just the mediator?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 57,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about mediation fees, which is a missing context. The protocol payload should resolve this by asking about the fees. The natural language fallback can be a question to confirm the fees.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEES",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Can you clarify the fees involved in mediation?"
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 57,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about mediation fees, which is a missing context. The protocol payload should resolve this by asking about the fees. The natural language fallback can be a question to confirm the fees.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEES",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Can you clarify the fees involved in mediation?"
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 14.980607042001793,
+        "ollama_total_s": 14.979389147,
+        "model_load_s": 0.000785361,
+        "prompt_eval_s": 0.076283,
+        "generation_s": 14.777786,
+        "prompt_tokens": 8285,
+        "output_tokens": 543,
+        "total_tokens": 8828,
+        "generation_tokens_per_s": 36.744340458036135,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1085,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 58,
+      "speaker": "User B",
+      "text": "Just the mediator. Legal costs are separate.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.12883647599665,
+        "ollama_total_s": 16.116623899,
+        "model_load_s": 0.002240102,
+        "prompt_eval_s": 0.064861,
+        "generation_s": 15.931481,
+        "prompt_tokens": 8314,
+        "output_tokens": 584,
+        "total_tokens": 8898,
+        "generation_tokens_per_s": 36.65698123106069,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1933,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 59,
+      "speaker": "User A",
+      "text": "Alright. I'll budget for that. About deadlines—when is the cutoff for submitting the complaint?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "COMPLAINT_DEADLINE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 59",
+          "ground_truth_question": "User A asked for the complaint submission deadline. Requesting specific date."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.985790060993168,
+        "ollama_total_s": 18.98453466,
+        "model_load_s": 0.000844236,
+        "prompt_eval_s": 0.138734,
+        "generation_s": 18.820684,
+        "prompt_tokens": 8354,
+        "output_tokens": 696,
+        "total_tokens": 9050,
+        "generation_tokens_per_s": 36.98059007844773,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2583,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 60,
+      "speaker": "User B",
+      "text": "Ten business days from today, so June 22.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 60,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the client's name and mediation process. The assistant needs to resolve these gaps to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": "turn 48"
+          },
+          "natural_language_fallback": "Requesting confirmation on the client's name and mediation details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 60,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the client's name and mediation process. The assistant needs to resolve these gaps to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLIENT_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": "turn 48"
+          },
+          "natural_language_fallback": "Requesting confirmation on the client's name and mediation details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.59810663499229,
+        "ollama_total_s": 20.596825442,
+        "model_load_s": 0.000832683,
+        "prompt_eval_s": 0.138805,
+        "generation_s": 20.433657,
+        "prompt_tokens": 8386,
+        "output_tokens": 685,
+        "total_tokens": 9071,
+        "generation_tokens_per_s": 33.52312314922385,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1957,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 61,
+      "speaker": "User A",
+      "text": "That's soon. With my schedule, is there flexibility?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.227908133005258,
+        "ollama_total_s": 16.226557316,
+        "model_load_s": 0.000857751,
+        "prompt_eval_s": 0.113924,
+        "generation_s": 16.077575,
+        "prompt_tokens": 8418,
+        "output_tokens": 522,
+        "total_tokens": 8940,
+        "generation_tokens_per_s": 32.467582953274984,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1656,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 62,
+      "speaker": "User B",
+      "text": "Only for emergencies, unfortunately.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.085821009997744,
+        "ollama_total_s": 16.08446876,
+        "model_load_s": 0.011535633,
+        "prompt_eval_s": 0.29291,
+        "generation_s": 15.666587,
+        "prompt_tokens": 8444,
+        "output_tokens": 519,
+        "total_tokens": 8963,
+        "generation_tokens_per_s": 33.12782803299787,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1605,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 63,
+      "speaker": "User A",
+      "text": "Understood. Is that listed in your notes, or should I track it myself?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.101801500000875,
+        "ollama_total_s": 16.100559982,
+        "model_load_s": 0.001506663,
+        "prompt_eval_s": 0.147996,
+        "generation_s": 15.80609,
+        "prompt_tokens": 8481,
+        "output_tokens": 575,
+        "total_tokens": 9056,
+        "generation_tokens_per_s": 36.37838326872743,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1887,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 64,
+      "speaker": "User B",
+      "text": "I'll send a summary after this meeting.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 64,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline for the mediation process. This is a critical missing piece for the assistant to resolve the evidence collection and confidentiality aspects.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "EVIDENCE_COLLECTION_TIMELINE",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 6"
+          },
+          "natural_language_fallback": "Confirm the timeline and details of the evidence collection process."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "POST_MEETING_SUMMARY",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 64",
+          "ground_truth_question": "User B will send a meeting summary. Not a critical data gap."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 64,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline for the mediation process. This is a critical missing piece for the assistant to resolve the evidence collection and confidentiality aspects.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "EVIDENCE_COLLECTION_TIMELINE",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 6"
+          },
+          "natural_language_fallback": "Confirm the timeline and details of the evidence collection process."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.93244055499963,
+        "ollama_total_s": 19.931219359,
+        "model_load_s": 0.000812407,
+        "prompt_eval_s": 0.138448,
+        "generation_s": 19.727068,
+        "prompt_tokens": 8510,
+        "output_tokens": 715,
+        "total_tokens": 9225,
+        "generation_tokens_per_s": 36.24461577361623,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2094,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 65,
+      "speaker": "User A",
+      "text": "Thanks. Is there anything else I should prepare before then?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 65,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about confidentiality handling and mediation strategies. Need to confirm the process for those areas.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_HANDLING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 61"
+          },
+          "natural_language_fallback": "Confirm the confidentiality protocol and mediation steps for the meeting."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 65,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about confidentiality handling and mediation strategies. Need to confirm the process for those areas.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_HANDLING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 61"
+          },
+          "natural_language_fallback": "Confirm the confidentiality protocol and mediation steps for the meeting."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.35987516499881,
+        "ollama_total_s": 21.35877092,
+        "model_load_s": 0.00086686,
+        "prompt_eval_s": 0.149151,
+        "generation_s": 21.09108,
+        "prompt_tokens": 8542,
+        "output_tokens": 781,
+        "total_tokens": 9323,
+        "generation_tokens_per_s": 37.0298723441379,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2488,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 66,
+      "speaker": "User B",
+      "text": "Review all correspondence and check if there are missing files or messages.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 66,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Requesting the mediator's name and confirmation of mediation fees to resolve missing information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDIAN_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the mediator's identity and fees with the provided information."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 66,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Requesting the mediator's name and confirmation of mediation fees to resolve missing information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDIAN_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the mediator's identity and fees with the provided information."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 14.56468834799307,
+        "ollama_total_s": 14.563525711,
+        "model_load_s": 0.000809917,
+        "prompt_eval_s": 0.156457,
+        "generation_s": 14.253786,
+        "prompt_tokens": 8575,
+        "output_tokens": 552,
+        "total_tokens": 9127,
+        "generation_tokens_per_s": 38.72655307158393,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1194,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 67,
+      "speaker": "User A",
+      "text": "Will do. I'll reach out if I find anything relevant.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 67,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Sarah's discovery phase request is missing details about evidence exchange process and confidentiality.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "DISCOVERY_EVIDENCE_PROCESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Could you provide details on how to exchange evidence with the client during the discovery phase?"
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 67,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Sarah's discovery phase request is missing details about evidence exchange process and confidentiality.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "DISCOVERY_EVIDENCE_PROCESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Could you provide details on how to exchange evidence with the client during the discovery phase?"
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.07972774100199,
+        "ollama_total_s": 16.078546047,
+        "model_load_s": 0.000869259,
+        "prompt_eval_s": 0.093632,
+        "generation_s": 15.842678,
+        "prompt_tokens": 8608,
+        "output_tokens": 587,
+        "total_tokens": 9195,
+        "generation_tokens_per_s": 37.05181661837727,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1373,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 68,
+      "speaker": "User B",
+      "text": "Perfect. Remember, this office is always open to you if you need support or privacy.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 68,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned the contract, but no protocol query was made.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONTRACT_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the contract details with the assistant."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "OFFICE_PRIVACY_COMMENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 68",
+          "ground_truth_question": "User B referred to privacy and support. No actionable protocol required."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 68,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned the contract, but no protocol query was made.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONTRACT_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the contract details with the assistant."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 51.088563038996654,
+        "ollama_total_s": 51.087431697,
+        "model_load_s": 0.000868923,
+        "prompt_eval_s": 0.090343,
+        "generation_s": 50.933513,
+        "prompt_tokens": 8646,
+        "output_tokens": 1801,
+        "total_tokens": 10447,
+        "generation_tokens_per_s": 35.35982291266656,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 6347,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 69,
+      "speaker": "User A",
+      "text": "I appreciate that. It's good to have a safe space like this.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 69,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about mediation details, which is a protocol query to confirm the process. The session ends with a wrap-up, so this is a necessary action.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_MEDIATION_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the mediation details with the firm."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 69,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about mediation details, which is a protocol query to confirm the process. The session ends with a wrap-up, so this is a necessary action.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_MEDIATION_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the mediation details with the firm."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.833497265004553,
+        "ollama_total_s": 22.82115213,
+        "model_load_s": 0.002065635,
+        "prompt_eval_s": 0.516995,
+        "generation_s": 22.094914,
+        "prompt_tokens": 8681,
+        "output_tokens": 768,
+        "total_tokens": 9449,
+        "generation_tokens_per_s": 34.75913054017771,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2168,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 70,
+      "speaker": "User B",
+      "text": "Any time, Sarah. Let me know if you have questions as you gather everything.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.822491001003073,
+        "ollama_total_s": 16.821316623,
+        "model_load_s": 0.001123872,
+        "prompt_eval_s": 0.172066,
+        "generation_s": 16.503705999,
+        "prompt_tokens": 8718,
+        "output_tokens": 555,
+        "total_tokens": 9273,
+        "generation_tokens_per_s": 33.62881040377408,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1734,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 71,
+      "speaker": "User A",
+      "text": "I will. Hopefully, by then 'they' will have replied.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 333.7656847210019,
+        "ollama_total_s": 333.757827982,
+        "model_load_s": 0.034948668,
+        "prompt_eval_s": 0.067887,
+        "generation_s": 333.45686,
+        "prompt_tokens": 8752,
+        "output_tokens": 12288,
+        "total_tokens": 21040,
+        "generation_tokens_per_s": 36.85034399952065,
+        "json_parse_ok": false,
+        "thinking_returned": true,
+        "thinking_chars": 54902,
+        "hit_num_predict_limit": true,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 72,
+      "speaker": "User B",
+      "text": "We'll be ready—in this room or virtually—when you are.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 72,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Sarah needs to confirm if confidential documents are included in the request.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if confidential documents are included in the request. Please specify if they need to be sent or reviewed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 72,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Sarah needs to confirm if confidential documents are included in the request.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if confidential documents are included in the request. Please specify if they need to be sent or reviewed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.120362501009367,
+        "ollama_total_s": 18.119248215,
+        "model_load_s": 0.005898299,
+        "prompt_eval_s": 0.127321,
+        "generation_s": 17.261388,
+        "prompt_tokens": 8786,
+        "output_tokens": 686,
+        "total_tokens": 9472,
+        "generation_tokens_per_s": 39.741879390000385,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1889,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 73,
+      "speaker": "User A",
+      "text": "Thank you. I'll send the files later today.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 73,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A is in a meeting with their attorney about evidence collection and legal strategies. The protocol query should resolve the missing context on evidence sources and confidentiality details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EVIDENCE_SOURCE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the evidence collection steps and confidentiality requirements."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 73,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A is in a meeting with their attorney about evidence collection and legal strategies. The protocol query should resolve the missing context on evidence sources and confidentiality details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EVIDENCE_SOURCE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the evidence collection steps and confidentiality requirements."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.731771637991187,
+        "ollama_total_s": 17.730591981,
+        "model_load_s": 0.000827601,
+        "prompt_eval_s": 0.067695,
+        "generation_s": 17.592928,
+        "prompt_tokens": 8817,
+        "output_tokens": 664,
+        "total_tokens": 9481,
+        "generation_tokens_per_s": 37.74243832521795,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1781,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 74,
+      "speaker": "User B",
+      "text": "Looking forward to it. Take care, Sarah.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 74,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Sarah's attorney is discussing confidentiality and mediation strategies. The assistant needs to resolve any missing information about these topics.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 75"
+          },
+          "natural_language_fallback": "Confirming the confidentiality details and mediation strategies."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 74,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Sarah's attorney is discussing confidentiality and mediation strategies. The assistant needs to resolve any missing information about these topics.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 75"
+          },
+          "natural_language_fallback": "Confirming the confidentiality details and mediation strategies."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.177663248003228,
+        "ollama_total_s": 17.176523544,
+        "model_load_s": 0.018020456,
+        "prompt_eval_s": 0.164035,
+        "generation_s": 16.929196,
+        "prompt_tokens": 8847,
+        "output_tokens": 643,
+        "total_tokens": 9490,
+        "generation_tokens_per_s": 37.981721045701164,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1772,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}

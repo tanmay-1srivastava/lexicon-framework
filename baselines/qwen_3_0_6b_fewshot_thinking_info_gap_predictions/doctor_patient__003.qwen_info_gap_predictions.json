@@ -1,0 +1,3855 @@
+{
+  "dataset_id": "scenario_protocol_001",
+  "file": "doctor_patient__003.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/doctor_patient__003.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-27T18:13:50.898516+00:00",
+    "scenario_request": "{'summary': 'Priya, a 29-year-old teacher in Seattle, is focused on prenatal health and coping with irregular cycles. She recently experienced spotting and mild abdominal pain. Her OB-GYN took a detailed history and ordered a transvaginal ultrasound to evaluate for PCOS or cysts. After the scan confirmed small cysts, the physician discussed options for ovulation tracking, lifestyle changes, and medication adjustments. Priya is nervous but hopeful that close monitoring and treatment will help her achieve a healthy pregnancy.', 'relationship': 'Patient / OB-GYN'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:36310/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 12,
+    "qwen_predicted_gaps": 27,
+    "detected_ground_truth_gaps": 1,
+    "missed_ground_truth_gaps": 11,
+    "detected_but_bad_question": 0,
+    "true_positives": 1,
+    "false_negatives": 11,
+    "false_positive_gaps": 26,
+    "detection_recall": 0.08333333333333333,
+    "detection_precision": 0.037037037037037035,
+    "detection_f1": 0.05128205128205128,
+    "true_positive_rate_at_threshold": 0.08333333333333333,
+    "strict_end_to_end_precision_at_threshold": 0.037037037037037035,
+    "end_to_end_f1_at_threshold": 0.05128205128205128,
+    "false_positive_discovery_rate": 0.9629629629629629,
+    "false_positives_per_turn": 0.3939393939393939,
+    "turn_level": {
+      "turns": 66,
+      "tp": 5,
+      "fp": 22,
+      "fn": 7,
+      "tn": 32,
+      "precision": 0.18518518518518517,
+      "recall": 0.4166666666666667,
+      "f1": 0.2564102564102564,
+      "false_positive_rate": 0.4074074074074074,
+      "specificity": 0.5925925925925926,
+      "accuracy": 0.5606060606060606
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 1,
+      "intent_accuracy": 0.0,
+      "urgency_accuracy": 0.0,
+      "value_accuracy": 1.0,
+      "mean_slot_similarity": 0.8495415867236884,
+      "mean_question_similarity": 0.7626194049086377
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 9,
+        "detected": 1,
+        "true_positives": 1,
+        "detection_recall": 0.1111111111111111,
+        "true_positive_rate": 0.1111111111111111
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 3,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 66,
+    "median_latency_per_turn_s": 18.670163393493567,
+    "mean_latency_per_turn_s": 19.619320590680715,
+    "total_prompt_tokens": 488165,
+    "total_output_tokens": 48216,
+    "json_parse_failures": 0,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 66,
+    "turns_hit_num_predict_limit": 0,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 2,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's response to Dr. Lee's office location is incomplete. The text mentions 'second floor,' but no specific details are provided. This is a missing context for the assistant to resolve.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "OFFICE_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 1"
+      },
+      "natural_language_fallback": "Confirm the office location and provide the exact second floor number."
+    },
+    {
+      "trigger_turn_id": 3,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A's statement about being at the front desk does not specify the assistant's role or the required details. This could block the assistant from proceeding accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ASSISTANT_ROLE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Clarify the assistant's role and required details to proceed."
+    },
+    {
+      "trigger_turn_id": 5,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned the receptionist's chart, but no further details are provided. This could be a missing context for the chart's purpose or details.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CHART_PURPOSE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 4"
+      },
+      "natural_language_fallback": "Confirm the purpose of the chart and its details."
+    },
+    {
+      "trigger_turn_id": 8,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing information about Priya's current situation. The assistant needs to ask for their current state to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CURRENT_STATE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask about their current state to resolve the gap."
+    },
+    {
+      "trigger_turn_id": 10,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about the duration of spotting, which is a missing context. The protocol payload should resolve this to ensure accurate information is provided.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SPOTTING_DURATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the duration of spotting with the user."
+    },
+    {
+      "trigger_turn_id": 12,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about routine changes or stress coinciding with spotting. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "Routine_changes_STRESS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the user wants to know about routine changes or stress levels."
+    },
+    {
+      "trigger_turn_id": 13,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The user provided the start and end dates of spotting, but needs confirmation of duration. This is a missing context for the protocol query.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SPOTTING_DURATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the duration of spotting to ensure accuracy for the protocol."
+    },
+    {
+      "trigger_turn_id": 14,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the timing of abdominal pain, which is a missing context. The protocol payload should resolve this.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ABDOMINAL_PAIN_TIMING",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the timing coincided with routine changes."
+    },
+    {
+      "trigger_turn_id": 15,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The user provided information about the timing and nature of the pain, but no details about the connection to the ultrasound results or the timing of the spotting. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "Cystic Ultrasound Connection",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 14"
+      },
+      "natural_language_fallback": "Check if the pain was linked to the cystic ultrasound results. If not, confirm the timing."
+    },
+    {
+      "trigger_turn_id": 16,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about ovulation tracking, which is a missing context. The assistant needs to resolve this to proceed with the next steps.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "OVULATION_TRACKING",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 15"
+      },
+      "natural_language_fallback": "Requesting permission to access ovulation tracking information."
+    },
+    {
+      "trigger_turn_id": 17,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned using Clue to track cycles, but the assistant might not have sufficient information about Clue's effectiveness. This could lead to incomplete context for the OB-GYN's history.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLUE_TRACKING_METHOD",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 15"
+      },
+      "natural_language_fallback": "Confirm Clue's effectiveness in tracking cycles. If it's irregular, suggest alternative tools."
+    },
+    {
+      "trigger_turn_id": 18,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about spotting duration and timing. The assistant needs to confirm if they're there or if there's a specific mention.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "SPOTTING_DURATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 11"
+      },
+      "natural_language_fallback": "Confirming the duration and timing of spotting."
+    },
+    {
+      "trigger_turn_id": 22,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing timing of spotting. The assistant did not ask for the start and duration.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SPOTTING_START_DURATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting the start and duration of spotting."
+    },
+    {
+      "trigger_turn_id": 24,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the location of the ultrasound, which is a missing context. The protocol payload should resolve this by asking for the location, urgency set to ROUTINE.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "LOCATION_OF_ULTRASOUND",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 25"
+      },
+      "natural_language_fallback": "Confirm the location of the ultrasound using the OB-GYN's information."
+    },
+    {
+      "trigger_turn_id": 25,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B confirmed the imaging suite location, but the assistant should resolve any ambiguity. The protocol payload would be to resolve the ultrasound location and confirm the yoga class details.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "LOCATION_OF_ULTRASONOGRAPHY",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 18"
+      },
+      "natural_language_fallback": "Confirming the ultrasound location and yoga class details."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the timing of the ultrasound, which is a missing context. The protocol payload should resolve the cyst type and timing.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "Cyst_Type",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 23"
+      },
+      "natural_language_fallback": "Confirm the cyst type and timing with the OB-GYN."
+    },
+    {
+      "trigger_turn_id": 31,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked for questions about Priya's situation, indicating a missing context. The protocol query resolves this gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "QUESTIONS_TO_CLOSE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 28"
+      },
+      "natural_language_fallback": "Ask if there are specific questions to address Priya's concerns."
+    },
+    {
+      "trigger_turn_id": 32,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about cramps after the ultrasound, which might be normal. The context needs to confirm if the cyst status is normal or if there's a concern.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "COSTUMER_CRYSTAL_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the cyst status is normal. If not, discuss possible concerns."
+    },
+    {
+      "trigger_turn_id": 38,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the cause of irregular spotting and cysts. This is a valid protocol query to resolve missing context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CAUSE_OF_Spotting",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 32"
+      },
+      "natural_language_fallback": "Confirm the cause using the ultrasound results."
+    },
+    {
+      "trigger_turn_id": 41,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about PCOS, which was a missing context in the scan. The protocol payload should resolve this.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PCOS_CRYSTALS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 39"
+      },
+      "natural_language_fallback": "Requesting confirmation of PCOS cyst status."
+    },
+    {
+      "trigger_turn_id": 43,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about tracking symptoms, which is a direct question. The protocol query resolves that gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SYMPTOM_TRACKING",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the user wants to track symptoms."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about app data access, which is a specific request. The assistant's response is a question to close the gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "APP_DATA_ACCESS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Could you provide more details about app data access?"
+    },
+    {
+      "trigger_turn_id": 46,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The user is asking about app data access, which is a necessary step for tracking ovulation. The assistant did not provide context on app usage, which is missing.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "APP_DATA_ACCESS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm access to the app data. Please let me know if you need assistance."
+    },
+    {
+      "trigger_turn_id": 53,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about medication changes *now* or wait until next appointment. This is a direct request to resolve missing context about medication options.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MEDICATION_OPTIONS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "User A can confirm the options. Please let me know if you need further assistance."
+    },
+    {
+      "trigger_turn_id": 55,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about metformin's use for PCOS, which is a protocol query to resolve missing information.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "METFORMIN_USE_CASE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting permission to access metformin usage details."
+    },
+    {
+      "trigger_turn_id": 57,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B confirmed the ultrasound results, but the cysts need to be tracked or confirmed.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "Cyst_Counter",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the cyst count and track the results."
+    },
+    {
+      "trigger_turn_id": 61,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B set up a follow-up for two weeks from today, but details about the follow-up's timing or context are missing.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "FOLLOW_UP_TIMING_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the follow-up's timing and context to proceed."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "User A",
+      "text": "Hi Dr. Lee, I'm just checking in at the front desk now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.20058902600431,
+        "ollama_total_s": 16.199410297,
+        "model_load_s": 0.000745258,
+        "prompt_eval_s": 0.076019,
+        "generation_s": 16.080798,
+        "prompt_tokens": 6257,
+        "output_tokens": 614,
+        "total_tokens": 6871,
+        "generation_tokens_per_s": 38.18218473983691,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1892,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "User B",
+      "text": "Hello Priya, no rush. When you're ready, come to *my office* on the second floor.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 2,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's response to Dr. Lee's office location is incomplete. The text mentions 'second floor,' but no specific details are provided. This is a missing context for the assistant to resolve.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "OFFICE_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 1"
+          },
+          "natural_language_fallback": "Confirm the office location and provide the exact second floor number."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 2,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's response to Dr. Lee's office location is incomplete. The text mentions 'second floor,' but no specific details are provided. This is a missing context for the assistant to resolve.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "OFFICE_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 1"
+          },
+          "natural_language_fallback": "Confirm the office location and provide the exact second floor number."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.573656077991473,
+        "ollama_total_s": 21.572596647,
+        "model_load_s": 0.00072506,
+        "prompt_eval_s": 0.039845,
+        "generation_s": 21.430659,
+        "prompt_tokens": 6299,
+        "output_tokens": 819,
+        "total_tokens": 7118,
+        "generation_tokens_per_s": 38.21627697029756,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2230,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "User A",
+      "text": "Okay, I'll be *there* in a couple minutes.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 3,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's statement about being at the front desk does not specify the assistant's role or the required details. This could block the assistant from proceeding accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ASSISTANT_ROLE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Clarify the assistant's role and required details to proceed."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "LOCATION_DESTINATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 2",
+          "ground_truth_question": "User A is heading to 'there.' Requesting location of 'Dr. Lee's office' from Turn 2."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 3,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A's statement about being at the front desk does not specify the assistant's role or the required details. This could block the assistant from proceeding accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ASSISTANT_ROLE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Clarify the assistant's role and required details to proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.255115941006807,
+        "ollama_total_s": 18.253920148,
+        "model_load_s": 0.000761819,
+        "prompt_eval_s": 0.01753,
+        "generation_s": 18.166524,
+        "prompt_tokens": 6331,
+        "output_tokens": 700,
+        "total_tokens": 7031,
+        "generation_tokens_per_s": 38.532412694910704,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1751,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "User B",
+      "text": "Great. Just let *her* know at the front that you're here for me.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.63143260400102,
+        "ollama_total_s": 20.630231854,
+        "model_load_s": 0.000675983,
+        "prompt_eval_s": 0.01797,
+        "generation_s": 20.52842,
+        "prompt_tokens": 6368,
+        "output_tokens": 812,
+        "total_tokens": 7180,
+        "generation_tokens_per_s": 39.55491947261406,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2722,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "User A",
+      "text": "I told the receptionist, she's printing out *my chart* for you.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 5,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned the receptionist's chart, but no further details are provided. This could be a missing context for the chart's purpose or details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CHART_PURPOSE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Confirm the purpose of the chart and its details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 5,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned the receptionist's chart, but no further details are provided. This could be a missing context for the chart's purpose or details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CHART_PURPOSE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Confirm the purpose of the chart and its details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.676567773989518,
+        "ollama_total_s": 18.6754318,
+        "model_load_s": 0.000811272,
+        "prompt_eval_s": 0.057052,
+        "generation_s": 18.589492,
+        "prompt_tokens": 6404,
+        "output_tokens": 706,
+        "total_tokens": 7110,
+        "generation_tokens_per_s": 37.97844502690015,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1816,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "User B",
+      "text": "Perfect, thanks. Once you're *here*, we can get started.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 10.115543337000418,
+        "ollama_total_s": 10.114503535,
+        "model_load_s": 0.005566735,
+        "prompt_eval_s": 0.056907,
+        "generation_s": 9.996444,
+        "prompt_tokens": 6438,
+        "output_tokens": 407,
+        "total_tokens": 6845,
+        "generation_tokens_per_s": 40.71447806840112,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 841,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "User A",
+      "text": "Alright, I'm coming up now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.814787572991918,
+        "ollama_total_s": 13.813741374,
+        "model_load_s": 0.000715803,
+        "prompt_eval_s": 0.070413,
+        "generation_s": 13.702908,
+        "prompt_tokens": 6465,
+        "output_tokens": 505,
+        "total_tokens": 6970,
+        "generation_tokens_per_s": 36.85349124434025,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1345,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "User B",
+      "text": "Welcome, Priya. Please have a seat and let me know how you've been feeling recently.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 8,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing information about Priya's current situation. The assistant needs to ask for their current state to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CURRENT_STATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask about their current state to resolve the gap."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 8,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing information about Priya's current situation. The assistant needs to ask for their current state to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CURRENT_STATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask about their current state to resolve the gap."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.81796989000577,
+        "ollama_total_s": 22.81683175,
+        "model_load_s": 0.000755102,
+        "prompt_eval_s": 0.019981,
+        "generation_s": 22.740349,
+        "prompt_tokens": 6504,
+        "output_tokens": 845,
+        "total_tokens": 7349,
+        "generation_tokens_per_s": 37.158620564706375,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2578,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "User A",
+      "text": "I've been a little anxious, especially with the spotting and pain last week.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.859460492996732,
+        "ollama_total_s": 13.858318885,
+        "model_load_s": 0.000724579,
+        "prompt_eval_s": 0.050069,
+        "generation_s": 13.70731,
+        "prompt_tokens": 6539,
+        "output_tokens": 557,
+        "total_tokens": 7096,
+        "generation_tokens_per_s": 40.635252285094595,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1560,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "User B",
+      "text": "When did the spotting start, and how long did it last?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the duration of spotting, which is a missing context. The protocol payload should resolve this to ensure accurate information is provided.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SPOTTING_DURATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the duration of spotting with the user."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the duration of spotting, which is a missing context. The protocol payload should resolve this to ensure accurate information is provided.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SPOTTING_DURATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the duration of spotting with the user."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.044169430999318,
+        "ollama_total_s": 18.04305977,
+        "model_load_s": 0.000727886,
+        "prompt_eval_s": 0.077071,
+        "generation_s": 17.829155,
+        "prompt_tokens": 6575,
+        "output_tokens": 654,
+        "total_tokens": 7229,
+        "generation_tokens_per_s": 36.6814916354701,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1573,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "User A",
+      "text": "It started *Thursday afternoon* and lasted until late *Friday*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "SYMPTOM_START_DATE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 11",
+          "ground_truth_question": "User A reported symptom start as 'Thursday afternoon.' Requesting date/time from calendar."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.60832726499939,
+        "ollama_total_s": 17.607207427,
+        "model_load_s": 0.005877093,
+        "prompt_eval_s": 0.10798,
+        "generation_s": 17.460315,
+        "prompt_tokens": 6609,
+        "output_tokens": 657,
+        "total_tokens": 7266,
+        "generation_tokens_per_s": 37.628187120335454,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2072,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "User B",
+      "text": "Did you notice if it coincided with any changes in your routine or stress levels?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about routine changes or stress coinciding with spotting. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "Routine_changes_STRESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the user wants to know about routine changes or stress levels."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about routine changes or stress coinciding with spotting. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "Routine_changes_STRESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the user wants to know about routine changes or stress levels."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.2459318649926,
+        "ollama_total_s": 20.244820905,
+        "model_load_s": 0.000757635,
+        "prompt_eval_s": 0.050501,
+        "generation_s": 20.052241,
+        "prompt_tokens": 6646,
+        "output_tokens": 725,
+        "total_tokens": 7371,
+        "generation_tokens_per_s": 36.15555986984198,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1876,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "User A",
+      "text": "I had some extra work for *school*, and I missed *my yoga class* that day.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user provided the start and end dates of spotting, but needs confirmation of duration. This is a missing context for the protocol query.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SPOTTING_DURATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the duration of spotting to ensure accuracy for the protocol."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user provided the start and end dates of spotting, but needs confirmation of duration. This is a missing context for the protocol query.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SPOTTING_DURATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the duration of spotting to ensure accuracy for the protocol."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.607944364004652,
+        "ollama_total_s": 20.606791571,
+        "model_load_s": 0.000736594,
+        "prompt_eval_s": 0.098179,
+        "generation_s": 20.347834,
+        "prompt_tokens": 6686,
+        "output_tokens": 781,
+        "total_tokens": 7467,
+        "generation_tokens_per_s": 38.38246370596497,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2092,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "User B",
+      "text": "Did the abdominal pain occur at the same time, or was it separate?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timing of abdominal pain, which is a missing context. The protocol payload should resolve this.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ABDOMINAL_PAIN_TIMING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the timing coincided with routine changes."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timing of abdominal pain, which is a missing context. The protocol payload should resolve this.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ABDOMINAL_PAIN_TIMING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the timing coincided with routine changes."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.23330793400237,
+        "ollama_total_s": 21.217378016,
+        "model_load_s": 0.000785648,
+        "prompt_eval_s": 0.024647,
+        "generation_s": 21.093471,
+        "prompt_tokens": 6721,
+        "output_tokens": 745,
+        "total_tokens": 7466,
+        "generation_tokens_per_s": 35.31898567096899,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1962,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "User A",
+      "text": "It came on a few hours *after the spotting*, and was mild but noticeable.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user provided information about the timing and nature of the pain, but no details about the connection to the ultrasound results or the timing of the spotting. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "Cystic Ultrasound Connection",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 14"
+          },
+          "natural_language_fallback": "Check if the pain was linked to the cystic ultrasound results. If not, confirm the timing."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user provided information about the timing and nature of the pain, but no details about the connection to the ultrasound results or the timing of the spotting. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "Cystic Ultrasound Connection",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 14"
+          },
+          "natural_language_fallback": "Check if the pain was linked to the cystic ultrasound results. If not, confirm the timing."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.078080025006784,
+        "ollama_total_s": 20.076927659,
+        "model_load_s": 0.000904653,
+        "prompt_eval_s": 0.025162,
+        "generation_s": 19.926463,
+        "prompt_tokens": 6758,
+        "output_tokens": 729,
+        "total_tokens": 7487,
+        "generation_tokens_per_s": 36.58451577683405,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1766,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "User B",
+      "text": "Have you tracked your cycles recently, or used any apps for ovulation?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about ovulation tracking, which is a missing context. The assistant needs to resolve this to proceed with the next steps.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "OVULATION_TRACKING",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Requesting permission to access ovulation tracking information."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CYCLE_TRACKING_DATA",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 16",
+          "ground_truth_question": "User A uses an app for cycle tracking. Requesting most recent cycle data."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about ovulation tracking, which is a missing context. The assistant needs to resolve this to proceed with the next steps.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "OVULATION_TRACKING",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Requesting permission to access ovulation tracking information."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 24.65046713099582,
+        "ollama_total_s": 24.648645638,
+        "model_load_s": 0.007125332,
+        "prompt_eval_s": 0.129851,
+        "generation_s": 24.465825,
+        "prompt_tokens": 6793,
+        "output_tokens": 961,
+        "total_tokens": 7754,
+        "generation_tokens_per_s": 39.27928038396416,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2622,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "User A",
+      "text": "I use *Clue* to track everything, but it's been pretty irregular.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned using Clue to track cycles, but the assistant might not have sufficient information about Clue's effectiveness. This could lead to incomplete context for the OB-GYN's history.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLUE_TRACKING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Confirm Clue's effectiveness in tracking cycles. If it's irregular, suggest alternative tools."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned using Clue to track cycles, but the assistant might not have sufficient information about Clue's effectiveness. This could lead to incomplete context for the OB-GYN's history.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLUE_TRACKING_METHOD",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Confirm Clue's effectiveness in tracking cycles. If it's irregular, suggest alternative tools."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.863903580990154,
+        "ollama_total_s": 19.86200181,
+        "model_load_s": 0.000735187,
+        "prompt_eval_s": 0.024803,
+        "generation_s": 19.690009,
+        "prompt_tokens": 6830,
+        "output_tokens": 734,
+        "total_tokens": 7564,
+        "generation_tokens_per_s": 37.27778895377854,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1714,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "User B",
+      "text": "Let me take a look at *your app logs* once we're done with the exam.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about spotting duration and timing. The assistant needs to confirm if they're there or if there's a specific mention.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "SPOTTING_DURATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 11"
+          },
+          "natural_language_fallback": "Confirming the duration and timing of spotting."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about spotting duration and timing. The assistant needs to confirm if they're there or if there's a specific mention.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "SPOTTING_DURATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 11"
+          },
+          "natural_language_fallback": "Confirming the duration and timing of spotting."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 39.14036076099728,
+        "ollama_total_s": 39.139203209,
+        "model_load_s": 0.000729792,
+        "prompt_eval_s": 0.025244,
+        "generation_s": 39.004719,
+        "prompt_tokens": 6869,
+        "output_tokens": 1455,
+        "total_tokens": 8324,
+        "generation_tokens_per_s": 37.303178623078914,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4963,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "User A",
+      "text": "Sure, I can show you *them*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.504387230001157,
+        "ollama_total_s": 13.48529719,
+        "model_load_s": 0.000780254,
+        "prompt_eval_s": 0.026117,
+        "generation_s": 13.365975,
+        "prompt_tokens": 6899,
+        "output_tokens": 484,
+        "total_tokens": 7383,
+        "generation_tokens_per_s": 36.21135008856443,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1190,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "User B",
+      "text": "Okay, let's get started. Please lie back on *this exam table*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 26.504741226002807,
+        "ollama_total_s": 26.503484648,
+        "model_load_s": 0.009880906,
+        "prompt_eval_s": 0.172934,
+        "generation_s": 26.283567,
+        "prompt_tokens": 6936,
+        "output_tokens": 1016,
+        "total_tokens": 7952,
+        "generation_tokens_per_s": 38.65533167549138,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3626,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "User A",
+      "text": "Is it normal for spotting to happen between periods like this?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 42.896903401997406,
+        "ollama_total_s": 42.889949889,
+        "model_load_s": 0.005079182,
+        "prompt_eval_s": 0.027302,
+        "generation_s": 42.737896,
+        "prompt_tokens": 6968,
+        "output_tokens": 1535,
+        "total_tokens": 8503,
+        "generation_tokens_per_s": 35.91660197778571,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5760,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "User B",
+      "text": "It can happen, but with your background, it's worth investigating further.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing timing of spotting. The assistant did not ask for the start and duration.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SPOTTING_START_DURATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting the start and duration of spotting."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing timing of spotting. The assistant did not ask for the start and duration.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SPOTTING_START_DURATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting the start and duration of spotting."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 30.030166148993885,
+        "ollama_total_s": 30.028997597,
+        "model_load_s": 0.000820658,
+        "prompt_eval_s": 0.061573,
+        "generation_s": 29.919452,
+        "prompt_tokens": 7003,
+        "output_tokens": 1063,
+        "total_tokens": 8066,
+        "generation_tokens_per_s": 35.52872559296875,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3078,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "User B",
+      "text": "I'll order a *transvaginal ultrasound* to look for cysts or PCOS indicators.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "TEST_LOCATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 23",
+          "ground_truth_question": "Ultrasound ordered. Requesting precise location of imaging suite."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.456373922992498,
+        "ollama_total_s": 15.455234488,
+        "model_load_s": 0.000814071,
+        "prompt_eval_s": 0.098292,
+        "generation_s": 15.32733,
+        "prompt_tokens": 7044,
+        "output_tokens": 581,
+        "total_tokens": 7625,
+        "generation_tokens_per_s": 37.906145427807715,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1740,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "User A",
+      "text": "Is the ultrasound going to be *here* or down the hall?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the location of the ultrasound, which is a missing context. The protocol payload should resolve this by asking for the location, urgency set to ROUTINE.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LOCATION_OF_ULTRASOUND",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Confirm the location of the ultrasound using the OB-GYN's information."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the location of the ultrasound, which is a missing context. The protocol payload should resolve this by asking for the location, urgency set to ROUTINE.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LOCATION_OF_ULTRASOUND",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Confirm the location of the ultrasound using the OB-GYN's information."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.397173937992193,
+        "ollama_total_s": 20.391824062,
+        "model_load_s": 0.005300985,
+        "prompt_eval_s": 0.027915,
+        "generation_s": 20.308167,
+        "prompt_tokens": 7078,
+        "output_tokens": 752,
+        "total_tokens": 7830,
+        "generation_tokens_per_s": 37.029437467202236,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1890,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "User B",
+      "text": "Right *next door*, in *the imaging suite*. The technician will help you get set up.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B confirmed the imaging suite location, but the assistant should resolve any ambiguity. The protocol payload would be to resolve the ultrasound location and confirm the yoga class details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LOCATION_OF_ULTRASONOGRAPHY",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 18"
+          },
+          "natural_language_fallback": "Confirming the ultrasound location and yoga class details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B confirmed the imaging suite location, but the assistant should resolve any ambiguity. The protocol payload would be to resolve the ultrasound location and confirm the yoga class details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LOCATION_OF_ULTRASONOGRAPHY",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 18"
+          },
+          "natural_language_fallback": "Confirming the ultrasound location and yoga class details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 25.473275873999228,
+        "ollama_total_s": 25.47203139,
+        "model_load_s": 0.00072299,
+        "prompt_eval_s": 0.061395,
+        "generation_s": 25.366379,
+        "prompt_tokens": 7118,
+        "output_tokens": 986,
+        "total_tokens": 8104,
+        "generation_tokens_per_s": 38.87034881880461,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3000,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "User A",
+      "text": "Got it, I'll head *there* now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 39.747475266005495,
+        "ollama_total_s": 39.733864585,
+        "model_load_s": 0.008483648,
+        "prompt_eval_s": 0.029124,
+        "generation_s": 39.599715,
+        "prompt_tokens": 7149,
+        "output_tokens": 1524,
+        "total_tokens": 8673,
+        "generation_tokens_per_s": 38.48512546113021,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5674,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "User B",
+      "text": "Just give *her* your chart when you arrive.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 23.008527674988727,
+        "ollama_total_s": 23.007406116,
+        "model_load_s": 0.000710324,
+        "prompt_eval_s": 0.030671,
+        "generation_s": 22.955994,
+        "prompt_tokens": 7180,
+        "output_tokens": 781,
+        "total_tokens": 7961,
+        "generation_tokens_per_s": 34.02161544387928,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2112,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "User A",
+      "text": "Thanks, I'll be back as soon as *it's done*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timing of the ultrasound, which is a missing context. The protocol payload should resolve the cyst type and timing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Cyst_Type",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 23"
+          },
+          "natural_language_fallback": "Confirm the cyst type and timing with the OB-GYN."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PROCEDURE_COMPLETION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 28",
+          "ground_truth_question": "User A refers to completion ('it's done'). Requesting procedure type and time."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timing of the ultrasound, which is a missing context. The protocol payload should resolve the cyst type and timing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Cyst_Type",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 23"
+          },
+          "natural_language_fallback": "Confirm the cyst type and timing with the OB-GYN."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.834858279005857,
+        "ollama_total_s": 21.833659354,
+        "model_load_s": 0.000729894,
+        "prompt_eval_s": 0.031202,
+        "generation_s": 21.675111,
+        "prompt_tokens": 7215,
+        "output_tokens": 798,
+        "total_tokens": 8013,
+        "generation_tokens_per_s": 36.81642045570147,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2118,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "User B",
+      "text": "I'll review *your results* as soon as they're uploaded.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.921768532003625,
+        "ollama_total_s": 13.902040925,
+        "model_load_s": 0.001026813,
+        "prompt_eval_s": 0.197979,
+        "generation_s": 13.551497,
+        "prompt_tokens": 7249,
+        "output_tokens": 483,
+        "total_tokens": 7732,
+        "generation_tokens_per_s": 35.64181875994955,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1217,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "User A",
+      "text": "*The technician* said it'll just take a few minutes.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 21.68042469699867,
+        "ollama_total_s": 21.679324365,
+        "model_load_s": 0.000707349,
+        "prompt_eval_s": 0.066163,
+        "generation_s": 21.531985,
+        "prompt_tokens": 7281,
+        "output_tokens": 731,
+        "total_tokens": 8012,
+        "generation_tokens_per_s": 33.94949420594525,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2378,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "User B",
+      "text": "Let me know if you have any questions for *her*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked for questions about Priya's situation, indicating a missing context. The protocol query resolves this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "QUESTIONS_TO_CLOSE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 28"
+          },
+          "natural_language_fallback": "Ask if there are specific questions to address Priya's concerns."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked for questions about Priya's situation, indicating a missing context. The protocol query resolves this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "QUESTIONS_TO_CLOSE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 28"
+          },
+          "natural_language_fallback": "Ask if there are specific questions to address Priya's concerns."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.59588237099524,
+        "ollama_total_s": 18.594730701,
+        "model_load_s": 0.00073223,
+        "prompt_eval_s": 0.03146,
+        "generation_s": 18.44,
+        "prompt_tokens": 7314,
+        "output_tokens": 678,
+        "total_tokens": 7992,
+        "generation_tokens_per_s": 36.767895878524946,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1609,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "User A",
+      "text": "Actually, I asked *her* if cramps after the ultrasound are normal.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about cramps after the ultrasound, which might be normal. The context needs to confirm if the cyst status is normal or if there's a concern.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "COSTUMER_CRYSTAL_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the cyst status is normal. If not, discuss possible concerns."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about cramps after the ultrasound, which might be normal. The context needs to confirm if the cyst status is normal or if there's a concern.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "COSTUMER_CRYSTAL_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the cyst status is normal. If not, discuss possible concerns."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.793305377999786,
+        "ollama_total_s": 21.792111224,
+        "model_load_s": 0.000738964,
+        "prompt_eval_s": 0.031978,
+        "generation_s": 21.631379,
+        "prompt_tokens": 7350,
+        "output_tokens": 787,
+        "total_tokens": 8137,
+        "generation_tokens_per_s": 36.38233142695156,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1987,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "User B",
+      "text": "Yes, mild cramps can happen, but if severe pain occurs, let me know immediately.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 21.928409300991916,
+        "ollama_total_s": 21.927220448,
+        "model_load_s": 0.000817445,
+        "prompt_eval_s": 0.032266,
+        "generation_s": 21.783455,
+        "prompt_tokens": 7389,
+        "output_tokens": 762,
+        "total_tokens": 8151,
+        "generation_tokens_per_s": 34.98067684855318,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2611,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "User A",
+      "text": "Okay, I feel alright for now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.637076461993274,
+        "ollama_total_s": 14.635959206,
+        "model_load_s": 0.000748404,
+        "prompt_eval_s": 0.032872,
+        "generation_s": 14.56718,
+        "prompt_tokens": 7417,
+        "output_tokens": 546,
+        "total_tokens": 7963,
+        "generation_tokens_per_s": 37.48151666966427,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1502,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "User B",
+      "text": "Good. Once you're *back*, we'll go over what we found.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.923785666993354,
+        "ollama_total_s": 14.922780262,
+        "model_load_s": 0.009006715,
+        "prompt_eval_s": 0.22183,
+        "generation_s": 14.660159,
+        "prompt_tokens": 7453,
+        "output_tokens": 543,
+        "total_tokens": 7996,
+        "generation_tokens_per_s": 37.03916171714099,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1540,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "User A",
+      "text": "I'm finished with the scan and heading *back to your office*.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.2518198290054,
+        "ollama_total_s": 20.250759682,
+        "model_load_s": 0.000764002,
+        "prompt_eval_s": 0.093956,
+        "generation_s": 20.039144,
+        "prompt_tokens": 7488,
+        "output_tokens": 737,
+        "total_tokens": 8225,
+        "generation_tokens_per_s": 36.77801806304701,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2415,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "User B",
+      "text": "Welcome *back*. The results show small cysts consistent with PCOS.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.007155063998653,
+        "ollama_total_s": 14.005931395,
+        "model_load_s": 0.005834317,
+        "prompt_eval_s": 0.07056,
+        "generation_s": 13.347321,
+        "prompt_tokens": 7523,
+        "output_tokens": 514,
+        "total_tokens": 8037,
+        "generation_tokens_per_s": 38.50960054081264,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1343,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "User A",
+      "text": "Is that what could cause all the irregularity and spotting?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the cause of irregular spotting and cysts. This is a valid protocol query to resolve missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CAUSE_OF_Spotting",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 32"
+          },
+          "natural_language_fallback": "Confirm the cause using the ultrasound results."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the cause of irregular spotting and cysts. This is a valid protocol query to resolve missing context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CAUSE_OF_Spotting",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 32"
+          },
+          "natural_language_fallback": "Confirm the cause using the ultrasound results."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.18790342200373,
+        "ollama_total_s": 19.18661887,
+        "model_load_s": 0.000882178,
+        "prompt_eval_s": 0.036012,
+        "generation_s": 19.079175,
+        "prompt_tokens": 7555,
+        "output_tokens": 648,
+        "total_tokens": 8203,
+        "generation_tokens_per_s": 33.96373270856837,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1502,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "User B",
+      "text": "Yes. PCOS can disrupt ovulation, which leads to unpredictable cycles.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.32927621799172,
+        "ollama_total_s": 17.301554842,
+        "model_load_s": 0.000867118,
+        "prompt_eval_s": 0.036134,
+        "generation_s": 17.168354,
+        "prompt_tokens": 7590,
+        "output_tokens": 648,
+        "total_tokens": 8238,
+        "generation_tokens_per_s": 37.743862923609335,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1864,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "User B",
+      "text": "We’ll discuss some lifestyle changes and potential medication options.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.915601118991617,
+        "ollama_total_s": 15.914453745,
+        "model_load_s": 0.000758734,
+        "prompt_eval_s": 0.037995,
+        "generation_s": 15.792651,
+        "prompt_tokens": 7621,
+        "output_tokens": 555,
+        "total_tokens": 8176,
+        "generation_tokens_per_s": 35.14292818856062,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1509,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "User A",
+      "text": "What kind of lifestyle changes do you recommend?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 41,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about PCOS, which was a missing context in the scan. The protocol payload should resolve this.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PCOS_CRYSTALS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 39"
+          },
+          "natural_language_fallback": "Requesting confirmation of PCOS cyst status."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 41,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about PCOS, which was a missing context in the scan. The protocol payload should resolve this.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PCOS_CRYSTALS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 39"
+          },
+          "natural_language_fallback": "Requesting confirmation of PCOS cyst status."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.655601067002863,
+        "ollama_total_s": 18.654493149,
+        "model_load_s": 0.006004125,
+        "prompt_eval_s": 0.169498,
+        "generation_s": 18.374496,
+        "prompt_tokens": 7650,
+        "output_tokens": 645,
+        "total_tokens": 8295,
+        "generation_tokens_per_s": 35.103003641569266,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1318,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "User B",
+      "text": "Regular exercise, stress management, and a balanced diet can improve hormonal balance. Yoga and gardening are great, but consistency helps.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_OBSERVATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 42",
+          "ground_truth_question": "User B commented on hobbies. No action required."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.470344986009877,
+        "ollama_total_s": 14.469259858,
+        "model_load_s": 0.000754437,
+        "prompt_eval_s": 0.039349,
+        "generation_s": 14.339811,
+        "prompt_tokens": 7695,
+        "output_tokens": 506,
+        "total_tokens": 8201,
+        "generation_tokens_per_s": 35.28637860010847,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1264,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "User A",
+      "text": "Should I keep tracking *my temperature* and symptoms?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 43,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about tracking symptoms, which is a direct question. The protocol query resolves that gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SYMPTOM_TRACKING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the user wants to track symptoms."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 43,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about tracking symptoms, which is a direct question. The protocol query resolves that gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SYMPTOM_TRACKING",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the user wants to track symptoms."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.12844569599838,
+        "ollama_total_s": 21.114824502,
+        "model_load_s": 0.021600783,
+        "prompt_eval_s": 0.062675,
+        "generation_s": 20.972569,
+        "prompt_tokens": 7726,
+        "output_tokens": 859,
+        "total_tokens": 8585,
+        "generation_tokens_per_s": 40.95826314840113,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2490,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "User B",
+      "text": "Absolutely. Monitoring *those details* lets us track ovulation more effectively.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.256071886004065,
+        "ollama_total_s": 15.217694392,
+        "model_load_s": 0.000755065,
+        "prompt_eval_s": 0.072902,
+        "generation_s": 15.013766,
+        "prompt_tokens": 7761,
+        "output_tokens": 593,
+        "total_tokens": 8354,
+        "generation_tokens_per_s": 39.49708554136251,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1622,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "User A",
+      "text": "Do you need access to *my app data* regularly?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about app data access, which is a specific request. The assistant's response is a question to close the gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "APP_DATA_ACCESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Could you provide more details about app data access?"
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "",
+          "ground_truth_question": "Doctor requests access to sensitive app cycle data. Checking permission for healthcare professional."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about app data access, which is a specific request. The assistant's response is a question to close the gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "APP_DATA_ACCESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Could you provide more details about app data access?"
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.287909117003437,
+        "ollama_total_s": 17.286675114,
+        "model_load_s": 0.000810709,
+        "prompt_eval_s": 0.066259,
+        "generation_s": 17.194927,
+        "prompt_tokens": 7793,
+        "output_tokens": 651,
+        "total_tokens": 8444,
+        "generation_tokens_per_s": 37.860003709233546,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1494,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 46,
+      "speaker": "User B",
+      "text": "Ideally, yes, but only if you're comfortable. It's sensitive information.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 46,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user is asking about app data access, which is a necessary step for tracking ovulation. The assistant did not provide context on app usage, which is missing.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "APP_DATA_ACCESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm access to the app data. Please let me know if you need assistance."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 46,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user is asking about app data access, which is a necessary step for tracking ovulation. The assistant did not provide context on app usage, which is missing.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "APP_DATA_ACCESS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm access to the app data. Please let me know if you need assistance."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.043972836996545,
+        "ollama_total_s": 19.042880698,
+        "model_load_s": 0.002233865,
+        "prompt_eval_s": 0.211172,
+        "generation_s": 18.621797,
+        "prompt_tokens": 7830,
+        "output_tokens": 719,
+        "total_tokens": 8549,
+        "generation_tokens_per_s": 38.61066684380675,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1668,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 47,
+      "speaker": "User A",
+      "text": "I'm okay with sharing *it* for now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.080882230002317,
+        "ollama_total_s": 18.055811893,
+        "model_load_s": 0.004005307,
+        "prompt_eval_s": 0.047322,
+        "generation_s": 17.888375,
+        "prompt_tokens": 7861,
+        "output_tokens": 706,
+        "total_tokens": 8567,
+        "generation_tokens_per_s": 39.46697226550763,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2306,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 48,
+      "speaker": "User B",
+      "text": "Thank you. We'll keep it confidential.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.743408713999088,
+        "ollama_total_s": 12.742347893,
+        "model_load_s": 0.00076132,
+        "prompt_eval_s": 0.080879,
+        "generation_s": 12.639349,
+        "prompt_tokens": 7890,
+        "output_tokens": 488,
+        "total_tokens": 8378,
+        "generation_tokens_per_s": 38.60958345243889,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1281,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 49,
+      "speaker": "User B",
+      "text": "Would you like to discuss potential medication changes *now* or wait until your next appointment?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.54916611900262,
+        "ollama_total_s": 14.548047897,
+        "model_load_s": 0.002867313,
+        "prompt_eval_s": 0.093814,
+        "generation_s": 14.384754,
+        "prompt_tokens": 7928,
+        "output_tokens": 569,
+        "total_tokens": 8497,
+        "generation_tokens_per_s": 39.55576855885057,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1636,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 50,
+      "speaker": "User A",
+      "text": "Can we talk about *it* now? I'd like to know my options.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.572109185988666,
+        "ollama_total_s": 13.571064835,
+        "model_load_s": 0.00080292,
+        "prompt_eval_s": 0.09123,
+        "generation_s": 13.400948,
+        "prompt_tokens": 7965,
+        "output_tokens": 537,
+        "total_tokens": 8502,
+        "generation_tokens_per_s": 40.07179193591379,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1584,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 51,
+      "speaker": "User B",
+      "text": "Sure. We can consider starting metformin or adjusting hormone therapies.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.860588609997649,
+        "ollama_total_s": 13.851490431,
+        "model_load_s": 0.000758701,
+        "prompt_eval_s": 0.071892,
+        "generation_s": 13.757072,
+        "prompt_tokens": 7999,
+        "output_tokens": 533,
+        "total_tokens": 8532,
+        "generation_tokens_per_s": 38.74370941723646,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1421,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 52,
+      "speaker": "User A",
+      "text": "Is metformin safe while trying to conceive?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "MEDICATION_OPINION_SAFETY",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 52",
+          "ground_truth_question": "User A asked about medication safety, but no info gap present."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.486553634997108,
+        "ollama_total_s": 16.485530419,
+        "model_load_s": 0.000790306,
+        "prompt_eval_s": 0.192253,
+        "generation_s": 16.199737,
+        "prompt_tokens": 8029,
+        "output_tokens": 619,
+        "total_tokens": 8648,
+        "generation_tokens_per_s": 38.21049687411592,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1768,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 53,
+      "speaker": "User B",
+      "text": "Yes, it's often used for PCOS in women who are TTC. We'll monitor closely.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 53,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about medication changes *now* or wait until next appointment. This is a direct request to resolve missing context about medication options.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_OPTIONS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "User A can confirm the options. Please let me know if you need further assistance."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 53,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about medication changes *now* or wait until next appointment. This is a direct request to resolve missing context about medication options.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_OPTIONS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "User A can confirm the options. Please let me know if you need further assistance."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.352445823999005,
+        "ollama_total_s": 19.351362122,
+        "model_load_s": 0.000911283,
+        "prompt_eval_s": 0.113324,
+        "generation_s": 18.204027,
+        "prompt_tokens": 8069,
+        "output_tokens": 711,
+        "total_tokens": 8780,
+        "generation_tokens_per_s": 39.057292103554886,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1856,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 54,
+      "speaker": "User A",
+      "text": "Do you recommend any supplements?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.869124384000315,
+        "ollama_total_s": 13.868013775,
+        "model_load_s": 0.002037188,
+        "prompt_eval_s": 0.061239,
+        "generation_s": 13.667708,
+        "prompt_tokens": 8095,
+        "output_tokens": 494,
+        "total_tokens": 8589,
+        "generation_tokens_per_s": 36.14358749835744,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1334,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 55,
+      "speaker": "User B",
+      "text": "A prenatal multivitamin and inositol can be helpful, but let's review your lab results first.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 55,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about metformin's use for PCOS, which is a protocol query to resolve missing information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "METFORMIN_USE_CASE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access metformin usage details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 55,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about metformin's use for PCOS, which is a protocol query to resolve missing information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "METFORMIN_USE_CASE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access metformin usage details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 30.220147959989845,
+        "ollama_total_s": 30.218957475,
+        "model_load_s": 0.00079782,
+        "prompt_eval_s": 0.187208,
+        "generation_s": 29.995126,
+        "prompt_tokens": 8137,
+        "output_tokens": 1167,
+        "total_tokens": 9304,
+        "generation_tokens_per_s": 38.90632098028193,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3765,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 56,
+      "speaker": "User A",
+      "text": "When should I get *those labs*?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "LAB_TEST_TYPE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 56",
+          "ground_truth_question": "User A asks about scheduling labs. Requesting type and location of lab test."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.237314083002275,
+        "ollama_total_s": 19.236198694,
+        "model_load_s": 0.000844475,
+        "prompt_eval_s": 0.134453,
+        "generation_s": 19.000456,
+        "prompt_tokens": 8166,
+        "output_tokens": 752,
+        "total_tokens": 8918,
+        "generation_tokens_per_s": 39.57799749648114,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2459,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 57,
+      "speaker": "User B",
+      "text": "You can do *them* today before you leave, in *the blood draw room* at the end of the hall.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 57,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B confirmed the ultrasound results, but the cysts need to be tracked or confirmed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Cyst_Counter",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the cyst count and track the results."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 57,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B confirmed the ultrasound results, but the cysts need to be tracked or confirmed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "Cyst_Counter",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the cyst count and track the results."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.177492802991765,
+        "ollama_total_s": 19.176352306,
+        "model_load_s": 0.000789043,
+        "prompt_eval_s": 0.059987,
+        "generation_s": 19.065375,
+        "prompt_tokens": 8211,
+        "output_tokens": 759,
+        "total_tokens": 8970,
+        "generation_tokens_per_s": 39.81038925276844,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1993,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 58,
+      "speaker": "User A",
+      "text": "I'll stop by *there* after this.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.001955045008799,
+        "ollama_total_s": 12.000832182,
+        "model_load_s": 0.000791328,
+        "prompt_eval_s": 0.077214,
+        "generation_s": 11.852195,
+        "prompt_tokens": 8241,
+        "output_tokens": 462,
+        "total_tokens": 8703,
+        "generation_tokens_per_s": 38.980121403672484,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1207,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 59,
+      "speaker": "User B",
+      "text": "The phlebotomist can answer any questions about *the process*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_COMMENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 59",
+          "ground_truth_question": "Casual comment about phlebotomist. No query needed."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.199592812001356,
+        "ollama_total_s": 13.198491962,
+        "model_load_s": 0.000790639,
+        "prompt_eval_s": 0.15973,
+        "generation_s": 13.01547,
+        "prompt_tokens": 8277,
+        "output_tokens": 514,
+        "total_tokens": 8791,
+        "generation_tokens_per_s": 39.491466693096754,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1273,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 60,
+      "speaker": "User A",
+      "text": "Thanks. Should I schedule a follow-up or wait for a call?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.46046855399618,
+        "ollama_total_s": 17.459349405,
+        "model_load_s": 0.00369488,
+        "prompt_eval_s": 0.172453,
+        "generation_s": 17.213537,
+        "prompt_tokens": 8311,
+        "output_tokens": 614,
+        "total_tokens": 8925,
+        "generation_tokens_per_s": 35.669601198173275,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1733,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 61,
+      "speaker": "User B",
+      "text": "Let's set up a follow-up for *two weeks from today*, same time if that works for you.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 1,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 0.8495415867236884,
+          "question_similarity": 0.7626194049086377,
+          "is_true_positive": true,
+          "predicted_target_slot": "FOLLOW_UP_TIMING_DETAILS",
+          "ground_truth_target_slot": "FOLLOW_UP_DATETIME",
+          "predicted_question": "Confirm the follow-up's timing and context to proceed.",
+          "ground_truth_question": "Follow-up 'two weeks from today.' Requesting calendar resolution for appointment.",
+          "predicted_context_ref": "",
+          "ground_truth_context_ref": "Turn 61",
+          "predicted_intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": false,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "IMMEDIATE",
+          "urgency_match": false,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 61,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B set up a follow-up for two weeks from today, but details about the follow-up's timing or context are missing.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "FOLLOW_UP_TIMING_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the follow-up's timing and context to proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.369440302005387,
+        "ollama_total_s": 20.3596586,
+        "model_load_s": 0.002106857,
+        "prompt_eval_s": 0.069692,
+        "generation_s": 20.148762,
+        "prompt_tokens": 8353,
+        "output_tokens": 800,
+        "total_tokens": 9153,
+        "generation_tokens_per_s": 39.70467267418216,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1958,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 62,
+      "speaker": "User A",
+      "text": "That works. I'll put *it* in my calendar.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.879905198991764,
+        "ollama_total_s": 12.878743194,
+        "model_load_s": 0.000770841,
+        "prompt_eval_s": 0.188443,
+        "generation_s": 12.58174,
+        "prompt_tokens": 8386,
+        "output_tokens": 467,
+        "total_tokens": 8853,
+        "generation_tokens_per_s": 37.11728266519575,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1160,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 63,
+      "speaker": "User B",
+      "text": "You're welcome, Priya. I'm here if you have any concerns between *now* and then.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.688742620011908,
+        "ollama_total_s": 19.683215195,
+        "model_load_s": 0.000804798,
+        "prompt_eval_s": 0.250911,
+        "generation_s": 19.334441,
+        "prompt_tokens": 8428,
+        "output_tokens": 687,
+        "total_tokens": 9115,
+        "generation_tokens_per_s": 35.532446994459264,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2194,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 64,
+      "speaker": "User A",
+      "text": "Thank you so much, Dr. Lee.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.663759012997616,
+        "ollama_total_s": 18.654402042,
+        "model_load_s": 0.000814423,
+        "prompt_eval_s": 0.178331,
+        "generation_s": 18.413453,
+        "prompt_tokens": 8457,
+        "output_tokens": 691,
+        "total_tokens": 9148,
+        "generation_tokens_per_s": 37.52691035190412,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2262,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 65,
+      "speaker": "User B",
+      "text": "Take care. See you *then*.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "NEXT_APPOINTMENT_DATETIME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 65",
+          "ground_truth_question": "User B says 'See you then.' Requesting resolved appointment datetime."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 37.305360714002745,
+        "ollama_total_s": 37.304050824,
+        "model_load_s": 0.010090569,
+        "prompt_eval_s": 0.18587,
+        "generation_s": 36.971075,
+        "prompt_tokens": 8486,
+        "output_tokens": 1471,
+        "total_tokens": 9957,
+        "generation_tokens_per_s": 39.78786118607587,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4606,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 66,
+      "speaker": "User A",
+      "text": "Bye!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.870449494002969,
+        "ollama_total_s": 15.869317239,
+        "model_load_s": 0.000805071,
+        "prompt_eval_s": 0.177129,
+        "generation_s": 15.656448,
+        "prompt_tokens": 8509,
+        "output_tokens": 644,
+        "total_tokens": 9153,
+        "generation_tokens_per_s": 41.13321233526276,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2066,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}

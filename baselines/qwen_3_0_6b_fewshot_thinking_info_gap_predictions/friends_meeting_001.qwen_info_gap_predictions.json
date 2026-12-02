@@ -1,0 +1,5061 @@
+{
+  "dataset_id": "scenario_protocol_001",
+  "file": "friends_meeting_001.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/friends_meeting_001.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-27T18:56:41.584159+00:00",
+    "scenario_request": "{'summary': 'Alyssa, a 27-year-old marketing coordinator in Chicago, hosts a cozy movie night at her apartment for her college friends. After a stressful week at work, Alyssa looks forward to relaxing with snacks, laughter, and the new series everyone has been discussing. The night is filled with friendly debates over movie choices, shared stories, relationship advice, and the comfort of close friendships.', 'relationship': 'Close college friends'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:36310/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 11,
+    "qwen_predicted_gaps": 40,
+    "detected_ground_truth_gaps": 1,
+    "missed_ground_truth_gaps": 10,
+    "detected_but_bad_question": 0,
+    "true_positives": 1,
+    "false_negatives": 10,
+    "false_positive_gaps": 39,
+    "detection_recall": 0.09090909090909091,
+    "detection_precision": 0.025,
+    "detection_f1": 0.03921568627450981,
+    "true_positive_rate_at_threshold": 0.09090909090909091,
+    "strict_end_to_end_precision_at_threshold": 0.025,
+    "end_to_end_f1_at_threshold": 0.03921568627450981,
+    "false_positive_discovery_rate": 0.975,
+    "false_positives_per_turn": 0.4642857142857143,
+    "turn_level": {
+      "turns": 84,
+      "tp": 3,
+      "fp": 37,
+      "fn": 8,
+      "tn": 36,
+      "precision": 0.075,
+      "recall": 0.2727272727272727,
+      "f1": 0.1176470588235294,
+      "false_positive_rate": 0.5068493150684932,
+      "specificity": 0.4931506849315068,
+      "accuracy": 0.4642857142857143
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 1,
+      "intent_accuracy": 1.0,
+      "urgency_accuracy": 0.0,
+      "value_accuracy": 1.0,
+      "mean_slot_similarity": 0.8427131750282872,
+      "mean_question_similarity": 0.8047001609453936
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 8,
+        "detected": 1,
+        "true_positives": 1,
+        "detection_recall": 0.125,
+        "true_positive_rate": 0.125
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 3,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 84,
+    "median_latency_per_turn_s": 19.29503416900843,
+    "mean_latency_per_turn_s": 38.864102705071545,
+    "total_prompt_tokens": 631764,
+    "total_output_tokens": 121624,
+    "json_parse_failures": 5,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 84,
+    "turns_hit_num_predict_limit": 5,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 4,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the location of brownies. The assistant should resolve this to proceed with the movie night discussion.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the location of brownies. Please specify if you're in the living room or kitchen."
+    },
+    {
+      "trigger_turn_id": 6,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the location of brownies (living room) but the context is unclear. The assistant should resolve this to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "LOCATION_OF_BROWNIES",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the location of brownies in the living room."
+    },
+    {
+      "trigger_turn_id": 7,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User D asked about the person at the door, but there's no entity mentioned. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PERSON_AT_DOOR",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the person's identity. Please provide their name or details."
+    },
+    {
+      "trigger_turn_id": 8,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the presence of the other participants, but the context about the movie choice is missing.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MOVIE_CHOICE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the user to specify the movie choice."
+    },
+    {
+      "trigger_turn_id": 9,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the location of snacks (brownies in the living room or kitchen).",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SNACK_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask if the snacks are in the living room or kitchen."
+    },
+    {
+      "trigger_turn_id": 10,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User C mentioned the drinks location, but no details were provided. The assistant should confirm the drinks are set up.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DRINKS_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the drinks location and details."
+    },
+    {
+      "trigger_turn_id": 13,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the room or who's present during the movie night.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ROOM_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the room or who's present."
+    },
+    {
+      "trigger_turn_id": 15,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked if she’s bringing someone with her, but the context is missing about the person bringing the brownies. This is a critical information gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "BROWN_BREADS_BROUGHT_BY",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the person bringing the brownies is there. If not, ask for their identity."
+    },
+    {
+      "trigger_turn_id": 16,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant confirmed Adam is bringing him, but the context of the reason is missing. Protocol to resolve this.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ADAM_BRINGING_REASON",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the assistant to confirm the reason Adam brings him."
+    },
+    {
+      "trigger_turn_id": 17,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User D asked if they should save seats for the movie night. The assistant needs to confirm seat availability or set up the seats.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SEAT_SAVING_REQUEST",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm seat availability or set up the seats."
+    },
+    {
+      "trigger_turn_id": 19,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User C asked about the movie, but no context provided. Protocol to resolve missing context with movie details.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MOVIE_NAME",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 15"
+      },
+      "natural_language_fallback": "Ask for the movie name to proceed."
+    },
+    {
+      "trigger_turn_id": 21,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User D asked about Adam's presence, but the assistant didn't resolve it. Need to confirm Adam's identity to proceed.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ADAM_IDENTITY",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm Adam's identity. If unsure, ask for clarification."
+    },
+    {
+      "trigger_turn_id": 22,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The user is tallying votes, indicating a need to confirm the movie's details or voting process.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "MOVIE_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask about the movie's details or voting process."
+    },
+    {
+      "trigger_turn_id": 24,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked if they need to text Sam to ask her choice. This is a protocol query to resolve missing context about the movie's details and the process of saving seats.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "MOVIE_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting permission to access the remote for the movie night."
+    },
+    {
+      "trigger_turn_id": 25,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked if they heard from her, which is the end of the conversation. No missing information here.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FEEDBACK_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 26"
+      },
+      "natural_language_fallback": "Check if she's available via email or text."
+    },
+    {
+      "trigger_turn_id": 29,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked about the movie choice, but no protocol query was made. The assistant should resolve the missing movie or snack details.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MOVIE_CHOICE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the user to specify the movie or snacks."
+    },
+    {
+      "trigger_turn_id": 30,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked if the brownies go in the living room or the kitchen. This is a missing context about the location of brownies.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "BROWN_COOKIES_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check the living room. If the brownies are there, confirm the location."
+    },
+    {
+      "trigger_turn_id": 31,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the reason for bringing extra blankets. The assistant needs to resolve this to proceed with the movie night setup.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EXTREME_BLOOMBERIES_REASON",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 28"
+      },
+      "natural_language_fallback": "Confirming the reason for bringing blankets. Please specify if it's due to the cold."
+    },
+    {
+      "trigger_turn_id": 32,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant needs to resolve the missing context about the movie, which is critical for proceeding with the discussion. The protocol payload asks for the movie choice to ensure accuracy.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MOVIE_CHOICE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the assistant to confirm the movie choice to ensure it's set."
+    },
+    {
+      "trigger_turn_id": 33,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing information about who left the phone on the counter. The assistant did not ask for clarification.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PHONE_OWNER",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the person who left the phone where they were."
+    },
+    {
+      "trigger_turn_id": 34,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant needs to confirm if Sam is the one who plugged in the phone. This is a missing context about the movie night's setup.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SAM'S_PHONE_PLUG",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming Sam's role in the phone plug to ensure the movie night's setup is correct."
+    },
+    {
+      "trigger_turn_id": 35,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the charger's location or purpose during the movie night.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CHARGER_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 32"
+      },
+      "natural_language_fallback": "Check the bookshelf for the charger. Confirm if it's needed for the movie."
+    },
+    {
+      "trigger_turn_id": 38,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant did not confirm Adam's stay, which is a missing piece of context.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ADAM_STAY_CONFIRMATION",
+        "urgency": "ROUTINE",
+        "context_ref": "turn 34"
+      },
+      "natural_language_fallback": "Check if Adam confirmed his stay. If not, confirm with the assistant."
+    },
+    {
+      "trigger_turn_id": 39,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User C asked if we need the air mattress from the hall closet. This is a missing context for the air mattress requirement.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "AIR_MESSAGING_MATERIAL",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 33"
+      },
+      "natural_language_fallback": "Confirming the air mattress is needed. Please provide the details."
+    },
+    {
+      "trigger_turn_id": 42,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User D asked about Adam's dietary restrictions. The assistant needs to resolve this to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DietARY_RESTRICTIONS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming Adam's dietary preferences."
+    },
+    {
+      "trigger_turn_id": 43,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about who left the phone on the counter. The assistant needs to confirm the origin to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PHONE_ORIGIN",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the phone was left by the person mentioned in the conversation."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed Jamie checked with them, but the assistant should have asked if Jamie had any specific preferences or dietary restrictions, which could be a missing context. The brownies are nut-free, so confirming that is necessary.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DINER_PREPAREMENT",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 44"
+      },
+      "natural_language_fallback": "Ask Jamie if they have any dietary restrictions or preferences for the brownies."
+    },
+    {
+      "trigger_turn_id": 51,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The water bottle's origin is not specified. This is a missing context for the movie night setup.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "WATER_BOTTLE_ORIGIN",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the water bottle's origin with the group."
+    },
+    {
+      "trigger_turn_id": 56,
+      "query_quality_check": "LOW_VALUE",
+      "reason": "User A’s message about the chips is a bit vague. No actionable information needed.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CHIPS_DETAILS",
+        "urgency": "NONE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation about the chips' details."
+    },
+    {
+      "trigger_turn_id": 59,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the setup for the movie night, but the cooler's details and presence are missing.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "COOLER_CONTENTS",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 53"
+      },
+      "natural_language_fallback": "Confirm the cooler's contents and presence with the speaker."
+    },
+    {
+      "trigger_turn_id": 63,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned Jamie bringing Adam, but no context on their dietary restrictions.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "DINER_RESTRICTIONS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation of dietary restrictions from Jamie."
+    },
+    {
+      "trigger_turn_id": 65,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the brownies are nut-free, but the context of the snack details is missing.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SNACK_DETAILS_NUT_FREE_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation of the snack details to ensure accuracy."
+    },
+    {
+      "trigger_turn_id": 66,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about Sam's availability, but the assistant needs to confirm if they want to wait for him.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "WAITING_USER",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the user wants to wait for Sam."
+    },
+    {
+      "trigger_turn_id": 69,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the movie's details, which is a missing context. The assistant should confirm the details to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MOVIE_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the movie details with the assistant."
+    },
+    {
+      "trigger_turn_id": 70,
+      "query_quality_check": "LOW_VALUE",
+      "reason": "User D asked about payment method, which is part of the setup. No need for protocol query.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PAYMENT_METHOD",
+        "urgency": "NONE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the payment method for the movie night."
+    },
+    {
+      "trigger_turn_id": 74,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A requested permission to access Sam's text. This is a protocol query to ensure proper access.",
+      "protocol_payload": {
+        "intent": "REQUEST_PERMISSION",
+        "target_slot": "ACCESS_TEXT_PERMISSION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting permission to access Sam's text. Please confirm if you need it."
+    },
+    {
+      "trigger_turn_id": 75,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned waiting for Sam and Adam, but the context lacks details about their origin or the setup.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "MUSIC_VIDEO_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the user to specify the music video details or the setup context."
+    },
+    {
+      "trigger_turn_id": 78,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A inquired about the folder or diagrams, but the context was unclear.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FOLDER_OR_DIAGRAM_CONTEXT",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the folder or diagrams with the assistant."
+    },
+    {
+      "trigger_turn_id": 79,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the movie selection and snacks, but no protocol query was made.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "MOVIE_SELECTION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting permission to access movie details and snacks."
+    },
+    {
+      "trigger_turn_id": 83,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the location of brownies, but the context of the snacks is not specified. The scenario mentions the place they like, but the exact location is missing.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "SNACKS_LOCATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the exact location of the snacks or type of chips."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "User A",
+      "text": "I’m finally here—living room is all set! Blankets, pillows, snacks, you name it.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.295652289001737,
+        "ollama_total_s": 14.294378737,
+        "model_load_s": 0.000766028,
+        "prompt_eval_s": 0.021047,
+        "generation_s": 14.170338,
+        "prompt_tokens": 6239,
+        "output_tokens": 532,
+        "total_tokens": 6771,
+        "generation_tokens_per_s": 37.54321174272625,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1634,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "User B",
+      "text": "Awesome! Leaving the market now. Should be there in about fifteen minutes with the popcorn and those spicy chips you like.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.441074973001378,
+        "ollama_total_s": 12.440038873,
+        "model_load_s": 0.012299814,
+        "prompt_eval_s": 0.017285,
+        "generation_s": 12.28581,
+        "prompt_tokens": 6282,
+        "output_tokens": 482,
+        "total_tokens": 6764,
+        "generation_tokens_per_s": 39.23225249291663,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1334,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "User A",
+      "text": "Perfect, everyone’s already bickering about which movie to watch first.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.125915844997508,
+        "ollama_total_s": 15.124923897,
+        "model_load_s": 0.001233507,
+        "prompt_eval_s": 0.017643,
+        "generation_s": 14.970824,
+        "prompt_tokens": 6316,
+        "output_tokens": 592,
+        "total_tokens": 6908,
+        "generation_tokens_per_s": 39.54358156905725,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1843,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "User C",
+      "text": "Can you ask her if she wants brownies in the living room or the kitchen?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the location of brownies. The assistant should resolve this to proceed with the movie night discussion.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the location of brownies. Please specify if you're in the living room or kitchen."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 4,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the location of brownies. The assistant should resolve this to proceed with the movie night discussion.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the location of brownies. Please specify if you're in the living room or kitchen."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.15591957999277,
+        "ollama_total_s": 20.1548972,
+        "model_load_s": 0.000700677,
+        "prompt_eval_s": 0.018035,
+        "generation_s": 20.053168,
+        "prompt_tokens": 6352,
+        "output_tokens": 777,
+        "total_tokens": 7129,
+        "generation_tokens_per_s": 38.746994988522516,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2184,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "User B",
+      "text": "Hey, do you want the brownies here or should I keep them in the kitchen?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "OBJECT_LOCATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 5",
+          "ground_truth_question": "User A requested brownies to be placed 'here'. Clarify exact location for delivery."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 328.3095572789898,
+        "ollama_total_s": 328.308316856,
+        "model_load_s": 0.000708372,
+        "prompt_eval_s": 0.120117,
+        "generation_s": 328.168043,
+        "prompt_tokens": 6389,
+        "output_tokens": 12288,
+        "total_tokens": 18677,
+        "generation_tokens_per_s": 37.44423097284948,
+        "json_parse_ok": false,
+        "thinking_returned": true,
+        "thinking_chars": 57035,
+        "hit_num_predict_limit": true,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "User A",
+      "text": "Brownies absolutely go here! Bring everything in.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 6,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the location of brownies (living room) but the context is unclear. The assistant should resolve this to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LOCATION_OF_BROWNIES",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the location of brownies in the living room."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 6,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the location of brownies (living room) but the context is unclear. The assistant should resolve this to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "LOCATION_OF_BROWNIES",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the location of brownies in the living room."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.948283948993776,
+        "ollama_total_s": 19.947096494,
+        "model_load_s": 0.002836389,
+        "prompt_eval_s": 0.056013,
+        "generation_s": 19.351116,
+        "prompt_tokens": 6418,
+        "output_tokens": 762,
+        "total_tokens": 7180,
+        "generation_tokens_per_s": 39.37757388256057,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2224,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "User D",
+      "text": "Who’s that at the door?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User D asked about the person at the door, but there's no entity mentioned. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PERSON_AT_DOOR",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the person's identity. Please provide their name or details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User D asked about the person at the door, but there's no entity mentioned. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PERSON_AT_DOOR",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the person's identity. Please provide their name or details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 23.954731136007467,
+        "ollama_total_s": 23.952869095,
+        "model_load_s": 0.000748945,
+        "prompt_eval_s": 0.019885,
+        "generation_s": 23.82142,
+        "prompt_tokens": 6444,
+        "output_tokens": 890,
+        "total_tokens": 7334,
+        "generation_tokens_per_s": 37.361332783687956,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2555,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "User B",
+      "text": "It’s me and Jamie.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 8,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the presence of the other participants, but the context about the movie choice is missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MOVIE_CHOICE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to specify the movie choice."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 8,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the presence of the other participants, but the context about the movie choice is missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MOVIE_CHOICE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to specify the movie choice."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.20590829900175,
+        "ollama_total_s": 18.204715069,
+        "model_load_s": 0.017770724,
+        "prompt_eval_s": 0.073986,
+        "generation_s": 18.048234,
+        "prompt_tokens": 6469,
+        "output_tokens": 644,
+        "total_tokens": 7113,
+        "generation_tokens_per_s": 35.6821614790677,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1670,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "User A",
+      "text": "Come in! You guys brought the good stuff.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the location of snacks (brownies in the living room or kitchen).",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SNACK_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask if the snacks are in the living room or kitchen."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the location of snacks (brownies in the living room or kitchen).",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SNACK_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask if the snacks are in the living room or kitchen."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.425159849997726,
+        "ollama_total_s": 17.423893607,
+        "model_load_s": 0.002139088,
+        "prompt_eval_s": 0.073674,
+        "generation_s": 17.282786,
+        "prompt_tokens": 6498,
+        "output_tokens": 633,
+        "total_tokens": 7131,
+        "generation_tokens_per_s": 36.6260393434253,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1534,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "User C",
+      "text": "Let’s put the drinks over there, by the window.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User C mentioned the drinks location, but no details were provided. The assistant should confirm the drinks are set up.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DRINKS_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the drinks location and details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 10,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User C mentioned the drinks location, but no details were provided. The assistant should confirm the drinks are set up.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DRINKS_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the drinks location and details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.41486007499043,
+        "ollama_total_s": 19.40522284,
+        "model_load_s": 0.000775388,
+        "prompt_eval_s": 0.056816,
+        "generation_s": 19.231281,
+        "prompt_tokens": 6533,
+        "output_tokens": 757,
+        "total_tokens": 7290,
+        "generation_tokens_per_s": 39.362952473108784,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2080,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "User B",
+      "text": "Got it. I’ll set them up right there.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.140722274009022,
+        "ollama_total_s": 14.139549296,
+        "model_load_s": 0.000765299,
+        "prompt_eval_s": 0.026012,
+        "generation_s": 14.032285,
+        "prompt_tokens": 6564,
+        "output_tokens": 543,
+        "total_tokens": 7107,
+        "generation_tokens_per_s": 38.69647744469272,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1624,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "User A",
+      "text": "Thanks! Can someone grab the remote? It’s next to the lamp.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.086037892993772,
+        "ollama_total_s": 19.08494513,
+        "model_load_s": 0.000778348,
+        "prompt_eval_s": 0.029856,
+        "generation_s": 18.96687,
+        "prompt_tokens": 6599,
+        "output_tokens": 774,
+        "total_tokens": 7373,
+        "generation_tokens_per_s": 40.807998367680064,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2745,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "User D",
+      "text": "Found it. Want to start now or wait for Sam?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the room or who's present during the movie night.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ROOM_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the room or who's present."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the room or who's present during the movie night.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ROOM_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the room or who's present."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.2993570700055,
+        "ollama_total_s": 18.298240653,
+        "model_load_s": 0.002094699,
+        "prompt_eval_s": 0.022757,
+        "generation_s": 18.213767,
+        "prompt_tokens": 6631,
+        "output_tokens": 682,
+        "total_tokens": 7313,
+        "generation_tokens_per_s": 37.44420360708468,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1747,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "User A",
+      "text": "Let’s wait. She said she’s on her way and will be here in about ten.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "LOCATION_MEETING_POINT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 14",
+          "ground_truth_question": "Requesting precise meeting point for Sam's arrival in ten minutes."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.329109388010693,
+        "ollama_total_s": 19.328028893,
+        "model_load_s": 0.000764464,
+        "prompt_eval_s": 0.064635999,
+        "generation_s": 19.219083,
+        "prompt_tokens": 6670,
+        "output_tokens": 678,
+        "total_tokens": 7348,
+        "generation_tokens_per_s": 35.277437534350625,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2237,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "User B",
+      "text": "Did she say if she’s bringing anyone with her?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if she’s bringing someone with her, but the context is missing about the person bringing the brownies. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BROWN_BREADS_BROUGHT_BY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the person bringing the brownies is there. If not, ask for their identity."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 15,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if she’s bringing someone with her, but the context is missing about the person bringing the brownies. This is a critical information gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BROWN_BREADS_BROUGHT_BY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the person bringing the brownies is there. If not, ask for their identity."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.173394372002804,
+        "ollama_total_s": 20.172387938,
+        "model_load_s": 0.000751476,
+        "prompt_eval_s": 0.078991,
+        "generation_s": 19.971067,
+        "prompt_tokens": 6701,
+        "output_tokens": 714,
+        "total_tokens": 7415,
+        "generation_tokens_per_s": 35.75172022606503,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1845,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "User A",
+      "text": "She’s bringing Adam, I think. Not totally sure.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant confirmed Adam is bringing him, but the context of the reason is missing. Protocol to resolve this.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ADAM_BRINGING_REASON",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the assistant to confirm the reason Adam brings him."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant confirmed Adam is bringing him, but the context of the reason is missing. Protocol to resolve this.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ADAM_BRINGING_REASON",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the assistant to confirm the reason Adam brings him."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.26095895000617,
+        "ollama_total_s": 19.259881806,
+        "model_load_s": 0.000730409,
+        "prompt_eval_s": 0.121955,
+        "generation_s": 19.09325,
+        "prompt_tokens": 6733,
+        "output_tokens": 693,
+        "total_tokens": 7426,
+        "generation_tokens_per_s": 36.29554947429065,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1816,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "User D",
+      "text": "Should we save seats for them?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User D asked if they should save seats for the movie night. The assistant needs to confirm seat availability or set up the seats.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SEAT_SAVING_REQUEST",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm seat availability or set up the seats."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 17",
+          "ground_truth_question": "Clarify who 'them' refers to for reserved seating."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User D asked if they should save seats for the movie night. The assistant needs to confirm seat availability or set up the seats.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SEAT_SAVING_REQUEST",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm seat availability or set up the seats."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 27.220012607998797,
+        "ollama_total_s": 27.218943704,
+        "model_load_s": 0.004397549,
+        "prompt_eval_s": 0.062051,
+        "generation_s": 27.1276,
+        "prompt_tokens": 6760,
+        "output_tokens": 976,
+        "total_tokens": 7736,
+        "generation_tokens_per_s": 35.97811822645571,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3150,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "User B",
+      "text": "Yeah, let’s keep those two spots open.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 37.704455669008894,
+        "ollama_total_s": 37.702217114,
+        "model_load_s": 0.000683273,
+        "prompt_eval_s": 0.081747,
+        "generation_s": 37.406384,
+        "prompt_tokens": 6790,
+        "output_tokens": 1373,
+        "total_tokens": 8163,
+        "generation_tokens_per_s": 36.70496458572419,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4901,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "User C",
+      "text": "Which movie are we starting with? Jamie wants horror, but I’m voting for the new comedy.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User C asked about the movie, but no context provided. Protocol to resolve missing context with movie details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MOVIE_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Ask for the movie name to proceed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 19,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User C asked about the movie, but no context provided. Protocol to resolve missing context with movie details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MOVIE_NAME",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Ask for the movie name to proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.42277451600239,
+        "ollama_total_s": 16.421664478,
+        "model_load_s": 0.000932113,
+        "prompt_eval_s": 0.045388,
+        "generation_s": 16.315816,
+        "prompt_tokens": 6830,
+        "output_tokens": 674,
+        "total_tokens": 7504,
+        "generation_tokens_per_s": 41.309610257923964,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1749,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "User A",
+      "text": "Let’s make it democratic—everyone gets a vote.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.128770918003283,
+        "ollama_total_s": 15.127471985,
+        "model_load_s": 0.000798917,
+        "prompt_eval_s": 0.121053,
+        "generation_s": 14.961612,
+        "prompt_tokens": 6861,
+        "output_tokens": 584,
+        "total_tokens": 7445,
+        "generation_tokens_per_s": 39.03322716830245,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1717,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "User D",
+      "text": "I’m not watching that weird indie film—last time it was too confusing.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User D asked about Adam's presence, but the assistant didn't resolve it. Need to confirm Adam's identity to proceed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ADAM_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm Adam's identity. If unsure, ask for clarification."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 21,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User D asked about Adam's presence, but the assistant didn't resolve it. Need to confirm Adam's identity to proceed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ADAM_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm Adam's identity. If unsure, ask for clarification."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.110928738009534,
+        "ollama_total_s": 17.109867168,
+        "model_load_s": 0.000756663,
+        "prompt_eval_s": 0.027371,
+        "generation_s": 16.974617999,
+        "prompt_tokens": 6897,
+        "output_tokens": 664,
+        "total_tokens": 7561,
+        "generation_tokens_per_s": 39.11722785391208,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1693,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "User B",
+      "text": "Okay, I’ll tally up the votes here.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user is tallying votes, indicating a need to confirm the movie's details or voting process.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MOVIE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask about the movie's details or voting process."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 22,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The user is tallying votes, indicating a need to confirm the movie's details or voting process.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MOVIE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask about the movie's details or voting process."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.14820667600725,
+        "ollama_total_s": 19.147134403,
+        "model_load_s": 0.001647305,
+        "prompt_eval_s": 0.068703,
+        "generation_s": 18.999323,
+        "prompt_tokens": 6927,
+        "output_tokens": 734,
+        "total_tokens": 7661,
+        "generation_tokens_per_s": 38.63295550057231,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1990,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "User C",
+      "text": "Someone needs to text Sam to ask her choice.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 335.1218741390039,
+        "ollama_total_s": 335.12028044,
+        "model_load_s": 0.00073668,
+        "prompt_eval_s": 0.123058,
+        "generation_s": 334.940548,
+        "prompt_tokens": 6957,
+        "output_tokens": 12288,
+        "total_tokens": 19245,
+        "generation_tokens_per_s": 36.687107826670186,
+        "json_parse_ok": false,
+        "thinking_returned": true,
+        "thinking_chars": 57407,
+        "hit_num_predict_limit": true,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "User A",
+      "text": "I’ll text her now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if they need to text Sam to ask her choice. This is a protocol query to resolve missing context about the movie's details and the process of saving seats.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MOVIE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access the remote for the movie night."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 24,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if they need to text Sam to ask her choice. This is a protocol query to resolve missing context about the movie's details and the process of saving seats.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MOVIE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access the remote for the movie night."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.511853552001412,
+        "ollama_total_s": 18.510670098,
+        "model_load_s": 0.000735547,
+        "prompt_eval_s": 0.068383,
+        "generation_s": 17.990545,
+        "prompt_tokens": 6983,
+        "output_tokens": 701,
+        "total_tokens": 7684,
+        "generation_tokens_per_s": 38.96491184675061,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1831,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "User B",
+      "text": "Did you hear from her yet?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked if they heard from her, which is the end of the conversation. No missing information here.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDBACK_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 26"
+          },
+          "natural_language_fallback": "Check if she's available via email or text."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 25,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked if they heard from her, which is the end of the conversation. No missing information here.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FEEDBACK_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 26"
+          },
+          "natural_language_fallback": "Check if she's available via email or text."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.068438913003774,
+        "ollama_total_s": 17.067267275,
+        "model_load_s": 0.000789262,
+        "prompt_eval_s": 0.028962,
+        "generation_s": 16.958402999,
+        "prompt_tokens": 7010,
+        "output_tokens": 634,
+        "total_tokens": 7644,
+        "generation_tokens_per_s": 37.38559580388469,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1568,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "User A",
+      "text": "She said she wants the comedy too.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "MOVIE_PREFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 26",
+          "ground_truth_question": "Sam's movie preference is casual context; not actionable."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.570782857990707,
+        "ollama_total_s": 12.569634459,
+        "model_load_s": 0.001896868,
+        "prompt_eval_s": 0.029449,
+        "generation_s": 12.472985,
+        "prompt_tokens": 7038,
+        "output_tokens": 474,
+        "total_tokens": 7512,
+        "generation_tokens_per_s": 38.00213020379645,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1316,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "User D",
+      "text": "Comedy wins!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 11.696880438001244,
+        "ollama_total_s": 11.695804368,
+        "model_load_s": 0.001919271,
+        "prompt_eval_s": 0.029655,
+        "generation_s": 11.560462,
+        "prompt_tokens": 7062,
+        "output_tokens": 432,
+        "total_tokens": 7494,
+        "generation_tokens_per_s": 37.36874875761886,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1108,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "User C",
+      "text": "Jamie looks disappointed.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_EMOTION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 28",
+          "ground_truth_question": "Jamie's emotion is a casual remark; not important to protocol."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 63.92151800300053,
+        "ollama_total_s": 63.920398897,
+        "model_load_s": 0.007490145,
+        "prompt_eval_s": 0.081768,
+        "generation_s": 63.786145,
+        "prompt_tokens": 7086,
+        "output_tokens": 2456,
+        "total_tokens": 9542,
+        "generation_tokens_per_s": 38.50365937618585,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 9934,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "User B",
+      "text": "We can watch horror second, promise.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 29,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the movie choice, but no protocol query was made. The assistant should resolve the missing movie or snack details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MOVIE_CHOICE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to specify the movie or snacks."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 29,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked about the movie choice, but no protocol query was made. The assistant should resolve the missing movie or snack details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MOVIE_CHOICE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to specify the movie or snacks."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.128893468994647,
+        "ollama_total_s": 20.127769774,
+        "model_load_s": 0.001884534,
+        "prompt_eval_s": 0.031513,
+        "generation_s": 19.995036,
+        "prompt_tokens": 7114,
+        "output_tokens": 735,
+        "total_tokens": 7849,
+        "generation_tokens_per_s": 36.75912361448112,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2076,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "User A",
+      "text": "Jamie, you get dibs after this round.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if the brownies go in the living room or the kitchen. This is a missing context about the location of brownies.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BROWN_COOKIES_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the living room. If the brownies are there, confirm the location."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked if the brownies go in the living room or the kitchen. This is a missing context about the location of brownies.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "BROWN_COOKIES_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check the living room. If the brownies are there, confirm the location."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 28.70294293499319,
+        "ollama_total_s": 28.701672354,
+        "model_load_s": 0.001953413,
+        "prompt_eval_s": 0.035521,
+        "generation_s": 28.574782,
+        "prompt_tokens": 7144,
+        "output_tokens": 1000,
+        "total_tokens": 8144,
+        "generation_tokens_per_s": 34.99589253209351,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2607,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "User D",
+      "text": "Did anyone bring extra blankets? It’s freezing.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the reason for bringing extra blankets. The assistant needs to resolve this to proceed with the movie night setup.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXTREME_BLOOMBERIES_REASON",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 28"
+          },
+          "natural_language_fallback": "Confirming the reason for bringing blankets. Please specify if it's due to the cold."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 31,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the reason for bringing extra blankets. The assistant needs to resolve this to proceed with the movie night setup.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EXTREME_BLOOMBERIES_REASON",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 28"
+          },
+          "natural_language_fallback": "Confirming the reason for bringing blankets. Please specify if it's due to the cold."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.382915819995105,
+        "ollama_total_s": 22.381752045,
+        "model_load_s": 0.000774047,
+        "prompt_eval_s": 0.11527,
+        "generation_s": 22.168967,
+        "prompt_tokens": 7174,
+        "output_tokens": 795,
+        "total_tokens": 7969,
+        "generation_tokens_per_s": 35.860940205287875,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2243,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "User A",
+      "text": "There’s some in that closet next to the bathroom.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant needs to resolve the missing context about the movie, which is critical for proceeding with the discussion. The protocol payload asks for the movie choice to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MOVIE_CHOICE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the assistant to confirm the movie choice to ensure it's set."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant needs to resolve the missing context about the movie, which is critical for proceeding with the discussion. The protocol payload asks for the movie choice to ensure accuracy.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MOVIE_CHOICE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the assistant to confirm the movie choice to ensure it's set."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.165666415996384,
+        "ollama_total_s": 21.164575135,
+        "model_load_s": 0.001956275,
+        "prompt_eval_s": 0.065084999,
+        "generation_s": 21.006043,
+        "prompt_tokens": 7205,
+        "output_tokens": 750,
+        "total_tokens": 7955,
+        "generation_tokens_per_s": 35.70401145994036,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2023,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "User B",
+      "text": "Found them! Also, who left their phone here on the counter?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing information about who left the phone on the counter. The assistant did not ask for clarification.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PHONE_OWNER",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the person who left the phone where they were."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing information about who left the phone on the counter. The assistant did not ask for clarification.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PHONE_OWNER",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the person who left the phone where they were."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.870592071005376,
+        "ollama_total_s": 18.869495931,
+        "model_load_s": 0.001971113,
+        "prompt_eval_s": 0.031186,
+        "generation_s": 18.735111,
+        "prompt_tokens": 7239,
+        "output_tokens": 658,
+        "total_tokens": 7897,
+        "generation_tokens_per_s": 35.12122239361165,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1643,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "User C",
+      "text": "That’s Sam’s. She texted me asking if someone could plug it in.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant needs to confirm if Sam is the one who plugged in the phone. This is a missing context about the movie night's setup.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SAM'S_PHONE_PLUG",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming Sam's role in the phone plug to ensure the movie night's setup is correct."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant needs to confirm if Sam is the one who plugged in the phone. This is a missing context about the movie night's setup.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SAM'S_PHONE_PLUG",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming Sam's role in the phone plug to ensure the movie night's setup is correct."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.866222960001323,
+        "ollama_total_s": 21.865148535,
+        "model_load_s": 0.000814725,
+        "prompt_eval_s": 0.061714,
+        "generation_s": 21.714532,
+        "prompt_tokens": 7276,
+        "output_tokens": 789,
+        "total_tokens": 8065,
+        "generation_tokens_per_s": 36.33511419909948,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2144,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "User A",
+      "text": "Charger’s on the bookshelf.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the charger's location or purpose during the movie night.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CHARGER_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 32"
+          },
+          "natural_language_fallback": "Check the bookshelf for the charger. Confirm if it's needed for the movie."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 35,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the charger's location or purpose during the movie night.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CHARGER_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 32"
+          },
+          "natural_language_fallback": "Check the bookshelf for the charger. Confirm if it's needed for the movie."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.861349273996893,
+        "ollama_total_s": 19.860252314,
+        "model_load_s": 0.000792931,
+        "prompt_eval_s": 0.151729,
+        "generation_s": 19.651895,
+        "prompt_tokens": 7304,
+        "output_tokens": 784,
+        "total_tokens": 8088,
+        "generation_tokens_per_s": 39.89437150971955,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2236,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "User B",
+      "text": "Got it. Plugging it in now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.137852668005507,
+        "ollama_total_s": 12.136724692,
+        "model_load_s": 0.002121461,
+        "prompt_eval_s": 0.032834,
+        "generation_s": 11.98641,
+        "prompt_tokens": 7333,
+        "output_tokens": 463,
+        "total_tokens": 7796,
+        "generation_tokens_per_s": 38.62707849973428,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1206,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "User D",
+      "text": "Did Adam say if he’s staying the night too?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.6418455469975,
+        "ollama_total_s": 19.640725402,
+        "model_load_s": 0.000782668,
+        "prompt_eval_s": 0.033412,
+        "generation_s": 19.48583,
+        "prompt_tokens": 7364,
+        "output_tokens": 745,
+        "total_tokens": 8109,
+        "generation_tokens_per_s": 38.232910786966734,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2475,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "User A",
+      "text": "Not sure, he mentioned maybe but hasn’t confirmed.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant did not confirm Adam's stay, which is a missing piece of context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ADAM_STAY_CONFIRMATION",
+            "urgency": "ROUTINE",
+            "context_ref": "turn 34"
+          },
+          "natural_language_fallback": "Check if Adam confirmed his stay. If not, confirm with the assistant."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant did not confirm Adam's stay, which is a missing piece of context.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ADAM_STAY_CONFIRMATION",
+            "urgency": "ROUTINE",
+            "context_ref": "turn 34"
+          },
+          "natural_language_fallback": "Check if Adam confirmed his stay. If not, confirm with the assistant."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.654939539992483,
+        "ollama_total_s": 17.653809374,
+        "model_load_s": 0.000751026,
+        "prompt_eval_s": 0.069141,
+        "generation_s": 17.562017,
+        "prompt_tokens": 7395,
+        "output_tokens": 681,
+        "total_tokens": 8076,
+        "generation_tokens_per_s": 38.77686714458823,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1699,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "User C",
+      "text": "If so, we’ll need the air mattress from the hall closet.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 39,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User C asked if we need the air mattress from the hall closet. This is a missing context for the air mattress requirement.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "AIR_MESSAGING_MATERIAL",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 33"
+          },
+          "natural_language_fallback": "Confirming the air mattress is needed. Please provide the details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 39,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User C asked if we need the air mattress from the hall closet. This is a missing context for the air mattress requirement.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "AIR_MESSAGING_MATERIAL",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 33"
+          },
+          "natural_language_fallback": "Confirming the air mattress is needed. Please provide the details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.816193824008224,
+        "ollama_total_s": 20.815062221,
+        "model_load_s": 0.000752013,
+        "prompt_eval_s": 0.048269,
+        "generation_s": 20.663092,
+        "prompt_tokens": 7429,
+        "output_tokens": 763,
+        "total_tokens": 8192,
+        "generation_tokens_per_s": 36.925741800888275,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2116,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "User B",
+      "text": "Want me to grab it now or later?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 328.32262067799456,
+        "ollama_total_s": 328.321151435,
+        "model_load_s": 0.000743453,
+        "prompt_eval_s": 0.108315,
+        "generation_s": 328.146033,
+        "prompt_tokens": 7458,
+        "output_tokens": 12288,
+        "total_tokens": 19746,
+        "generation_tokens_per_s": 37.446742499550496,
+        "json_parse_ok": false,
+        "thinking_returned": true,
+        "thinking_chars": 58396,
+        "hit_num_predict_limit": true,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "User A",
+      "text": "Let’s wait until they get here.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.56727410000167,
+        "ollama_total_s": 20.565754358,
+        "model_load_s": 0.000838942,
+        "prompt_eval_s": 0.082091,
+        "generation_s": 19.728905,
+        "prompt_tokens": 7486,
+        "output_tokens": 706,
+        "total_tokens": 8192,
+        "generation_tokens_per_s": 35.78505750826009,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2452,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "User D",
+      "text": "Does someone have Adam’s dietary restrictions? Just in case.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 1,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 0.8427131750282872,
+          "question_similarity": 0.8047001609453936,
+          "is_true_positive": true,
+          "predicted_target_slot": "DietARY_RESTRICTIONS",
+          "ground_truth_target_slot": "PERSON_DIETARY_RESTRICTION",
+          "predicted_question": "Confirming Adam's dietary preferences.",
+          "ground_truth_question": "Resolve Adam's dietary restriction—confirm allergy to peanuts.",
+          "predicted_context_ref": "",
+          "ground_truth_context_ref": "Turn 42",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": true,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "IMMEDIATE",
+          "urgency_match": false,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 42,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User D asked about Adam's dietary restrictions. The assistant needs to resolve this to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DietARY_RESTRICTIONS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming Adam's dietary preferences."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.263896621996537,
+        "ollama_total_s": 17.258333714,
+        "model_load_s": 0.000820397,
+        "prompt_eval_s": 0.041316,
+        "generation_s": 17.101405999,
+        "prompt_tokens": 7518,
+        "output_tokens": 566,
+        "total_tokens": 8084,
+        "generation_tokens_per_s": 33.09669392289129,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1293,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "User A",
+      "text": "He’s allergic to peanuts. Everything’s peanut-free tonight.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 43,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about who left the phone on the counter. The assistant needs to confirm the origin to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PHONE_ORIGIN",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the phone was left by the person mentioned in the conversation."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 43,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about who left the phone on the counter. The assistant needs to confirm the origin to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PHONE_ORIGIN",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the phone was left by the person mentioned in the conversation."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 24.805940663005458,
+        "ollama_total_s": 24.804782086,
+        "model_load_s": 0.000774378,
+        "prompt_eval_s": 0.233965,
+        "generation_s": 24.51564,
+        "prompt_tokens": 7550,
+        "output_tokens": 815,
+        "total_tokens": 8365,
+        "generation_tokens_per_s": 33.24408418462663,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2205,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "User B",
+      "text": "Good catch! The brownies are nut-free, right?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.49723797799379,
+        "ollama_total_s": 16.463667434,
+        "model_load_s": 0.008912823,
+        "prompt_eval_s": 0.041917,
+        "generation_s": 16.331917,
+        "prompt_tokens": 7582,
+        "output_tokens": 581,
+        "total_tokens": 8163,
+        "generation_tokens_per_s": 35.574513389946816,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1719,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "User A",
+      "text": "Yes, I checked with Jamie already.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed Jamie checked with them, but the assistant should have asked if Jamie had any specific preferences or dietary restrictions, which could be a missing context. The brownies are nut-free, so confirming that is necessary.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DINER_PREPAREMENT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 44"
+          },
+          "natural_language_fallback": "Ask Jamie if they have any dietary restrictions or preferences for the brownies."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed Jamie checked with them, but the assistant should have asked if Jamie had any specific preferences or dietary restrictions, which could be a missing context. The brownies are nut-free, so confirming that is necessary.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DINER_PREPAREMENT",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 44"
+          },
+          "natural_language_fallback": "Ask Jamie if they have any dietary restrictions or preferences for the brownies."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.776954920002026,
+        "ollama_total_s": 21.775718814,
+        "model_load_s": 0.000887691,
+        "prompt_eval_s": 0.041761,
+        "generation_s": 21.661122,
+        "prompt_tokens": 7610,
+        "output_tokens": 786,
+        "total_tokens": 8396,
+        "generation_tokens_per_s": 36.28620899693008,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2151,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 46,
+      "speaker": "User C",
+      "text": "Here they come—Sam and Adam.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_REFERENCE",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 46",
+          "ground_truth_question": "Identify 'they' as Sam and Adam for guest arrival log."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 24.437319356991793,
+        "ollama_total_s": 24.436216607,
+        "model_load_s": 0.000796836,
+        "prompt_eval_s": 0.064361,
+        "generation_s": 24.305922,
+        "prompt_tokens": 7638,
+        "output_tokens": 887,
+        "total_tokens": 8525,
+        "generation_tokens_per_s": 36.49316409391917,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2603,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 47,
+      "speaker": "User B",
+      "text": "Hey, welcome! We saved seats for you there in the middle.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "SEAT_LOCATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 47",
+          "ground_truth_question": "Clarify where 'there in the middle' is for seating arrangement."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.17217452499608,
+        "ollama_total_s": 14.171054444,
+        "model_load_s": 0.000749317,
+        "prompt_eval_s": 0.140993,
+        "generation_s": 13.972812,
+        "prompt_tokens": 7672,
+        "output_tokens": 518,
+        "total_tokens": 8190,
+        "generation_tokens_per_s": 37.07199381198287,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1525,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 48,
+      "speaker": "User A",
+      "text": "Settle in, snacks are all over here.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.775410190995899,
+        "ollama_total_s": 14.774236477,
+        "model_load_s": 0.000835021,
+        "prompt_eval_s": 0.044612,
+        "generation_s": 14.706126,
+        "prompt_tokens": 7702,
+        "output_tokens": 508,
+        "total_tokens": 8210,
+        "generation_tokens_per_s": 34.543427684490126,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1407,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 49,
+      "speaker": "User D",
+      "text": "Ready to start the movie?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 49.65714468099759,
+        "ollama_total_s": 49.655827001,
+        "model_load_s": 0.000897035,
+        "prompt_eval_s": 0.161551,
+        "generation_s": 49.364824,
+        "prompt_tokens": 7728,
+        "output_tokens": 1810,
+        "total_tokens": 9538,
+        "generation_tokens_per_s": 36.66578452705514,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 6554,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 50,
+      "speaker": "User A",
+      "text": "Let’s go! Lights off, everyone quiet.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.941259632993024,
+        "ollama_total_s": 16.940191373,
+        "model_load_s": 0.000768008,
+        "prompt_eval_s": 0.054794,
+        "generation_s": 16.695826,
+        "prompt_tokens": 7758,
+        "output_tokens": 682,
+        "total_tokens": 8440,
+        "generation_tokens_per_s": 40.8485330405336,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2213,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 51,
+      "speaker": "User B",
+      "text": "Wait, one last thing—whose water bottle is this?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 51,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The water bottle's origin is not specified. This is a missing context for the movie night setup.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WATER_BOTTLE_ORIGIN",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the water bottle's origin with the group."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 51,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The water bottle's origin is not specified. This is a missing context for the movie night setup.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "WATER_BOTTLE_ORIGIN",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the water bottle's origin with the group."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 23.716056867007865,
+        "ollama_total_s": 23.715032206,
+        "model_load_s": 0.000739633,
+        "prompt_eval_s": 0.132928,
+        "generation_s": 23.547591,
+        "prompt_tokens": 7790,
+        "output_tokens": 916,
+        "total_tokens": 8706,
+        "generation_tokens_per_s": 38.89994522157277,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2753,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 52,
+      "speaker": "User C",
+      "text": "Mine, sorry! I’ll grab it.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.91468430600071,
+        "ollama_total_s": 17.905751622,
+        "model_load_s": 0.033734722,
+        "prompt_eval_s": 0.248814,
+        "generation_s": 17.527347,
+        "prompt_tokens": 7819,
+        "output_tokens": 688,
+        "total_tokens": 8507,
+        "generation_tokens_per_s": 39.25294569680169,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2185,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 53,
+      "speaker": "User D",
+      "text": "Alyssa, can you dim the lamp? It’s super bright.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.30421080099768,
+        "ollama_total_s": 14.295603755,
+        "model_load_s": 0.000775503,
+        "prompt_eval_s": 0.048044,
+        "generation_s": 14.169179,
+        "prompt_tokens": 7854,
+        "output_tokens": 553,
+        "total_tokens": 8407,
+        "generation_tokens_per_s": 39.0283727801025,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1673,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 54,
+      "speaker": "User A",
+      "text": "Done! Let’s start now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 327.1488575810072,
+        "ollama_total_s": 327.147694987,
+        "model_load_s": 0.000773728,
+        "prompt_eval_s": 0.123873,
+        "generation_s": 326.952318,
+        "prompt_tokens": 7881,
+        "output_tokens": 12288,
+        "total_tokens": 20169,
+        "generation_tokens_per_s": 37.583461940771436,
+        "json_parse_ok": false,
+        "thinking_returned": true,
+        "thinking_chars": 63032,
+        "hit_num_predict_limit": true,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 55,
+      "speaker": "User B",
+      "text": "I’ll hit play. Ready?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 21.179737928003306,
+        "ollama_total_s": 21.178614912,
+        "model_load_s": 0.000785595,
+        "prompt_eval_s": 0.08587,
+        "generation_s": 20.412552,
+        "prompt_tokens": 7908,
+        "output_tokens": 799,
+        "total_tokens": 8707,
+        "generation_tokens_per_s": 39.14258246592586,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2753,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 56,
+      "speaker": "User D",
+      "text": "I’m starving. Who has the chips?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 56,
+          "query_quality_check": "LOW_VALUE",
+          "reason": "User A’s message about the chips is a bit vague. No actionable information needed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CHIPS_DETAILS",
+            "urgency": "NONE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation about the chips' details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 56,
+          "query_quality_check": "LOW_VALUE",
+          "reason": "User A’s message about the chips is a bit vague. No actionable information needed.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CHIPS_DETAILS",
+            "urgency": "NONE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation about the chips' details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.535699379004654,
+        "ollama_total_s": 18.534636385,
+        "model_load_s": 0.000823354,
+        "prompt_eval_s": 0.107123,
+        "generation_s": 18.30368,
+        "prompt_tokens": 7937,
+        "output_tokens": 762,
+        "total_tokens": 8699,
+        "generation_tokens_per_s": 41.63097256945051,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2108,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 57,
+      "speaker": "User A",
+      "text": "On the coffee table, right here.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 21.934465780010214,
+        "ollama_total_s": 21.915284052,
+        "model_load_s": 0.000761546,
+        "prompt_eval_s": 0.133775,
+        "generation_s": 21.752643,
+        "prompt_tokens": 7965,
+        "output_tokens": 818,
+        "total_tokens": 8783,
+        "generation_tokens_per_s": 37.60462579190952,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2764,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 58,
+      "speaker": "User B",
+      "text": "Pass them over here, please.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 21.475299395999173,
+        "ollama_total_s": 21.474197932,
+        "model_load_s": 0.000809115,
+        "prompt_eval_s": 0.047097,
+        "generation_s": 21.342976,
+        "prompt_tokens": 7992,
+        "output_tokens": 822,
+        "total_tokens": 8814,
+        "generation_tokens_per_s": 38.51384174353192,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2803,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 59,
+      "speaker": "User C",
+      "text": "Anyone want soda? It’s in that cooler by the couch.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 59,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the setup for the movie night, but the cooler's details and presence are missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "COOLER_CONTENTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 53"
+          },
+          "natural_language_fallback": "Confirm the cooler's contents and presence with the speaker."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 59,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the setup for the movie night, but the cooler's details and presence are missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "COOLER_CONTENTS",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 53"
+          },
+          "natural_language_fallback": "Confirm the cooler's contents and presence with the speaker."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.555635975004407,
+        "ollama_total_s": 22.554624503,
+        "model_load_s": 0.000764212,
+        "prompt_eval_s": 0.179252,
+        "generation_s": 22.183115,
+        "prompt_tokens": 8025,
+        "output_tokens": 831,
+        "total_tokens": 8856,
+        "generation_tokens_per_s": 37.46092467176048,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2294,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 60,
+      "speaker": "User D",
+      "text": "I’ll take one—just hand it over here.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.924414423992857,
+        "ollama_total_s": 16.923245111,
+        "model_load_s": 0.000818404,
+        "prompt_eval_s": 0.121977,
+        "generation_s": 16.706081999,
+        "prompt_tokens": 8056,
+        "output_tokens": 696,
+        "total_tokens": 8752,
+        "generation_tokens_per_s": 41.66147394952698,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2248,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 61,
+      "speaker": "User A",
+      "text": "Here you go!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.665228477999335,
+        "ollama_total_s": 18.640453873,
+        "model_load_s": 0.001077265,
+        "prompt_eval_s": 0.348452,
+        "generation_s": 18.207397,
+        "prompt_tokens": 8080,
+        "output_tokens": 721,
+        "total_tokens": 8801,
+        "generation_tokens_per_s": 39.59929033238524,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2410,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 62,
+      "speaker": "User B",
+      "text": "Thanks! Okay, movie’s playing… shhhh.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.523075955992681,
+        "ollama_total_s": 12.511577046,
+        "model_load_s": 0.001092224,
+        "prompt_eval_s": 0.228903,
+        "generation_s": 12.180347,
+        "prompt_tokens": 8111,
+        "output_tokens": 471,
+        "total_tokens": 8582,
+        "generation_tokens_per_s": 38.668849089438915,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1226,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 63,
+      "speaker": "User C",
+      "text": "Should we pause when pizza gets here?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 63,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned Jamie bringing Adam, but no context on their dietary restrictions.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DINER_RESTRICTIONS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation of dietary restrictions from Jamie."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 63,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned Jamie bringing Adam, but no context on their dietary restrictions.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "DINER_RESTRICTIONS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation of dietary restrictions from Jamie."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.641244452999672,
+        "ollama_total_s": 17.640016905,
+        "model_load_s": 0.000807731,
+        "prompt_eval_s": 0.151007,
+        "generation_s": 17.374543,
+        "prompt_tokens": 8139,
+        "output_tokens": 689,
+        "total_tokens": 8828,
+        "generation_tokens_per_s": 39.65571928999802,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1797,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 64,
+      "speaker": "User A",
+      "text": "Yeah, let’s pause as soon as the buzzer goes off downstairs.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 330.91114670700335,
+        "ollama_total_s": 330.909821284,
+        "model_load_s": 0.000809138,
+        "prompt_eval_s": 0.22595,
+        "generation_s": 330.658607,
+        "prompt_tokens": 8174,
+        "output_tokens": 12288,
+        "total_tokens": 20462,
+        "generation_tokens_per_s": 37.162196113649024,
+        "json_parse_ok": false,
+        "thinking_returned": true,
+        "thinking_chars": 49697,
+        "hit_num_predict_limit": true,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 65,
+      "speaker": "User B",
+      "text": "Who ordered it?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 65,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the brownies are nut-free, but the context of the snack details is missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SNACK_DETAILS_NUT_FREE_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation of the snack details to ensure accuracy."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 65,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the brownies are nut-free, but the context of the snack details is missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SNACK_DETAILS_NUT_FREE_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation of the snack details to ensure accuracy."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.607424536006874,
+        "ollama_total_s": 21.600297688,
+        "model_load_s": 0.008714907,
+        "prompt_eval_s": 0.107662,
+        "generation_s": 20.707617,
+        "prompt_tokens": 8198,
+        "output_tokens": 792,
+        "total_tokens": 8990,
+        "generation_tokens_per_s": 38.246795852946285,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2307,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 66,
+      "speaker": "User D",
+      "text": "Sam did, I think.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 66,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about Sam's availability, but the assistant needs to confirm if they want to wait for him.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "WAITING_USER",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the user wants to wait for Sam."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 66,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about Sam's availability, but the assistant needs to confirm if they want to wait for him.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "WAITING_USER",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the user wants to wait for Sam."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 52.208567456007586,
+        "ollama_total_s": 52.207406935,
+        "model_load_s": 0.000814568,
+        "prompt_eval_s": 0.114991,
+        "generation_s": 51.999795,
+        "prompt_tokens": 8224,
+        "output_tokens": 1938,
+        "total_tokens": 10162,
+        "generation_tokens_per_s": 37.26937769658515,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 6358,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 67,
+      "speaker": "User A",
+      "text": "She ordered from that place we like around the corner.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "RESTAURANT_NAME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 67",
+          "ground_truth_question": "Request restaurant name for tracking pizza order."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.55016112299927,
+        "ollama_total_s": 15.549095886,
+        "model_load_s": 0.000770595,
+        "prompt_eval_s": 0.146431,
+        "generation_s": 15.326298,
+        "prompt_tokens": 8255,
+        "output_tokens": 588,
+        "total_tokens": 8843,
+        "generation_tokens_per_s": 38.3654291466863,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1829,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 68,
+      "speaker": "User B",
+      "text": "What’s the ETA?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 32.90967786900001,
+        "ollama_total_s": 32.908609239,
+        "model_load_s": 0.005906094,
+        "prompt_eval_s": 0.068461,
+        "generation_s": 32.785598,
+        "prompt_tokens": 8280,
+        "output_tokens": 1150,
+        "total_tokens": 9430,
+        "generation_tokens_per_s": 35.076377133642644,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4526,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 69,
+      "speaker": "User A",
+      "text": "She said about 30 minutes, so soon.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 69,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the movie's details, which is a missing context. The assistant should confirm the details to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MOVIE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the movie details with the assistant."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "ORDER_ARRIVAL_TIME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 69",
+          "ground_truth_question": "Clarify precise expected pizza arrival time from order."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 69,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the movie's details, which is a missing context. The assistant should confirm the details to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MOVIE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the movie details with the assistant."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 23.325913586988463,
+        "ollama_total_s": 23.324814084,
+        "model_load_s": 0.000782484,
+        "prompt_eval_s": 0.196809,
+        "generation_s": 23.044396,
+        "prompt_tokens": 8311,
+        "output_tokens": 804,
+        "total_tokens": 9115,
+        "generation_tokens_per_s": 34.88917652690919,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2384,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 70,
+      "speaker": "User D",
+      "text": "Whose turn is it to pay?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 70,
+          "query_quality_check": "LOW_VALUE",
+          "reason": "User D asked about payment method, which is part of the setup. No need for protocol query.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PAYMENT_METHOD",
+            "urgency": "NONE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the payment method for the movie night."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 70,
+          "query_quality_check": "LOW_VALUE",
+          "reason": "User D asked about payment method, which is part of the setup. No need for protocol query.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PAYMENT_METHOD",
+            "urgency": "NONE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the payment method for the movie night."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 23.93144578600186,
+        "ollama_total_s": 23.930254081,
+        "model_load_s": 0.000752551,
+        "prompt_eval_s": 0.446027,
+        "generation_s": 23.25777,
+        "prompt_tokens": 8339,
+        "output_tokens": 807,
+        "total_tokens": 9146,
+        "generation_tokens_per_s": 34.6980815443613,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2346,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 71,
+      "speaker": "User C",
+      "text": "Last time I paid, so not me!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.758656145000714,
+        "ollama_total_s": 13.757481358,
+        "model_load_s": 0.000898652,
+        "prompt_eval_s": 0.115471,
+        "generation_s": 13.503395,
+        "prompt_tokens": 8368,
+        "output_tokens": 542,
+        "total_tokens": 8910,
+        "generation_tokens_per_s": 40.13805417082149,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1647,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 72,
+      "speaker": "User A",
+      "text": "Sam’s covering it tonight.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.699245809999411,
+        "ollama_total_s": 12.698061103,
+        "model_load_s": 0.00233285,
+        "prompt_eval_s": 0.120423,
+        "generation_s": 12.548766,
+        "prompt_tokens": 8394,
+        "output_tokens": 493,
+        "total_tokens": 8887,
+        "generation_tokens_per_s": 39.28673146028861,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1383,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 73,
+      "speaker": "User B",
+      "text": "We should send her the money now before we forget.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.857783174011274,
+        "ollama_total_s": 17.856791954,
+        "model_load_s": 0.000860838,
+        "prompt_eval_s": 0.161004,
+        "generation_s": 17.544548,
+        "prompt_tokens": 8425,
+        "output_tokens": 706,
+        "total_tokens": 9131,
+        "generation_tokens_per_s": 40.24042112683667,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2434,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 74,
+      "speaker": "User D",
+      "text": "I’ll Venmo her now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 74,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested permission to access Sam's text. This is a protocol query to ensure proper access.",
+          "protocol_payload": {
+            "intent": "REQUEST_PERMISSION",
+            "target_slot": "ACCESS_TEXT_PERMISSION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access Sam's text. Please confirm if you need it."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 74,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested permission to access Sam's text. This is a protocol query to ensure proper access.",
+          "protocol_payload": {
+            "intent": "REQUEST_PERMISSION",
+            "target_slot": "ACCESS_TEXT_PERMISSION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access Sam's text. Please confirm if you need it."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.74941302400839,
+        "ollama_total_s": 16.748323842,
+        "model_load_s": 0.000781984,
+        "prompt_eval_s": 0.291692,
+        "generation_s": 16.360406,
+        "prompt_tokens": 8452,
+        "output_tokens": 673,
+        "total_tokens": 9125,
+        "generation_tokens_per_s": 41.13589846119955,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1709,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 75,
+      "speaker": "User A",
+      "text": "Great, thanks!",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 75,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned waiting for Sam and Adam, but the context lacks details about their origin or the setup.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MUSIC_VIDEO_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to specify the music video details or the setup context."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 75,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned waiting for Sam and Adam, but the context lacks details about their origin or the setup.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MUSIC_VIDEO_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to specify the music video details or the setup context."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.593754336994607,
+        "ollama_total_s": 22.592488137,
+        "model_load_s": 0.001040146,
+        "prompt_eval_s": 0.16413,
+        "generation_s": 22.330609,
+        "prompt_tokens": 8476,
+        "output_tokens": 866,
+        "total_tokens": 9342,
+        "generation_tokens_per_s": 38.78085008787714,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2370,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 76,
+      "speaker": "User C",
+      "text": "After the movie, can we play that new card game I brought?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.718553472994245,
+        "ollama_total_s": 16.717397841,
+        "model_load_s": 0.004460753,
+        "prompt_eval_s": 0.280556,
+        "generation_s": 15.28278,
+        "prompt_tokens": 8510,
+        "output_tokens": 620,
+        "total_tokens": 9130,
+        "generation_tokens_per_s": 40.56853530574934,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1873,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 77,
+      "speaker": "User B",
+      "text": "What’s it called again?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 12.085671078995802,
+        "ollama_total_s": 12.084550421,
+        "model_load_s": 0.00129825,
+        "prompt_eval_s": 0.203085,
+        "generation_s": 11.800608,
+        "prompt_tokens": 8536,
+        "output_tokens": 460,
+        "total_tokens": 8996,
+        "generation_tokens_per_s": 38.98104233273404,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1191,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 78,
+      "speaker": "User C",
+      "text": "‘Night Owls’—you’ll love it.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 78,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A inquired about the folder or diagrams, but the context was unclear.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FOLDER_OR_DIAGRAM_CONTEXT",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the folder or diagrams with the assistant."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 78,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A inquired about the folder or diagrams, but the context was unclear.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FOLDER_OR_DIAGRAM_CONTEXT",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the folder or diagrams with the assistant."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 24.187352925000596,
+        "ollama_total_s": 24.186239836,
+        "model_load_s": 0.00082295,
+        "prompt_eval_s": 0.282034,
+        "generation_s": 23.798052,
+        "prompt_tokens": 8567,
+        "output_tokens": 908,
+        "total_tokens": 9475,
+        "generation_tokens_per_s": 38.15438339238859,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2598,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 79,
+      "speaker": "User D",
+      "text": "Anyone want dessert now or later?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 79,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the movie selection and snacks, but no protocol query was made.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MOVIE_SELECTION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access movie details and snacks."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 79,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the movie selection and snacks, but no protocol query was made.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "MOVIE_SELECTION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to access movie details and snacks."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.07978372598882,
+        "ollama_total_s": 22.078648856,
+        "model_load_s": 0.000826153,
+        "prompt_eval_s": 0.176099,
+        "generation_s": 21.865588,
+        "prompt_tokens": 8594,
+        "output_tokens": 832,
+        "total_tokens": 9426,
+        "generation_tokens_per_s": 38.05065749889736,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2329,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 80,
+      "speaker": "User A",
+      "text": "Let’s do dessert later, after pizza.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.423290394988726,
+        "ollama_total_s": 16.422217595,
+        "model_load_s": 0.000818794,
+        "prompt_eval_s": 0.164685,
+        "generation_s": 15.957369,
+        "prompt_tokens": 8623,
+        "output_tokens": 632,
+        "total_tokens": 9255,
+        "generation_tokens_per_s": 39.6055264498803,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1980,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 81,
+      "speaker": "User B",
+      "text": "Jamie, thanks for making brownies!",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "SOCIAL_APPRECIATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 81",
+          "ground_truth_question": "Thanking Jamie for brownies is social small talk; not actionable."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 11.533512800000608,
+        "ollama_total_s": 11.532400183,
+        "model_load_s": 0.000804498,
+        "prompt_eval_s": 0.14519,
+        "generation_s": 10.933449,
+        "prompt_tokens": 8651,
+        "output_tokens": 445,
+        "total_tokens": 9096,
+        "generation_tokens_per_s": 40.70078892762933,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1124,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 82,
+      "speaker": "User C",
+      "text": "No problem! Hope everyone likes them.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.63366347500414,
+        "ollama_total_s": 16.632522838,
+        "model_load_s": 0.028777756,
+        "prompt_eval_s": 0.231545,
+        "generation_s": 16.225619,
+        "prompt_tokens": 8679,
+        "output_tokens": 625,
+        "total_tokens": 9304,
+        "generation_tokens_per_s": 38.51933168158331,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2015,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 83,
+      "speaker": "User D",
+      "text": "They smell amazing.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 83,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the location of brownies, but the context of the snacks is not specified. The scenario mentions the place they like, but the exact location is missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SNACKS_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact location of the snacks or type of chips."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 83,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the location of brownies, but the context of the snacks is not specified. The scenario mentions the place they like, but the exact location is missing.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "SNACKS_LOCATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the exact location of the snacks or type of chips."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.073909647006076,
+        "ollama_total_s": 22.07276759,
+        "model_load_s": 0.000819653,
+        "prompt_eval_s": 0.111875,
+        "generation_s": 21.866118,
+        "prompt_tokens": 8703,
+        "output_tokens": 865,
+        "total_tokens": 9568,
+        "generation_tokens_per_s": 39.55891942044765,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2606,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 84,
+      "speaker": "User A",
+      "text": "Let’s enjoy the movie now.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.58730070599995,
+        "ollama_total_s": 20.586219859,
+        "model_load_s": 0.002107883,
+        "prompt_eval_s": 0.174116,
+        "generation_s": 20.357988,
+        "prompt_tokens": 8730,
+        "output_tokens": 795,
+        "total_tokens": 9525,
+        "generation_tokens_per_s": 39.05101034542314,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2676,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}

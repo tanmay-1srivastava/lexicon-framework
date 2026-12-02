@@ -1,0 +1,4913 @@
+{
+  "dataset_id": "scenario_protocol_001",
+  "file": "legal_settig_002.json",
+  "source_file": "/lustre/nvwulf/scratch/ambasu/lexicon-framework/data_generation/event_keywords/generated_datasets/legal_settig_002.json",
+  "llm_input_keys_sent": [
+    "dataset_id",
+    "conversation_transcript"
+  ],
+  "generation_metadata": {
+    "model": "qwen3:0.6b",
+    "temperature": 0.0,
+    "generated_at": "2026-11-27T20:41:15.541623+00:00",
+    "scenario_request": "{'summary': 'David Hernandez, a 51-year-old Miami restaurant owner, is meeting his attorney, Lisa Park, at her office near downtown to address insurance claim delays after a fire devastated his business. David, under financial and health-related stress, is seeking urgent settlement to rebuild. The lawyer reviews the insurer’s obligations, drafts a demand letter, and discusses options including litigation, mediation, and supporting documentation. Concerns over confidentiality, risk, and procedure are central. David’s trust in his lawyer is strong but anxiety remains high due to delays and business vulnerability. The dialogue explores legal strategies, timelines, context-specific references to paperwork, digital files, and people involved in the claim.', 'relationship': 'Client / Attorney'}",
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:36310/api/chat"
+  },
+  "metrics": {
+    "ground_truth_gaps": 13,
+    "qwen_predicted_gaps": 56,
+    "detected_ground_truth_gaps": 1,
+    "missed_ground_truth_gaps": 12,
+    "detected_but_bad_question": 0,
+    "true_positives": 1,
+    "false_negatives": 12,
+    "false_positive_gaps": 55,
+    "detection_recall": 0.07692307692307693,
+    "detection_precision": 0.017857142857142856,
+    "detection_f1": 0.028985507246376815,
+    "true_positive_rate_at_threshold": 0.07692307692307693,
+    "strict_end_to_end_precision_at_threshold": 0.017857142857142856,
+    "end_to_end_f1_at_threshold": 0.028985507246376815,
+    "false_positive_discovery_rate": 0.9821428571428571,
+    "false_positives_per_turn": 0.8333333333333334,
+    "turn_level": {
+      "turns": 66,
+      "tp": 5,
+      "fp": 25,
+      "fn": 8,
+      "tn": 28,
+      "precision": 0.16666666666666666,
+      "recall": 0.38461538461538464,
+      "f1": 0.2325581395348837,
+      "false_positive_rate": 0.4716981132075472,
+      "specificity": 0.5283018867924528,
+      "accuracy": 0.5
+    },
+    "matched_attribute_agreement": {
+      "matched_pairs": 1,
+      "intent_accuracy": 1.0,
+      "urgency_accuracy": 1.0,
+      "value_accuracy": 1.0,
+      "mean_slot_similarity": 0.8500503734509461,
+      "mean_question_similarity": 0.7706104306259637
+    },
+    "by_ground_truth_value": {
+      "HIGH_VALUE": {
+        "ground_truth_gaps": 11,
+        "detected": 1,
+        "true_positives": 1,
+        "detection_recall": 0.09090909090909091,
+        "true_positive_rate": 0.09090909090909091
+      },
+      "LOW_VALUE": {
+        "ground_truth_gaps": 2,
+        "detected": 0,
+        "true_positives": 0,
+        "detection_recall": 0.0,
+        "true_positive_rate": 0.0
+      }
+    },
+    "excluded_low_value_gt": 0,
+    "excluded_low_value_predictions": 0,
+    "orphan_ground_truth_gaps": 0,
+    "unusable_ground_truth_rows": 0
+  },
+  "latency_compute": {
+    "number_of_turn_calls": 66,
+    "median_latency_per_turn_s": 19.432532151506166,
+    "mean_latency_per_turn_s": 21.58040602383412,
+    "total_prompt_tokens": 488401,
+    "total_output_tokens": 53000,
+    "json_parse_failures": 0,
+    "context_overflow_risk_turns": 0,
+    "turns_with_thinking": 66,
+    "turns_hit_num_predict_limit": 0,
+    "turns_repeat_aborted": 0
+  },
+  "required_protocol_queries": [
+    {
+      "trigger_turn_id": 7,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned silence from their coordinator, indicating a missing context about the coordinator's identity or specific reference to their role in the claim.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "COORDINATOR_IDENTITY",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the coordinator's identity or provide details about their role in the insurance claim."
+    },
+    {
+      "trigger_turn_id": 9,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned Mr. Carter as the adjuster, but no further context on his identity or role was provided. This is a critical missing information that blocks the assistant's ability to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "ADJUSTER_IDENTITY",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 8"
+      },
+      "natural_language_fallback": "Confirm the adjuster's identity and role to proceed."
+    },
+    {
+      "trigger_turn_id": 12,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked to check the last notice, but the assistant needs to confirm if it's in the email or the folder. This is a routine check to ensure all information is present.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "NOTICE_SOURCE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm if the notice is in the email or the folder."
+    },
+    {
+      "trigger_turn_id": 13,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A confirmed the email's date is three weeks ago, but no context is provided. Requesting confirmation of the email's origin or date.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EMAIL_ORIGIN_DATE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the email's date and origin."
+    },
+    {
+      "trigger_turn_id": 14,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant provided the email but did not forward it to the user. This is a missing context or action.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "EMAIL_FORWARDING_REQUEST",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting permission to forward the email to the user."
+    },
+    {
+      "trigger_turn_id": 16,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B is asking about the final document or summary for the fire report. This is a critical context gap that needs resolution.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FINAL_DOCUMENT_STATUS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the availability of the final document for the fire report."
+    },
+    {
+      "trigger_turn_id": 17,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A requested the full report's details, but the assistant provided a summary. This is a missing context gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "REPORT_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask for the full report's details to proceed."
+    },
+    {
+      "trigger_turn_id": 18,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the fire report's final document or summary. The assistant needs to resolve this gap to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "REPORT_DOCUMENT_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation on the report's details to ensure accuracy."
+    },
+    {
+      "trigger_turn_id": 20,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User B asked for the timeline of the fire report summary, which is essential for the insurer to process the claim. This is a critical missing context that blocks the process.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_TIMELINE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 17"
+      },
+      "natural_language_fallback": "Requesting the timeline of the summary for the insurer to proceed."
+    },
+    {
+      "trigger_turn_id": 26,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The email content is missing, which is critical for the insurance claim process. The assistant needs to request the email to resolve the missing information.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "EMAIL_CONTENT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please provide the email content so we can proceed with the insurance claim."
+    },
+    {
+      "trigger_turn_id": 27,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A mentioned being in the reception, but the protocol query should identify the exact location.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "RECEPTION_LOCATION",
+        "urgency": "IMMEDIATE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the reception location with the assistant."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 2"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 3"
+      },
+      "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 4"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 5"
+      },
+      "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 6"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 7"
+      },
+      "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 8"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 9"
+      },
+      "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 10"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 11"
+      },
+      "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 12"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 13"
+      },
+      "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 14"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 15"
+      },
+      "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 16"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 17"
+      },
+      "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 18"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 19"
+      },
+      "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 20"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 21"
+      },
+      "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 22"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 23"
+      },
+      "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 24"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 25"
+      },
+      "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 26"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 27"
+      },
+      "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 28,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "Missing context about the process of retrieving insurance papers.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PROCESSING_STEP",
+        "urgency": "IMMEDIATE",
+        "context_ref": "Turn 28"
+      },
+      "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+    },
+    {
+      "trigger_turn_id": 30,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A requested handling of confidential information, which is a protocol query to ensure proper documentation and confidentiality.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CONFIDENTIAL_DOCUMENTS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming confidentiality of documents to ensure compliance."
+    },
+    {
+      "trigger_turn_id": 32,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the timeline for payment processing. This is a critical information gap that needs resolution.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "PAYMENT_TIMELINE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Please provide the timeline details so we can proceed."
+    },
+    {
+      "trigger_turn_id": 33,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the timeline for the demand letter; Assistant B provided a 30-day timeframe but didn't specify the exact duration.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "TIMELINE_DURATION",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the exact duration of the timeline for the demand letter."
+    },
+    {
+      "trigger_turn_id": 34,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "The assistant asked about mediation, but no protocol query was made. This is a missing context needed to proceed accurately.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "MEDICATION_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the assistant to clarify the mediation process if needed."
+    },
+    {
+      "trigger_turn_id": 36,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the timeline for the demand letter. The assistant needs to confirm the timeline details.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "TIMELINE_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Check if the timeline is set and confirm the details."
+    },
+    {
+      "trigger_turn_id": 37,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about mediation context, which is a necessary part of the process.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "MEDICAL_MEDIATION_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the mediation details and ensure the context is properly addressed."
+    },
+    {
+      "trigger_turn_id": 38,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A requested bringing original documents, which is a missing step. The protocol query resolves this gap.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "DOCUMENTS_TO_BRAINS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirming the documents are available."
+    },
+    {
+      "trigger_turn_id": 39,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the timeline and insurer's obligations, which are missing context.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "CLAIM_TIMELINE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 38"
+      },
+      "natural_language_fallback": "Requesting clarification on the timeline and insurer's obligations."
+    },
+    {
+      "trigger_turn_id": 41,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the insurer's handling of the kitchen claim, indicating a need to resolve missing context regarding the process.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "INSURER_PROCESS_CONTEXT",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Confirm the insurer's process handling and ensure all necessary documentation are included."
+    },
+    {
+      "trigger_turn_id": 43,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the person involved in the fire report, but no specific details were provided.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "FIRE_REPORT_INVESTIGATOR",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting confirmation of the fire report's investigator to resolve the gap."
+    },
+    {
+      "trigger_turn_id": 45,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about mediation details, which is a protocol query needed to proceed with the claim process.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "MEDICAL_MEDIATION_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Ask the user to confirm if they need mediation details or if they have prior experience with it."
+    },
+    {
+      "trigger_turn_id": 53,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the timeline of the claim, which is a missing context. The protocol payload should resolve this gap.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_TIMELINE",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 52"
+      },
+      "natural_language_fallback": "Request the timeline of the claim to proceed."
+    },
+    {
+      "trigger_turn_id": 54,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the timeline and risk factors in the claim process. The assistant should resolve these gaps to ensure proper documentation and legal strategy.",
+      "protocol_payload": {
+        "intent": "DISAMBIGUATE_REFERENCE",
+        "target_slot": "CLAIM_PROCESS_TIMELINE_AND_RISK",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 51"
+      },
+      "natural_language_fallback": "Clarify the timeline and risk factors to ensure proper documentation and legal strategy."
+    },
+    {
+      "trigger_turn_id": 57,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about risks to sue versus waiting for the claim process, which is a protocol query to ensure proper handling.",
+      "protocol_payload": {
+        "intent": "RESOLVE_MISSING_ENTITY",
+        "target_slot": "CLAIM_PROCESS_RISK",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting clarification on the risks to claim process."
+    },
+    {
+      "trigger_turn_id": 58,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A requested a demand letter and documentation, which are missing. The protocol query should resolve these gaps.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "DOCUMENTATION_REQUESTED",
+        "urgency": "ROUTINE",
+        "context_ref": "Turn 51"
+      },
+      "natural_language_fallback": "Requesting the demand letter and supporting documents."
+    },
+    {
+      "trigger_turn_id": 59,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A requested a timeline for the demand letter, but no details were provided. This is a critical missing context.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "CLAIM_TIMELINE_DETAILS",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting the timeline details to proceed with the demand letter."
+    },
+    {
+      "trigger_turn_id": 60,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A asked about the timeline for the claim process. The assistant needs to resolve this to proceed with the demand letter and timeline.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "CLAIM_PROCESS_TIMELINE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting the timeline details to ensure the claim process is set."
+    },
+    {
+      "trigger_turn_id": 61,
+      "query_quality_check": "HIGH_VALUE",
+      "reason": "User A requested a timeline for the claim process, which was not provided.",
+      "protocol_payload": {
+        "intent": "REQUEST_MISSING_CONTEXT",
+        "target_slot": "CLAIM_PROCESS_TIMELINE",
+        "urgency": "ROUTINE",
+        "context_ref": ""
+      },
+      "natural_language_fallback": "Requesting the timeline for the claim process."
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "User A",
+      "text": "I'm here, Lisa, right in the reception.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.65353912199498,
+        "ollama_total_s": 16.629708816,
+        "model_load_s": 0.001341815,
+        "prompt_eval_s": 0.140258,
+        "generation_s": 15.614918,
+        "prompt_tokens": 6283,
+        "output_tokens": 571,
+        "total_tokens": 6854,
+        "generation_tokens_per_s": 36.567595167646736,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1560,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 2,
+      "speaker": "User B",
+      "text": "Come in. My office is down the hall, second door on the left.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.091786356002558,
+        "ollama_total_s": 14.072491104,
+        "model_load_s": 0.004992975,
+        "prompt_eval_s": 0.13917,
+        "generation_s": 13.847445,
+        "prompt_tokens": 6318,
+        "output_tokens": 483,
+        "total_tokens": 6801,
+        "generation_tokens_per_s": 34.88008076580192,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1037,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 3,
+      "speaker": "User A",
+      "text": "Thanks. This place always feels so official.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_COMMENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 3",
+          "ground_truth_question": "User A commented on the office's ambiance. Not actionable; query should be rejected."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.326533864004887,
+        "ollama_total_s": 15.32526392,
+        "model_load_s": 0.000853238,
+        "prompt_eval_s": 0.037098,
+        "generation_s": 15.167775,
+        "prompt_tokens": 6346,
+        "output_tokens": 569,
+        "total_tokens": 6915,
+        "generation_tokens_per_s": 37.51374212763572,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1527,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 4,
+      "speaker": "User B",
+      "text": "I like to keep it that way. Let's start—do you have the insurance papers?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.127976932999445,
+        "ollama_total_s": 17.126827709,
+        "model_load_s": 0.000781338,
+        "prompt_eval_s": 0.019223,
+        "generation_s": 16.974468,
+        "prompt_tokens": 6384,
+        "output_tokens": 625,
+        "total_tokens": 7009,
+        "generation_tokens_per_s": 36.82000519839561,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1754,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 5,
+      "speaker": "User A",
+      "text": "Yes, they're in this folder. Everything they sent and everything I've submitted.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.06228942501184,
+        "ollama_total_s": 15.061154514,
+        "model_load_s": 0.000700557,
+        "prompt_eval_s": 0.028687,
+        "generation_s": 14.929948,
+        "prompt_tokens": 6420,
+        "output_tokens": 575,
+        "total_tokens": 6995,
+        "generation_tokens_per_s": 38.51319508949395,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1518,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 6,
+      "speaker": "User B",
+      "text": "Great. Any new emails from them since last week?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 13.43685728800483,
+        "ollama_total_s": 13.431974704,
+        "model_load_s": 0.00215874,
+        "prompt_eval_s": 0.089596,
+        "generation_s": 13.27354,
+        "prompt_tokens": 6450,
+        "output_tokens": 479,
+        "total_tokens": 6929,
+        "generation_tokens_per_s": 36.086831395392636,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1077,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 7,
+      "speaker": "User A",
+      "text": "Nothing. Total silence. Not even from their coordinator.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned silence from their coordinator, indicating a missing context about the coordinator's identity or specific reference to their role in the claim.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "COORDINATOR_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the coordinator's identity or provide details about their role in the insurance claim."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_CONTACT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 7",
+          "ground_truth_question": "User A mentioned insurer's coordinator. Requesting contact name/entity for action."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 7,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned silence from their coordinator, indicating a missing context about the coordinator's identity or specific reference to their role in the claim.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "COORDINATOR_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the coordinator's identity or provide details about their role in the insurance claim."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.171574336010963,
+        "ollama_total_s": 22.170310867,
+        "model_load_s": 0.001077604,
+        "prompt_eval_s": 0.073511,
+        "generation_s": 22.047734,
+        "prompt_tokens": 6480,
+        "output_tokens": 795,
+        "total_tokens": 7275,
+        "generation_tokens_per_s": 36.05812733408341,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2142,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 8,
+      "speaker": "User B",
+      "text": "That person is the claims adjuster, right?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.393438787010382,
+        "ollama_total_s": 19.392326345,
+        "model_load_s": 0.013460808,
+        "prompt_eval_s": 0.177097,
+        "generation_s": 18.915733,
+        "prompt_tokens": 6509,
+        "output_tokens": 675,
+        "total_tokens": 7184,
+        "generation_tokens_per_s": 35.68458066097676,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2040,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 9,
+      "speaker": "User A",
+      "text": "Yeah, Mr. Carter—the adjuster. Haven't heard a word since that phone call.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned Mr. Carter as the adjuster, but no further context on his identity or role was provided. This is a critical missing information that blocks the assistant's ability to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ADJUSTER_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 8"
+          },
+          "natural_language_fallback": "Confirm the adjuster's identity and role to proceed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 9,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned Mr. Carter as the adjuster, but no further context on his identity or role was provided. This is a critical missing information that blocks the assistant's ability to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "ADJUSTER_IDENTITY",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 8"
+          },
+          "natural_language_fallback": "Confirm the adjuster's identity and role to proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.6018382809998,
+        "ollama_total_s": 20.600765837,
+        "model_load_s": 0.000867552,
+        "prompt_eval_s": 0.065586,
+        "generation_s": 20.504238,
+        "prompt_tokens": 6547,
+        "output_tokens": 700,
+        "total_tokens": 7247,
+        "generation_tokens_per_s": 34.13928379098994,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1452,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 10,
+      "speaker": "User B",
+      "text": "I’ll review all of this and see if their lack of response is a breach. Can you show me the last notice you received?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.019783973999438,
+        "ollama_total_s": 17.018556399,
+        "model_load_s": 0.001514042,
+        "prompt_eval_s": 0.043893,
+        "generation_s": 16.860226999,
+        "prompt_tokens": 6597,
+        "output_tokens": 558,
+        "total_tokens": 7155,
+        "generation_tokens_per_s": 33.09563981748855,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1418,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 11,
+      "speaker": "User A",
+      "text": "It’s in my email—hold on, I’ll pull it up here.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 20.69181824401312,
+        "ollama_total_s": 20.690690819,
+        "model_load_s": 0.000815749,
+        "prompt_eval_s": 0.107758,
+        "generation_s": 19.321061,
+        "prompt_tokens": 6633,
+        "output_tokens": 785,
+        "total_tokens": 7418,
+        "generation_tokens_per_s": 40.62923873590586,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2463,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 12,
+      "speaker": "User B",
+      "text": "Let me glance at your screen.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked to check the last notice, but the assistant needs to confirm if it's in the email or the folder. This is a routine check to ensure all information is present.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NOTICE_SOURCE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the notice is in the email or the folder."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 12,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked to check the last notice, but the assistant needs to confirm if it's in the email or the folder. This is a routine check to ensure all information is present.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "NOTICE_SOURCE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm if the notice is in the email or the folder."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 21.92708345799474,
+        "ollama_total_s": 21.924800297,
+        "model_load_s": 0.000755977,
+        "prompt_eval_s": 0.022126,
+        "generation_s": 21.88156,
+        "prompt_tokens": 6660,
+        "output_tokens": 894,
+        "total_tokens": 7554,
+        "generation_tokens_per_s": 40.85631920210442,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2292,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 13,
+      "speaker": "User A",
+      "text": "Here you go. This email's from three weeks ago.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the email's date is three weeks ago, but no context is provided. Requesting confirmation of the email's origin or date.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EMAIL_ORIGIN_DATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the email's date and origin."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 13,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A confirmed the email's date is three weeks ago, but no context is provided. Requesting confirmation of the email's origin or date.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EMAIL_ORIGIN_DATE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the email's date and origin."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.556607611011714,
+        "ollama_total_s": 20.5554416,
+        "model_load_s": 0.000788346,
+        "prompt_eval_s": 0.070717,
+        "generation_s": 20.396408,
+        "prompt_tokens": 6692,
+        "output_tokens": 805,
+        "total_tokens": 7497,
+        "generation_tokens_per_s": 39.46773373037056,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2047,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 14,
+      "speaker": "User B",
+      "text": "Can you forward that to me?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant provided the email but did not forward it to the user. This is a missing context or action.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "EMAIL_FORWARDING_REQUEST",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to forward the email to the user."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 14,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant provided the email but did not forward it to the user. This is a missing context or action.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "EMAIL_FORWARDING_REQUEST",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting permission to forward the email to the user."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.47162551600195,
+        "ollama_total_s": 19.470517805,
+        "model_load_s": 0.000750245,
+        "prompt_eval_s": 0.03982,
+        "generation_s": 19.302561,
+        "prompt_tokens": 6719,
+        "output_tokens": 756,
+        "total_tokens": 7475,
+        "generation_tokens_per_s": 39.16578737919802,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1833,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 15,
+      "speaker": "User A",
+      "text": "Done. I just sent it to your office address.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.683695793995867,
+        "ollama_total_s": 19.682572338,
+        "model_load_s": 0.000744197,
+        "prompt_eval_s": 0.093534,
+        "generation_s": 19.511171,
+        "prompt_tokens": 6750,
+        "output_tokens": 748,
+        "total_tokens": 7498,
+        "generation_tokens_per_s": 38.3370121660048,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2205,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 16,
+      "speaker": "User B",
+      "text": "Perfect. Now, about the fire report. Do you have the final document or just the summary?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 1,
+        "true_positives": 1,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [
+        {
+          "match_basis": "slot",
+          "slot_similarity": 0.8500503734509461,
+          "question_similarity": 0.7706104306259637,
+          "is_true_positive": true,
+          "predicted_target_slot": "FINAL_DOCUMENT_STATUS",
+          "ground_truth_target_slot": "OBJECT_DOCUMENT_STATUS",
+          "predicted_question": "Confirming the availability of the final document for the fire report.",
+          "ground_truth_question": "User B needs the full fire report; only summary received. Querying exact status.",
+          "predicted_context_ref": "",
+          "ground_truth_context_ref": "Turn 16",
+          "predicted_intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_intent": "RESOLVE_MISSING_ENTITY",
+          "intent_match": true,
+          "predicted_urgency": "ROUTINE",
+          "ground_truth_urgency": "ROUTINE",
+          "urgency_match": true,
+          "predicted_value": "HIGH_VALUE",
+          "ground_truth_value": "HIGH_VALUE",
+          "value_match": true
+        }
+      ],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 16,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B is asking about the final document or summary for the fire report. This is a critical context gap that needs resolution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FINAL_DOCUMENT_STATUS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the availability of the final document for the fire report."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.60299680499884,
+        "ollama_total_s": 19.601844992,
+        "model_load_s": 0.000775619,
+        "prompt_eval_s": 0.024419,
+        "generation_s": 19.555289,
+        "prompt_tokens": 6790,
+        "output_tokens": 733,
+        "total_tokens": 7523,
+        "generation_tokens_per_s": 37.483465470645825,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1791,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 17,
+      "speaker": "User A",
+      "text": "I only got the summary from the inspector so far. The full report is supposed to come later.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested the full report's details, but the assistant provided a summary. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "REPORT_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask for the full report's details to proceed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 17,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested the full report's details, but the assistant provided a summary. This is a missing context gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "REPORT_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask for the full report's details to proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.097227865990135,
+        "ollama_total_s": 20.096173552,
+        "model_load_s": 0.000750088,
+        "prompt_eval_s": 0.045098,
+        "generation_s": 19.978361,
+        "prompt_tokens": 6830,
+        "output_tokens": 727,
+        "total_tokens": 7557,
+        "generation_tokens_per_s": 36.3893714804733,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1762,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 18,
+      "speaker": "User B",
+      "text": "Did he mention when 'later' would be?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the fire report's final document or summary. The assistant needs to resolve this gap to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "REPORT_DOCUMENT_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation on the report's details to ensure accuracy."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 18,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the fire report's final document or summary. The assistant needs to resolve this gap to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "REPORT_DOCUMENT_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation on the report's details to ensure accuracy."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 16.85172510398843,
+        "ollama_total_s": 16.850680093,
+        "model_load_s": 0.00072016,
+        "prompt_eval_s": 0.031551,
+        "generation_s": 16.794026999,
+        "prompt_tokens": 6860,
+        "output_tokens": 620,
+        "total_tokens": 7480,
+        "generation_tokens_per_s": 36.917887534473884,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1265,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 19,
+      "speaker": "User A",
+      "text": "He said next week, but I’ll call him after this meeting to check.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "INSPECTOR_CONTACT_TIME",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 19",
+          "ground_truth_question": "User A will call inspector 'after this meeting.' Need specific time for legal timeline logging."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.489357644997654,
+        "ollama_total_s": 16.488277433,
+        "model_load_s": 0.000710548,
+        "prompt_eval_s": 0.0349,
+        "generation_s": 16.360409,
+        "prompt_tokens": 6896,
+        "output_tokens": 626,
+        "total_tokens": 7522,
+        "generation_tokens_per_s": 38.26310210215404,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1757,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 20,
+      "speaker": "User B",
+      "text": "That’s important. Without that, the insurer may stall. Can you bring the summary over to my desk?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked for the timeline of the fire report summary, which is essential for the insurer to process the claim. This is a critical missing context that blocks the process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 17"
+          },
+          "natural_language_fallback": "Requesting the timeline of the summary for the insurer to proceed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 20,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User B asked for the timeline of the fire report summary, which is essential for the insurer to process the claim. This is a critical missing context that blocks the process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 17"
+          },
+          "natural_language_fallback": "Requesting the timeline of the summary for the insurer to proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.679960203007795,
+        "ollama_total_s": 18.67885209,
+        "model_load_s": 0.02245442,
+        "prompt_eval_s": 0.121934,
+        "generation_s": 18.357922,
+        "prompt_tokens": 6938,
+        "output_tokens": 666,
+        "total_tokens": 7604,
+        "generation_tokens_per_s": 36.2786158476978,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1388,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 21,
+      "speaker": "User A",
+      "text": "Here it is—this page.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 26.53860099099984,
+        "ollama_total_s": 26.537509808,
+        "model_load_s": 0.001313975,
+        "prompt_eval_s": 0.06725,
+        "generation_s": 26.424754,
+        "prompt_tokens": 6965,
+        "output_tokens": 935,
+        "total_tokens": 7900,
+        "generation_tokens_per_s": 35.38348928432787,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2967,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 22,
+      "speaker": "User B",
+      "text": "Thanks. I'll scan it for our file.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 40.125090378001914,
+        "ollama_total_s": 40.124037326,
+        "model_load_s": 0.000810413,
+        "prompt_eval_s": 0.073582,
+        "generation_s": 39.905132,
+        "prompt_tokens": 6995,
+        "output_tokens": 1454,
+        "total_tokens": 8449,
+        "generation_tokens_per_s": 36.436416248416364,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 5185,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 23,
+      "speaker": "User A",
+      "text": "Do you think a demand letter will help them respond?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 21.01549708400853,
+        "ollama_total_s": 21.014439728,
+        "model_load_s": 0.000792598,
+        "prompt_eval_s": 0.028525,
+        "generation_s": 20.89249,
+        "prompt_tokens": 7026,
+        "output_tokens": 696,
+        "total_tokens": 7722,
+        "generation_tokens_per_s": 33.31340591762878,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2016,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 24,
+      "speaker": "User B",
+      "text": "Yes. If we draft a formal demand, they’re obligated to reply under Florida law. But I need all your documents first.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 21.103515106995474,
+        "ollama_total_s": 21.102510884,
+        "model_load_s": 0.000730066,
+        "prompt_eval_s": 0.28066,
+        "generation_s": 20.581468,
+        "prompt_tokens": 7072,
+        "output_tokens": 737,
+        "total_tokens": 7809,
+        "generation_tokens_per_s": 35.8089131445823,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1748,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 25,
+      "speaker": "User A",
+      "text": "I've got receipts, invoices, and photos. They're all on this flash drive.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "STAFF_INFO_FOLDER",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 25",
+          "ground_truth_question": "User A provides flash drive. Query file structure, marking staff data for redaction."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.04506887299067,
+        "ollama_total_s": 17.043957433,
+        "model_load_s": 0.001494435,
+        "prompt_eval_s": 0.141246,
+        "generation_s": 16.806161,
+        "prompt_tokens": 7110,
+        "output_tokens": 593,
+        "total_tokens": 7703,
+        "generation_tokens_per_s": 35.28467923162226,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1630,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 26,
+      "speaker": "User B",
+      "text": "Let me plug it into my laptop.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The email content is missing, which is critical for the insurance claim process. The assistant needs to request the email to resolve the missing information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EMAIL_CONTENT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please provide the email content so we can proceed with the insurance claim."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 26,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The email content is missing, which is critical for the insurance claim process. The assistant needs to request the email to resolve the missing information.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "EMAIL_CONTENT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please provide the email content so we can proceed with the insurance claim."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.269237070999225,
+        "ollama_total_s": 22.268142462,
+        "model_load_s": 0.00082094,
+        "prompt_eval_s": 0.030214,
+        "generation_s": 22.191528,
+        "prompt_tokens": 7138,
+        "output_tokens": 788,
+        "total_tokens": 7926,
+        "generation_tokens_per_s": 35.50904651540894,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2029,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 27,
+      "speaker": "User B",
+      "text": "These files—are any confidential or contain sensitive info about your staff?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 27,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned being in the reception, but the protocol query should identify the exact location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RECEPTION_LOCATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the reception location with the assistant."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 27,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A mentioned being in the reception, but the protocol query should identify the exact location.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "RECEPTION_LOCATION",
+            "urgency": "IMMEDIATE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the reception location with the assistant."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 39.67925662599737,
+        "ollama_total_s": 39.678181058,
+        "model_load_s": 0.001055639,
+        "prompt_eval_s": 0.041701,
+        "generation_s": 39.583994,
+        "prompt_tokens": 7171,
+        "output_tokens": 1496,
+        "total_tokens": 8667,
+        "generation_tokens_per_s": 37.79305342457358,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4809,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 28,
+      "speaker": "User A",
+      "text": "There’s payroll and staff contacts in a separate folder. The rest is just claims-related.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 27,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 27,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 2"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 3"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 5"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 6"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 7"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 8"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 9"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 10"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 11"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 12"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 13"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 14"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 16"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 17"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 18"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 19"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 20"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 21"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 22"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 23"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 24"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 26"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 27"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 28"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 2"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 3"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 4"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 5"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 6"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 7"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 8"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 9"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 10"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 11"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 12"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 13"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 14"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 15"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 16"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 17"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 18"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 19"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 20"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 21"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 22"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 23"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 24"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 25"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 26"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 27"
+          },
+          "natural_language_fallback": "Confirming the steps to retrieve the insurance papers."
+        },
+        {
+          "trigger_turn_id": 28,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "Missing context about the process of retrieving insurance papers.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PROCESSING_STEP",
+            "urgency": "IMMEDIATE",
+            "context_ref": "Turn 28"
+          },
+          "natural_language_fallback": "Requesting clarification on the steps to retrieve the insurance papers."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 107.5926187300065,
+        "ollama_total_s": 107.591351274,
+        "model_load_s": 0.000748819,
+        "prompt_eval_s": 0.111261,
+        "generation_s": 107.456352,
+        "prompt_tokens": 7209,
+        "output_tokens": 4093,
+        "total_tokens": 11302,
+        "generation_tokens_per_s": 38.089884160593876,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4248,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 29,
+      "speaker": "User B",
+      "text": "Good. We should redact staff info from copies sent to the insurer.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.144103675003862,
+        "ollama_total_s": 18.143054851,
+        "model_load_s": 0.000929244,
+        "prompt_eval_s": 0.092403,
+        "generation_s": 17.986162,
+        "prompt_tokens": 7244,
+        "output_tokens": 719,
+        "total_tokens": 7963,
+        "generation_tokens_per_s": 39.975176471778695,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2161,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 30,
+      "speaker": "User A",
+      "text": "Can you handle that for me?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested handling of confidential information, which is a protocol query to ensure proper documentation and confidentiality.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming confidentiality of documents to ensure compliance."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 30,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested handling of confidential information, which is a protocol query to ensure proper documentation and confidentiality.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CONFIDENTIAL_DOCUMENTS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming confidentiality of documents to ensure compliance."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.978340794012183,
+        "ollama_total_s": 18.977305467,
+        "model_load_s": 0.000747861,
+        "prompt_eval_s": 0.061783,
+        "generation_s": 18.891286,
+        "prompt_tokens": 7271,
+        "output_tokens": 706,
+        "total_tokens": 7977,
+        "generation_tokens_per_s": 37.37172789613158,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1705,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 31,
+      "speaker": "User B",
+      "text": "Absolutely. I’ll do it before submitting anything.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 28.664331287989626,
+        "ollama_total_s": 28.643526447,
+        "model_load_s": 0.005086822,
+        "prompt_eval_s": 0.069061,
+        "generation_s": 28.483997,
+        "prompt_tokens": 7301,
+        "output_tokens": 1113,
+        "total_tokens": 8414,
+        "generation_tokens_per_s": 39.07457229404989,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3327,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 32,
+      "speaker": "User A",
+      "text": "What about the timeline—how long until they have to pay if we send the demand?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline for payment processing. This is a critical information gap that needs resolution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PAYMENT_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please provide the timeline details so we can proceed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 32,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline for payment processing. This is a critical information gap that needs resolution.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "PAYMENT_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Please provide the timeline details so we can proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.224280978000024,
+        "ollama_total_s": 18.223191303,
+        "model_load_s": 0.000777097,
+        "prompt_eval_s": 0.093205,
+        "generation_s": 18.107393,
+        "prompt_tokens": 7339,
+        "output_tokens": 685,
+        "total_tokens": 8024,
+        "generation_tokens_per_s": 37.82985214934033,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1553,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 33,
+      "speaker": "User B",
+      "text": "They have 30 days, unless they ask for more documentation or a mediation session.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline for the demand letter; Assistant B provided a 30-day timeframe but didn't specify the exact duration.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "TIMELINE_DURATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the exact duration of the timeline for the demand letter."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 33,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline for the demand letter; Assistant B provided a 30-day timeframe but didn't specify the exact duration.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "TIMELINE_DURATION",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the exact duration of the timeline for the demand letter."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.433266709005693,
+        "ollama_total_s": 17.432197597,
+        "model_load_s": 0.00074764,
+        "prompt_eval_s": 0.094526,
+        "generation_s": 17.301266,
+        "prompt_tokens": 7377,
+        "output_tokens": 671,
+        "total_tokens": 8048,
+        "generation_tokens_per_s": 38.78328903792359,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1383,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 34,
+      "speaker": "User A",
+      "text": "What’s mediation like? I’ve never done it.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant asked about mediation, but no protocol query was made. This is a missing context needed to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the assistant to clarify the mediation process if needed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 34,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "The assistant asked about mediation, but no protocol query was made. This is a missing context needed to proceed accurately.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "MEDICATION_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the assistant to clarify the mediation process if needed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.658556238005986,
+        "ollama_total_s": 19.657467733,
+        "model_load_s": 0.000770951,
+        "prompt_eval_s": 0.125734,
+        "generation_s": 19.431853,
+        "prompt_tokens": 7408,
+        "output_tokens": 789,
+        "total_tokens": 8197,
+        "generation_tokens_per_s": 40.60343601817078,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1987,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 35,
+      "speaker": "User B",
+      "text": "It’s a meeting with a neutral third party—usually in a conference room downtown.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "LOCATION_MEDIATION",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 35",
+          "ground_truth_question": "Mediation location is ambiguous. Requesting entity resolution for downtown conference room."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.773482435994083,
+        "ollama_total_s": 16.772439672,
+        "model_load_s": 0.000760218,
+        "prompt_eval_s": 0.118536,
+        "generation_s": 16.592578,
+        "prompt_tokens": 7445,
+        "output_tokens": 650,
+        "total_tokens": 8095,
+        "generation_tokens_per_s": 39.1741415951156,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1968,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 36,
+      "speaker": "User A",
+      "text": "Would I have to bring anything besides the claim forms?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline for the demand letter. The assistant needs to confirm the timeline details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TIMELINE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the timeline is set and confirm the details."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 36,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline for the demand letter. The assistant needs to confirm the timeline details.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "TIMELINE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Check if the timeline is set and confirm the details."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.430679711003904,
+        "ollama_total_s": 17.429637273,
+        "model_load_s": 0.008688614,
+        "prompt_eval_s": 0.036698,
+        "generation_s": 17.310335,
+        "prompt_tokens": 7476,
+        "output_tokens": 704,
+        "total_tokens": 8180,
+        "generation_tokens_per_s": 40.66934579833377,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1664,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 37,
+      "speaker": "User B",
+      "text": "Bring identity documents and any original receipts you have. The mediator prefers originals.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about mediation context, which is a necessary part of the process.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "MEDICAL_MEDIATION_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the mediation details and ensure the context is properly addressed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 37,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about mediation context, which is a necessary part of the process.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "MEDICAL_MEDIATION_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the mediation details and ensure the context is properly addressed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.750402068006224,
+        "ollama_total_s": 18.749369566,
+        "model_load_s": 0.000750518,
+        "prompt_eval_s": 0.095102,
+        "generation_s": 18.632244,
+        "prompt_tokens": 7511,
+        "output_tokens": 727,
+        "total_tokens": 8238,
+        "generation_tokens_per_s": 39.018381253487235,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1696,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 38,
+      "speaker": "User A",
+      "text": "Okay, I’ll get the originals from my safe at home before then.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested bringing original documents, which is a missing step. The protocol query resolves this gap.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "DOCUMENTS_TO_BRAINS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the documents are available."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "LOCATION_SAFE_HOME",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 38",
+          "ground_truth_question": "User A will bring originals from 'my safe at home.' Querying precise location with privacy safeguards."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 38,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested bringing original documents, which is a missing step. The protocol query resolves this gap.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "DOCUMENTS_TO_BRAINS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirming the documents are available."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.60127548298624,
+        "ollama_total_s": 19.600197918,
+        "model_load_s": 0.000757918,
+        "prompt_eval_s": 0.068629,
+        "generation_s": 19.420735,
+        "prompt_tokens": 7546,
+        "output_tokens": 738,
+        "total_tokens": 8284,
+        "generation_tokens_per_s": 38.00062150067956,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1846,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 39,
+      "speaker": "User B",
+      "text": "That’s good. Also, be ready to explain the damages in detail, especially the kitchen equipment.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 39,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline and insurer's obligations, which are missing context.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "CLAIM_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 38"
+          },
+          "natural_language_fallback": "Requesting clarification on the timeline and insurer's obligations."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 39,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline and insurer's obligations, which are missing context.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "CLAIM_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 38"
+          },
+          "natural_language_fallback": "Requesting clarification on the timeline and insurer's obligations."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.6741444520012,
+        "ollama_total_s": 17.673014071,
+        "model_load_s": 0.000758882,
+        "prompt_eval_s": 0.201641,
+        "generation_s": 17.391961,
+        "prompt_tokens": 7586,
+        "output_tokens": 683,
+        "total_tokens": 8269,
+        "generation_tokens_per_s": 39.271017224567146,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1635,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 40,
+      "speaker": "User A",
+      "text": "I can do that. I know every inch of that place.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 33.93272780301049,
+        "ollama_total_s": 33.93044687,
+        "model_load_s": 0.000803657,
+        "prompt_eval_s": 0.066941999,
+        "generation_s": 33.83901,
+        "prompt_tokens": 7619,
+        "output_tokens": 1290,
+        "total_tokens": 8909,
+        "generation_tokens_per_s": 38.121682637878585,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4409,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 41,
+      "speaker": "User B",
+      "text": "How did the insurer handle the last kitchen claim? Any issues with their process then?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 41,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the insurer's handling of the kitchen claim, indicating a need to resolve missing context regarding the process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INSURER_PROCESS_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the insurer's process handling and ensure all necessary documentation are included."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 41,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the insurer's handling of the kitchen claim, indicating a need to resolve missing context regarding the process.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "INSURER_PROCESS_CONTEXT",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Confirm the insurer's process handling and ensure all necessary documentation are included."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 18.483627877008985,
+        "ollama_total_s": 18.481500781,
+        "model_load_s": 0.00094771,
+        "prompt_eval_s": 0.137329,
+        "generation_s": 18.321035,
+        "prompt_tokens": 7656,
+        "output_tokens": 722,
+        "total_tokens": 8378,
+        "generation_tokens_per_s": 39.408253955084966,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1620,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 42,
+      "speaker": "User A",
+      "text": "Back then, their rep was much more responsive. The payment came within two weeks.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.81548175800708,
+        "ollama_total_s": 19.814422748,
+        "model_load_s": 0.011616372,
+        "prompt_eval_s": 0.040805,
+        "generation_s": 19.685403,
+        "prompt_tokens": 7693,
+        "output_tokens": 755,
+        "total_tokens": 8448,
+        "generation_tokens_per_s": 38.35329152265768,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2306,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 43,
+      "speaker": "User B",
+      "text": "Who was that?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 43,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the person involved in the fire report, but no specific details were provided.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FIRE_REPORT_INVESTIGATOR",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation of the fire report's investigator to resolve the gap."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSON_PREVIOUS_ADJUSTER",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 43",
+          "ground_truth_question": "User B requests prior insurer's contact ('who was that'). Query for entity resolution."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 43,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the person involved in the fire report, but no specific details were provided.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "FIRE_REPORT_INVESTIGATOR",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting confirmation of the fire report's investigator to resolve the gap."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 30.94109628300066,
+        "ollama_total_s": 30.938495838,
+        "model_load_s": 0.00467269,
+        "prompt_eval_s": 0.108379,
+        "generation_s": 30.706827,
+        "prompt_tokens": 7717,
+        "output_tokens": 1181,
+        "total_tokens": 8898,
+        "generation_tokens_per_s": 38.46050261070608,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3686,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 44,
+      "speaker": "User A",
+      "text": "Ms. Alvarez—the previous adjuster.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 21.43660201599414,
+        "ollama_total_s": 21.435523228,
+        "model_load_s": 0.000759485,
+        "prompt_eval_s": 0.069505,
+        "generation_s": 21.315622,
+        "prompt_tokens": 7745,
+        "output_tokens": 800,
+        "total_tokens": 8545,
+        "generation_tokens_per_s": 37.531159071970784,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2370,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 45,
+      "speaker": "User B",
+      "text": "Would you be okay if I reached out to her for context, or do you want to keep things confidential?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about mediation details, which is a protocol query needed to proceed with the claim process.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "MEDICAL_MEDIATION_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to confirm if they need mediation details or if they have prior experience with it."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 45,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about mediation details, which is a protocol query needed to proceed with the claim process.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "MEDICAL_MEDIATION_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Ask the user to confirm if they need mediation details or if they have prior experience with it."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.969154286998673,
+        "ollama_total_s": 20.968118717,
+        "model_load_s": 0.00114493,
+        "prompt_eval_s": 0.062861,
+        "generation_s": 20.79318,
+        "prompt_tokens": 7787,
+        "output_tokens": 775,
+        "total_tokens": 8562,
+        "generation_tokens_per_s": 37.271836246307686,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1869,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 46,
+      "speaker": "User A",
+      "text": "You can contact her, as long as you don’t share sensitive details.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 46",
+          "ground_truth_question": "Attorney seeks permission to contact Ms. Alvarez. Querying privacy checks."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 19.58820260700304,
+        "ollama_total_s": 19.585956144,
+        "model_load_s": 0.000808822,
+        "prompt_eval_s": 0.125676,
+        "generation_s": 19.419658,
+        "prompt_tokens": 7822,
+        "output_tokens": 751,
+        "total_tokens": 8573,
+        "generation_tokens_per_s": 38.6721537526562,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2272,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 47,
+      "speaker": "User B",
+      "text": "I’ll be discreet. Now, about your health. Should I include the migraine episodes in our damages claim?",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 47",
+          "ground_truth_question": "Attorney asks if health/migraine info can be included in claim. Querying permission."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 25.268267225008458,
+        "ollama_total_s": 25.266049087,
+        "model_load_s": 0.00074371,
+        "prompt_eval_s": 0.04259,
+        "generation_s": 25.197644,
+        "prompt_tokens": 7864,
+        "output_tokens": 996,
+        "total_tokens": 8860,
+        "generation_tokens_per_s": 39.52750503181964,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 3503,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 48,
+      "speaker": "User A",
+      "text": "Only if it helps. My doctor sent a note about stress, it’s in this envelope.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.967063921998488,
+        "ollama_total_s": 16.965945209,
+        "model_load_s": 0.001031365,
+        "prompt_eval_s": 0.06988,
+        "generation_s": 16.858648,
+        "prompt_tokens": 7903,
+        "output_tokens": 675,
+        "total_tokens": 8578,
+        "generation_tokens_per_s": 40.038797891740785,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1929,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 49,
+      "speaker": "User B",
+      "text": "Let me review it. Is there anything confidential you don't want disclosed?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.53007453099417,
+        "ollama_total_s": 16.528955328,
+        "model_load_s": 0.000768575,
+        "prompt_eval_s": 0.102601,
+        "generation_s": 16.373341,
+        "prompt_tokens": 7938,
+        "output_tokens": 650,
+        "total_tokens": 8588,
+        "generation_tokens_per_s": 39.69867847985332,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1971,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 50,
+      "speaker": "User A",
+      "text": "Exclude the personal medical history—just the part about incident-related stress.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "PERSONAL_MEDICAL_HISTORY",
+          "intent": "REQUEST_MISSING_CONTEXT",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 50",
+          "ground_truth_question": "User A wants personal medical history redacted. Querying for document section details."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.31552034599008,
+        "ollama_total_s": 16.314365205,
+        "model_load_s": 0.000811755,
+        "prompt_eval_s": 0.1466,
+        "generation_s": 16.14299,
+        "prompt_tokens": 7972,
+        "output_tokens": 607,
+        "total_tokens": 8579,
+        "generation_tokens_per_s": 37.60146044815737,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1774,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 51,
+      "speaker": "User B",
+      "text": "Understood. I’ll redact accordingly.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.17351550499734,
+        "ollama_total_s": 15.172379704,
+        "model_load_s": 0.000784876,
+        "prompt_eval_s": 0.173078,
+        "generation_s": 14.904466,
+        "prompt_tokens": 8001,
+        "output_tokens": 572,
+        "total_tokens": 8573,
+        "generation_tokens_per_s": 38.37775872010443,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1641,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 52,
+      "speaker": "User A",
+      "text": "Lisa, are there risks to suing now versus waiting for the claim process to finish?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.534938782002428,
+        "ollama_total_s": 16.533817849,
+        "model_load_s": 0.000788864,
+        "prompt_eval_s": 0.192823,
+        "generation_s": 16.207124,
+        "prompt_tokens": 8038,
+        "output_tokens": 628,
+        "total_tokens": 8666,
+        "generation_tokens_per_s": 38.74839237362533,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1780,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 53,
+      "speaker": "User B",
+      "text": "Yes. If we sue prematurely, it could backfire by giving the insurer more leverage. Patience is safer.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 53,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline of the claim, which is a missing context. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 52"
+          },
+          "natural_language_fallback": "Request the timeline of the claim to proceed."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 53,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline of the claim, which is a missing context. The protocol payload should resolve this gap.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 52"
+          },
+          "natural_language_fallback": "Request the timeline of the claim to proceed."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 17.98510045799776,
+        "ollama_total_s": 17.983997367,
+        "model_load_s": 0.023065075,
+        "prompt_eval_s": 0.139146,
+        "generation_s": 17.717667,
+        "prompt_tokens": 8081,
+        "output_tokens": 712,
+        "total_tokens": 8793,
+        "generation_tokens_per_s": 40.185877745642244,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1743,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 54,
+      "speaker": "User A",
+      "text": "I’ll trust your judgment. Just worried every day about the restaurant.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 54,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline and risk factors in the claim process. The assistant should resolve these gaps to ensure proper documentation and legal strategy.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "CLAIM_PROCESS_TIMELINE_AND_RISK",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 51"
+          },
+          "natural_language_fallback": "Clarify the timeline and risk factors to ensure proper documentation and legal strategy."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 54,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline and risk factors in the claim process. The assistant should resolve these gaps to ensure proper documentation and legal strategy.",
+          "protocol_payload": {
+            "intent": "DISAMBIGUATE_REFERENCE",
+            "target_slot": "CLAIM_PROCESS_TIMELINE_AND_RISK",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 51"
+          },
+          "natural_language_fallback": "Clarify the timeline and risk factors to ensure proper documentation and legal strategy."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 19.662772536001285,
+        "ollama_total_s": 19.661757647,
+        "model_load_s": 0.000820403,
+        "prompt_eval_s": 0.090415,
+        "generation_s": 19.544528,
+        "prompt_tokens": 8115,
+        "output_tokens": 730,
+        "total_tokens": 8845,
+        "generation_tokens_per_s": 37.35060780183589,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1768,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 55,
+      "speaker": "User B",
+      "text": "Of course. Let’s set a timeline. I’ll send the demand letter today and check for a response daily.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.876178986000014,
+        "ollama_total_s": 14.874930069,
+        "model_load_s": 0.002727713,
+        "prompt_eval_s": 0.176595,
+        "generation_s": 14.651963,
+        "prompt_tokens": 8158,
+        "output_tokens": 539,
+        "total_tokens": 8697,
+        "generation_tokens_per_s": 36.7868796829476,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1417,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 56,
+      "speaker": "User A",
+      "text": "Can you update me as soon as anything comes in—even a small email from them?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 15.35818213300081,
+        "ollama_total_s": 15.32671626,
+        "model_load_s": 0.000819888,
+        "prompt_eval_s": 0.234558,
+        "generation_s": 14.974914,
+        "prompt_tokens": 8195,
+        "output_tokens": 612,
+        "total_tokens": 8807,
+        "generation_tokens_per_s": 40.86834822557245,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1756,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 57,
+      "speaker": "User B",
+      "text": "Definitely. I’ll call or text you immediately.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 57,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about risks to sue versus waiting for the claim process, which is a protocol query to ensure proper handling.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_PROCESS_RISK",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting clarification on the risks to claim process."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 57,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about risks to sue versus waiting for the claim process, which is a protocol query to ensure proper handling.",
+          "protocol_payload": {
+            "intent": "RESOLVE_MISSING_ENTITY",
+            "target_slot": "CLAIM_PROCESS_RISK",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting clarification on the risks to claim process."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.475174872000935,
+        "ollama_total_s": 22.448448018,
+        "model_load_s": 0.000874471,
+        "prompt_eval_s": 0.179818,
+        "generation_s": 22.212304,
+        "prompt_tokens": 8226,
+        "output_tokens": 811,
+        "total_tokens": 9037,
+        "generation_tokens_per_s": 36.51129572150642,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2119,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 58,
+      "speaker": "User A",
+      "text": "Thanks. I’m counting on you. Can I take this copy of the draft letter?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 58,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested a demand letter and documentation, which are missing. The protocol query should resolve these gaps.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "DOCUMENTATION_REQUESTED",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 51"
+          },
+          "natural_language_fallback": "Requesting the demand letter and supporting documents."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 58,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested a demand letter and documentation, which are missing. The protocol query should resolve these gaps.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "DOCUMENTATION_REQUESTED",
+            "urgency": "ROUTINE",
+            "context_ref": "Turn 51"
+          },
+          "natural_language_fallback": "Requesting the demand letter and supporting documents."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.08245750601054,
+        "ollama_total_s": 20.081365298,
+        "model_load_s": 0.000827187,
+        "prompt_eval_s": 0.162731,
+        "generation_s": 19.859309,
+        "prompt_tokens": 8264,
+        "output_tokens": 710,
+        "total_tokens": 8974,
+        "generation_tokens_per_s": 35.751495683963626,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1753,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 59,
+      "speaker": "User B",
+      "text": "Absolutely. This is your copy. The final version goes out this afternoon.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 59,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested a timeline for the demand letter, but no details were provided. This is a critical missing context.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "CLAIM_TIMELINE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting the timeline details to proceed with the demand letter."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 59,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested a timeline for the demand letter, but no details were provided. This is a critical missing context.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "CLAIM_TIMELINE_DETAILS",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting the timeline details to proceed with the demand letter."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 22.78950092100422,
+        "ollama_total_s": 22.787339641,
+        "model_load_s": 0.006799897,
+        "prompt_eval_s": 0.142427,
+        "generation_s": 22.569743,
+        "prompt_tokens": 8299,
+        "output_tokens": 781,
+        "total_tokens": 9080,
+        "generation_tokens_per_s": 34.603849941933326,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2061,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 60,
+      "speaker": "User A",
+      "text": "Appreciate it. I guess next steps are waiting and checking in.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 60,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline for the claim process. The assistant needs to resolve this to proceed with the demand letter and timeline.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "CLAIM_PROCESS_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting the timeline details to ensure the claim process is set."
+        }
+      ],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 60,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A asked about the timeline for the claim process. The assistant needs to resolve this to proceed with the demand letter and timeline.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "CLAIM_PROCESS_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting the timeline details to ensure the claim process is set."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.36907872700249,
+        "ollama_total_s": 20.367851535,
+        "model_load_s": 0.00577299,
+        "prompt_eval_s": 0.134857,
+        "generation_s": 20.150076,
+        "prompt_tokens": 8334,
+        "output_tokens": 705,
+        "total_tokens": 9039,
+        "generation_tokens_per_s": 34.98746108947679,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1789,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 61,
+      "speaker": "User B",
+      "text": "Correct. I’ll set reminders on both our calendars for status updates.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 1,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": true,
+      "matched": [],
+      "false_positive_predictions": [
+        {
+          "trigger_turn_id": 61,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested a timeline for the claim process, which was not provided.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "CLAIM_PROCESS_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting the timeline for the claim process."
+        }
+      ],
+      "missed_ground_truth": [
+        {
+          "target_slot": "STATUS_UPDATE_CALENDAR_EVENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "HIGH_VALUE",
+          "context_ref": "Turn 61",
+          "ground_truth_question": "Attorney sets reminders. Requesting shared event entity for insurance status tracking."
+        }
+      ],
+      "required_protocol_queries": [
+        {
+          "trigger_turn_id": 61,
+          "query_quality_check": "HIGH_VALUE",
+          "reason": "User A requested a timeline for the claim process, which was not provided.",
+          "protocol_payload": {
+            "intent": "REQUEST_MISSING_CONTEXT",
+            "target_slot": "CLAIM_PROCESS_TIMELINE",
+            "urgency": "ROUTINE",
+            "context_ref": ""
+          },
+          "natural_language_fallback": "Requesting the timeline for the claim process."
+        }
+      ],
+      "compute": {
+        "wall_latency_s": 20.58082024299074,
+        "ollama_total_s": 20.579707314,
+        "model_load_s": 0.000784561,
+        "prompt_eval_s": 0.158181,
+        "generation_s": 20.271598,
+        "prompt_tokens": 8368,
+        "output_tokens": 708,
+        "total_tokens": 9076,
+        "generation_tokens_per_s": 34.92571231927547,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1766,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 62,
+      "speaker": "User A",
+      "text": "My phone's calendar is linked to yours, right?",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 38.92408521899779,
+        "ollama_total_s": 38.922838575,
+        "model_load_s": 0.000796163,
+        "prompt_eval_s": 0.143359,
+        "generation_s": 38.692696,
+        "prompt_tokens": 8399,
+        "output_tokens": 1365,
+        "total_tokens": 9764,
+        "generation_tokens_per_s": 35.2779759776884,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 4482,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 63,
+      "speaker": "User B",
+      "text": "Yes—through the office suite.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 16.941202335001435,
+        "ollama_total_s": 16.93997985,
+        "model_load_s": 0.000889092,
+        "prompt_eval_s": 0.173597,
+        "generation_s": 16.741348999,
+        "prompt_tokens": 8426,
+        "output_tokens": 618,
+        "total_tokens": 9044,
+        "generation_tokens_per_s": 36.91458794849296,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1815,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 64,
+      "speaker": "User A",
+      "text": "Alright. I’m going to head out. I’ll call you from the restaurant if I hear anything myself.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 18.93015317399113,
+        "ollama_total_s": 18.929015545,
+        "model_load_s": 0.01201995,
+        "prompt_eval_s": 0.079698,
+        "generation_s": 18.783268,
+        "prompt_tokens": 8468,
+        "output_tokens": 725,
+        "total_tokens": 9193,
+        "generation_tokens_per_s": 38.598182169364776,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2332,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 65,
+      "speaker": "User B",
+      "text": "Sounds good. Safe drive, David.",
+      "counts": {
+        "ground_truth_gaps": 1,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "missed_gt_gaps": 1,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": true,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [
+        {
+          "target_slot": "CASUAL_COMMENT",
+          "intent": "RESOLVE_MISSING_ENTITY",
+          "ground_truth_value": "LOW_VALUE",
+          "context_ref": "Turn 65",
+          "ground_truth_question": "User B said 'Safe drive.' This is a social comment and should NOT trigger query."
+        }
+      ],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 17.626196440993226,
+        "ollama_total_s": 17.62511527,
+        "model_load_s": 0.000855742,
+        "prompt_eval_s": 0.147035,
+        "generation_s": 17.380709,
+        "prompt_tokens": 8496,
+        "output_tokens": 650,
+        "total_tokens": 9146,
+        "generation_tokens_per_s": 37.39778394540752,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 2002,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    },
+    {
+      "turn_id": 66,
+      "speaker": "User A",
+      "text": "Thank you, Lisa. See you then.",
+      "counts": {
+        "ground_truth_gaps": 0,
+        "predicted_gaps": 0,
+        "detected_gt_gaps": 0,
+        "true_positives": 0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "missed_gt_gaps": 0,
+        "detected_but_question_below_threshold": 0,
+        "excluded_low_value_gt": 0,
+        "excluded_low_value_predictions": 0
+      },
+      "turn_has_gt_gap": false,
+      "turn_has_predicted_gap": false,
+      "matched": [],
+      "false_positive_predictions": [],
+      "missed_ground_truth": [],
+      "required_protocol_queries": [],
+      "compute": {
+        "wall_latency_s": 14.110155775997555,
+        "ollama_total_s": 14.109085129,
+        "model_load_s": 0.000781453,
+        "prompt_eval_s": 0.144371,
+        "generation_s": 13.929324,
+        "prompt_tokens": 8525,
+        "output_tokens": 565,
+        "total_tokens": 9090,
+        "generation_tokens_per_s": 40.56191097285123,
+        "json_parse_ok": true,
+        "thinking_returned": true,
+        "thinking_chars": 1407,
+        "hit_num_predict_limit": false,
+        "repeat_aborted": false,
+        "context_overflow_risk": false
+      }
+    }
+  ]
+}
